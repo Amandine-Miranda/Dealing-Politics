@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://c0evqa4imntsr"]
+
+[ext_resource type="Script" uid="uid://rxr4vk7p2dd7" path="res://options.gd" id="1_5v8ap"]
+[ext_resource type="Theme" uid="uid://blsmcnreqm7dd" path="res://new_theme.res" id="2_se8ut"]
+
+[sub_resource type="Gradient" id="Gradient_g3pqo"]
+colors = PackedColorArray(1, 0.79693925, 0.45214903, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mnfoi"]
+gradient = SubResource("Gradient_g3pqo")
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+metadata/_snap_enabled = true
+
+[node name="Node2D" type="Node2D" unique_id=1134237928]
+script = ExtResource("1_5v8ap")
+
+[node name="Control" type="Control" parent="." unique_id=1243599065]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=1760720973]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -21.0
+offset_right = 1133.0
+offset_bottom = 628.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_mnfoi")
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/TextureRect" unique_id=1957263032]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -66.5
+offset_top = -67.0
+offset_right = 66.5
+offset_bottom = 67.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/TextureRect/MarginContainer" unique_id=1655795419]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 200
+alignment = 1
+
+[node name="Label" type="Label" parent="Control/TextureRect/MarginContainer/VBoxContainer" unique_id=996080401]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_se8ut")
+theme_override_colors/font_color = Color(0.35324463, 0.108528025, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 72
+text = "PARAMETRES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="menuReturn" type="Button" parent="Control/TextureRect/MarginContainer/VBoxContainer" unique_id=1669143314]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("2_se8ut")
+text = "Retour au Menu"
+flat = true
+
+[connection signal="pressed" from="Control/TextureRect/MarginContainer/VBoxContainer/menuReturn" to="." method="_on_menu_return_pressed"]

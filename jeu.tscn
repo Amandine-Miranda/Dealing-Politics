@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cqbvl2dm5mib6"]
+
+[ext_resource type="Script" uid="uid://x4e6sko8tghh" path="res://jeu.gd" id="1_bc8hh"]
+[ext_resource type="Theme" uid="uid://blsmcnreqm7dd" path="res://new_theme.res" id="2_r6dh1"]
+
+[sub_resource type="Gradient" id="Gradient_mnfoi"]
+colors = PackedColorArray(0.58390266, 0.8705211, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dywdx"]
+gradient = SubResource("Gradient_mnfoi")
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+metadata/_snap_enabled = true
+
+[node name="Node2D" type="Node2D" unique_id=1134237928]
+script = ExtResource("1_bc8hh")
+
+[node name="Control" type="Control" parent="." unique_id=486433695]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1150.0
+offset_bottom = 650.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=1760720973]
+layout_mode = 0
+offset_right = 1149.0
+offset_bottom = 650.0
+texture = SubResource("GradientTexture2D_dywdx")
+
+[node name="menuReturn" type="Button" parent="Control" unique_id=946201772]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 610.0
+offset_right = 143.0
+offset_bottom = 641.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("2_r6dh1")
+text = "Retour au Menu"
+flat = true
+
+[connection signal="pressed" from="Control/menuReturn" to="." method="_on_menu_return_pressed"]
