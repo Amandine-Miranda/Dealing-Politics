@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dkg43l6jaiall"]
+
+[ext_resource type="Script" uid="uid://g0522dx6wtsv" path="res://Vue/Carte.gd" id="1_mviro"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qt1yr"]
+size = Vector2(150, 210)
+
+[sub_resource type="LabelSettings" id="LabelSettings_qt1yr"]
+line_spacing = 0.0
+font_size = 11
+
+[sub_resource type="LabelSettings" id="LabelSettings_hdunc"]
+line_spacing = 0.0
+font_size = 9
+
+[node name="Carte" type="Node2D" unique_id=889558403]
+script = ExtResource("1_mviro")
+
+[node name="Corps" type="CharacterBody2D" parent="." unique_id=1278195288]
+
+[node name="Collision" type="CollisionShape2D" parent="Corps" unique_id=425767420]
+position = Vector2(75, 105)
+shape = SubResource("RectangleShape2D_qt1yr")
+debug_color = Color(0, 0.6, 0.69803923, 0)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Corps/Collision" unique_id=1450674946]
+offset_left = -75.0
+offset_top = -105.0
+offset_right = 75.0
+offset_bottom = 105.0
+patch_margin_left = 20
+patch_margin_top = 13
+patch_margin_right = 20
+patch_margin_bottom = 13
+
+[node name="Nom" type="Label" parent="." unique_id=749069669]
+modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(100, 23)
+custom_maximum_size = Vector2(100, 40)
+offset_left = 27.0
+offset_top = 32.0
+offset_right = 127.0
+offset_bottom = 55.0
+text = "[NOM DE CARTE]"
+label_settings = SubResource("LabelSettings_qt1yr")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Description" type="Label" parent="." unique_id=570700909]
+modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(70, 88)
+offset_left = 20.0
+offset_top = 73.0
+offset_right = 131.0
+offset_bottom = 183.0
+text = "[DESCRIPTION]
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor."
+label_settings = SubResource("LabelSettings_hdunc")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
