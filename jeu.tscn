@@ -8,6 +8,8 @@ colors = PackedColorArray(0.58390266, 0.8705211, 1, 1, 1, 1, 1, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_dywdx"]
 gradient = SubResource("Gradient_mnfoi")
+width = 1920
+height = 1080
 fill_from = Vector2(0.5, 1)
 fill_to = Vector2(0.5, 0)
 metadata/_snap_enabled = true
@@ -15,30 +17,37 @@ metadata/_snap_enabled = true
 [node name="Node2D" type="Node2D" unique_id=1134237928]
 script = ExtResource("1_bc8hh")
 
-[node name="Control" type="Control" parent="." unique_id=486433695]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 1150.0
-offset_bottom = 650.0
-size_flags_horizontal = 4
-size_flags_vertical = 4
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1802960214]
+layer = -1
 
-[node name="TextureRect" type="TextureRect" parent="Control" unique_id=1760720973]
-layout_mode = 0
-offset_right = 1149.0
-offset_bottom = 650.0
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2" unique_id=1760720973]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = SubResource("GradientTexture2D_dywdx")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
-[node name="menuReturn" type="Button" parent="Control" unique_id=946201772]
-layout_mode = 0
-offset_left = 10.0
-offset_top = 610.0
-offset_right = 143.0
-offset_bottom = 641.0
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1290126575]
+
+[node name="menuReturn" type="Button" parent="CanvasLayer" unique_id=946201772]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 104.0
+offset_top = -115.0
+offset_right = 420.0
+offset_bottom = -68.0
+grow_vertical = 0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme = ExtResource("2_r6dh1")
+theme_override_font_sizes/font_size = 38
 text = "Retour au Menu"
 flat = true
 
-[connection signal="pressed" from="Control/menuReturn" to="." method="_on_menu_return_pressed"]
+[connection signal="pressed" from="CanvasLayer/menuReturn" to="." method="_on_menu_return_pressed"]
