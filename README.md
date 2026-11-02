@@ -5,7 +5,7 @@
 ## Architecture MVC
 - [ ] Modèle
     - [ ] Tableau 2D de génération de carte (x: orientation politique, y: rareté, (x,y): action (string) et descritption de l'action de la carte) 
-    - [ ] Cartes (objet générique, placeholder avec deux emplacements textes et changer les couleurs)
+    - [ ] Cartes (objet générique, placeholder avec deux emplacements textes et changer les couleurs) **(WIP)**
     - [ ] Pioche (objet juste cliquable qui demande au modèle x cartes et les donne à la vue)
     - [ ] Personnage 
 - [ ] Vue (Affichage/UI)

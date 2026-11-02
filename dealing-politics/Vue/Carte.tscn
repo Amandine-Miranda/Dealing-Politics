@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dkg43l6jaiall"]
 
 [ext_resource type="Script" uid="uid://g0522dx6wtsv" path="res://Vue/Carte.gd" id="1_mviro"]
+[ext_resource type="PackedScene" uid="uid://dr12t3ntrfd63" path="res://controleur.tscn" id="2_n5lce"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qt1yr"]
 size = Vector2(150, 210)
@@ -15,6 +16,7 @@ font_size = 9
 
 [node name="Carte" type="Node2D" unique_id=889558403]
 script = ExtResource("1_mviro")
+Controleur = ExtResource("2_n5lce")
 
 [node name="Corps" type="CharacterBody2D" parent="." unique_id=1278195288]
 
