@@ -1,6 +1,6 @@
 extends RefCounted
-# pour pouvoir utiliser la classe où l'on souhaite, avec : GenerateurCartes.new()
-class_name Carte
+# permet d'utiliser Carte.new(nom, description) n'importe où dans le projet
+class_name StructureCarte
 
 var nom: String
 var description: String
