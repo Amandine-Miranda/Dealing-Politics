@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bgf2matpsoje8"]
 
 [ext_resource type="Script" uid="uid://d2s1x14fse1y6" path="res://MainGame.gd" id="1_yx7mw"]
-[ext_resource type="PackedScene" uid="uid://dkg43l6jaiall" path="res://Vue/Carte.tscn" id="2_ykeeq"]
+[ext_resource type="PackedScene" uid="uid://dkg43l6jaiall" path="res://Vue/AffichageCarte.tscn" id="2_ykeeq"]
 
 [node name="MainGame" type="Node2D" unique_id=2020440662]
 script = ExtResource("1_yx7mw")
