@@ -18,3 +18,12 @@
     - [ ] Curseur reflétant le bord politique du joueur
 - [ ] Controleur
     - Il gère les deux boucles de gameplay
+
+
+# To-Do list Controleur - modèle 
+
+- [ ] Créer une classe Partie avec pour attribut: 
+    - [ ] Argent 
+    - [ ] Nombre de Followers
+    - [ ] Cohérence
+    - [ ] Orientation politique (int entre 0 et 100)
