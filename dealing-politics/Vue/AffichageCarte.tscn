@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dkg43l6jaiall"]
 
+[ext_resource type="Script" uid="uid://dpmmh8l3owigk" path="res://Vue/AffichageCarte.gd" id="1_2uwdt"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qt1yr"]
 size = Vector2(150, 210)
 
@@ -12,6 +14,7 @@ line_spacing = 0.0
 font_size = 9
 
 [node name="Carte" type="Node2D" unique_id=889558403]
+script = ExtResource("1_2uwdt")
 
 [node name="Corps" type="CharacterBody2D" parent="." unique_id=1278195288]
 
