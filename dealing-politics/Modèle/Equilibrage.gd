@@ -6,6 +6,12 @@ extends RefCounted
 # par exemple Equilibrage.calculerFollowers(...)
 class_name Equilibrage
 
+# Poids du tirage de la rareté, dans l'ordre : [commun, peu commun, rare, épique, légendaire]
+const POIDS_RARETE := [60, 30, 8, 1.8, 0.2]
+
+# Poids du tirage de la rareté pour les cartes des boutiques : plus souvent rares que le deck gratuit
+const POIDS_RARETE_STORE := [10, 30, 35, 20, 5]
+
 # Followers rapportés par une carte selon sa rareté : [commun, peu commun, rare, épique, légendaire]
 const FOLLOWERS_PAR_RARETE := [10, 30, 80, 200, 500]
 

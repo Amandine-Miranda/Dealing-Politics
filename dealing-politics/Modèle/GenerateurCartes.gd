@@ -16,9 +16,6 @@ var donneesCartes: Dictionary = {}
 # donneesStores["CNC"]["-2"] donne la liste des offres d'extrême gauche du CNC.
 var donneesStores: Dictionary = {}
 
-# Poids par rareté d'une carte dans cet ordre : [commun, peu commun, rare, épique, légendaire]
-var poidsRarete := PackedFloat32Array([60, 30, 8, 1.8, 0.2])
-
 # génère un nombre aléatoire
 # utilisé dans les méthodes pour tirer la rareté et l'orientation
 var generateurAleatoire := RandomNumberGenerator.new()
@@ -44,10 +41,9 @@ func lireJson(chemin: String) -> Dictionary:
 
 	return contenu
 
-# Tire une rareté (0 à 4) selon les poids définis dans le tableau poidsRarete
+# Tire une rareté (0 à 4) selon les poids définis dans Equilibrage (POIDS_RARETE)
 func choixRarete() -> int:
-	return generateurAleatoire.rand_weighted(poidsRarete)
-
+	return generateurAleatoire.rand_weighted(Equilibrage.POIDS_RARETE)
 
 # Tire une orientation (-2 à +2), chaque orientation a la même chance
 func choixOrientation() -> int:
