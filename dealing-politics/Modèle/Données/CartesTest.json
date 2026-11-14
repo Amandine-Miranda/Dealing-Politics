@@ -1,0 +1,67 @@
+{
+	"#commentaire": [
+		"Cartes de test => lu par GenerateurCartes.gd (chargerCartes). Un JSON ne peut pas contenir de commentaires donc j'ai créer cette clé pour que ce soit clair",
+		"orientations : les cartes du deck gratuit, rangées par orientation (-2 extrême gauche, -1 gauche, 0 neutre, 1 droite, 2 extrême droite).",
+		"Les clés sont des textes (\"-2\", \"-1\"...) car une clé JSON est toujours un texte = le code doit utiliser str(orientation) pour les manipuler.",
+		"Une carte = un nom + une description.",
+		"Chaque nom doit être unique dans sa liste (la main ne peut pas contenir deux cartes du même nom).",
+		"stores : les boutiques débloquées avec assez de followers. Le nom de la clé (CNC, Sponsors) devient le champ organisme de la carte.",
+		"Dans une boutique : orientation = l'orientation de toutes ses cartes (-1 gauche pour le CNC, 1 droite pour les sponsors) ; cartes = les offres possibles.",
+	    "ATTENTION : ne pas ajouter d'autre clé dans \"stores\" : chaque clé serait prise pour une boutique."
+  ],
+	"orientations": {
+		"-2": [
+			{"nom": "Test -2 A", "description": "Carte de test, extrême gauche (orientation -2)."},
+			{"nom": "Test -2 B", "description": "Carte de test, extrême gauche (orientation -2)."},
+			{"nom": "Test -2 C", "description": "Carte de test, extrême gauche (orientation -2)."},
+			{"nom": "Test -2 D", "description": "Carte de test, extrême gauche (orientation -2)."},
+			{"nom": "Test -2 E", "description": "Carte de test, extrême gauche (orientation -2)."}
+		],
+		"-1": [
+			{"nom": "Test -1 A", "description": "Carte de test, gauche (orientation -1)."},
+			{"nom": "Test -1 B", "description": "Carte de test, gauche (orientation -1)."},
+			{"nom": "Test -1 C", "description": "Carte de test, gauche (orientation -1)."},
+			{"nom": "Test -1 D", "description": "Carte de test, gauche (orientation -1)."},
+			{"nom": "Test -1 E", "description": "Carte de test, gauche (orientation -1)."}
+		],
+		"0": [
+			{"nom": "Test 0 A", "description": "Carte de test, neutre (orientation 0)."},
+			{"nom": "Test 0 B", "description": "Carte de test, neutre (orientation 0)."},
+			{"nom": "Test 0 C", "description": "Carte de test, neutre (orientation 0)."},
+			{"nom": "Test 0 D", "description": "Carte de test, neutre (orientation 0)."},
+			{"nom": "Test 0 E", "description": "Carte de test, neutre (orientation 0)."}
+		],
+		"1": [
+			{"nom": "Test 1 A", "description": "Carte de test, droite (orientation 1)."},
+			{"nom": "Test 1 B", "description": "Carte de test, droite (orientation 1)."},
+			{"nom": "Test 1 C", "description": "Carte de test, droite (orientation 1)."},
+			{"nom": "Test 1 D", "description": "Carte de test, droite (orientation 1)."},
+			{"nom": "Test 1 E", "description": "Carte de test, droite (orientation 1)."}
+		],
+		"2": [
+			{"nom": "Test 2 A", "description": "Carte de test, extrême droite (orientation 2)."},
+			{"nom": "Test 2 B", "description": "Carte de test, extrême droite (orientation 2)."},
+			{"nom": "Test 2 C", "description": "Carte de test, extrême droite (orientation 2)."},
+			{"nom": "Test 2 D", "description": "Carte de test, extrême droite (orientation 2)."},
+			{"nom": "Test 2 E", "description": "Carte de test, extrême droite (orientation 2)."}
+		]
+	},
+	"stores": {
+		"CNC": {
+			"orientation": -1,
+			"cartes": [
+				{"nom": "Offre CNC test A", "description": "Offre de test de la boutique CNC (gauche)."},
+				{"nom": "Offre CNC test B", "description": "Offre de test de la boutique CNC (gauche)."},
+				{"nom": "Offre CNC test C", "description": "Offre de test de la boutique CNC (gauche)."}
+			]
+		},
+		"Sponsors": {
+			"orientation": 1,
+			"cartes": [
+				{"nom": "Offre sponsor test A", "description": "Offre de test de la boutique des sponsors (droite)."},
+				{"nom": "Offre sponsor test B", "description": "Offre de test de la boutique des sponsors (droite)."},
+				{"nom": "Offre sponsor test C", "description": "Offre de test de la boutique des sponsors (droite)."}
+			]
+		}
+	}
+}
