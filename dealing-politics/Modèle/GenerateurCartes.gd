@@ -53,7 +53,7 @@ func choixOrientation() -> int:
 # parmi ceux de l'orientation demandée
 func creerCarte(orientation: int, rarete: int) -> StructureCarte:
 	assert(orientation >= -2 and orientation <= 2, "Orientation invalide : %d" % orientation)
-	assert(rarete >= 0 and rarete < Equilibrage.FOLLOWERS_PAR_RARETE.size(), "Rareté invalide : %d" % rarete)
+	assert(rarete >= 0 and rarete < Equilibrage.POIDS_RARETE.size(), "Rareté invalide : %d" % rarete)
 	# Dans le JSON, les cartes sont rangées sous les clés "-2", "-1", "0", "1" et "2"
 	# (une clé JSON est toujours un texte, d'où le str())
 	var liste: Array = donneesCartes[str(orientation)]
