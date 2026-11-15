@@ -48,3 +48,20 @@ func choixRarete() -> int:
 # Tire une orientation (-2 à +2), chaque orientation a la même chance
 func choixOrientation() -> int:
 	return generateurAleatoire.randi_range(-2, 2)
+	
+# Crée une carte du deck gratuit : le nom et la description sont tirés au hasard
+# parmi ceux de l'orientation demandée
+func creerCarte(orientation: int, rarete: int) -> StructureCarte:
+	assert(orientation >= -2 and orientation <= 2, "Orientation invalide : %d" % orientation)
+	assert(rarete >= 0 and rarete < Equilibrage.FOLLOWERS_PAR_RARETE.size(), "Rareté invalide : %d" % rarete)
+	# Dans le JSON, les cartes sont rangées sous les clés "-2", "-1", "0", "1" et "2"
+	# (une clé JSON est toujours un texte, d'où le str())
+	var liste: Array = donneesCartes[str(orientation)]
+	assert(liste.size() > 0, "Aucune carte pour l'orientation %d" % orientation)
+	var entree: Dictionary = liste.pick_random()
+	return StructureCarte.new(entree["nom"], entree["description"], orientation, rarete)
+
+
+# Tire une carte complète du deck gratuit (orientation et rareté au hasard)
+func piocherCarte() -> StructureCarte:
+	return creerCarte(choixOrientation(), choixRarete())
