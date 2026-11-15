@@ -61,7 +61,23 @@ func creerCarte(orientation: int, rarete: int) -> StructureCarte:
 	var entree: Dictionary = liste.pick_random()
 	return StructureCarte.new(entree["nom"], entree["description"], orientation, rarete)
 
-
 # Tire une carte complète du deck gratuit (orientation et rareté au hasard)
-func piocherCarte() -> StructureCarte:
+func piocherUneCarte() -> StructureCarte:
 	return creerCarte(choixOrientation(), choixRarete())
+	
+# Tire un "nombre" de cartes différentes, qui ne sont pas déjà dans "dejaEnMain"
+# (pour ne jamais avoir deux fois la même carte dans la main du joueur)
+func piocherCartes(nombre: int, dejaEnMain: Array[StructureCarte] = []) -> Array[StructureCarte]:
+	var nouvelles: Array[StructureCarte] = []
+	while nouvelles.size() < nombre:
+		var uneCarte := piocherUneCarte()
+		if not contientNom(nouvelles, uneCarte.nom) and not contientNom(dejaEnMain, uneCarte.nom):
+			nouvelles.append(uneCarte)
+	return nouvelles
+
+# Vrai si une carte de la liste porte déjà ce nom
+func contientNom(cartes: Array[StructureCarte], nom: String) -> bool:
+	for uneCarte in cartes:
+		if uneCarte.nom == nom:
+			return true
+	return false
