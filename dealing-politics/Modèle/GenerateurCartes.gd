@@ -81,3 +81,44 @@ func contientNom(cartes: Array[StructureCarte], nom: String) -> bool:
 		if uneCarte.nom == nom:
 			return true
 	return false
+
+# Renvoie les noms des boutiques du fichier JSON : "CNC" et "Sponsors".
+# (la clé "#commentaire" n'est pas une boutique, on l'ignore)
+func nomsStores() -> Array[String]:
+	# Liste vide qui contiendra les noms
+	var noms: Array[String] = []
+	# .keys() donne toutes les clés du dictionnaire : "#commentaire", "CNC", "Sponsors"
+	for cle in donneesStores.keys():
+		# begins_with("#") : la clé commence par "#" → c'est le commentaire, on la saute
+		if not cle.begins_with("#"):
+			noms.append(cle)
+	return noms
+	
+# Crée un "nombre" de crates différentes pour une boutique.
+# On tire d'abord une orientation de la boutique (CNC : gauche ou extrême gauche,
+# Sponsors : droite ou extreme droite), puis une carte de cette orientation.
+# Chaque carte porte le nom de la boutique dans "organisme".
+func creerCartesStore(nomStore: String, nombre: int) -> Array[StructureCarte]:
+	assert(donneesStores.has(nomStore), "Boutique inconnue : " + nomStore)
+	var store: Dictionary = donneesStores[nomStore]
+
+	# Les orientations de la boutique : toutes les clés sauf le commentaire (donc : "-2", "-1" pour le CNC)
+	var cles: Array[String] = []
+	for cle in store.keys():
+		if not cle.begins_with("#"):
+			cles.append(cle)
+
+	var cartes: Array[StructureCarte] = []
+	var essais := 0
+	while cartes.size() < nombre:
+		# Protection : arrête le jeu s'il n'y a pas assez de cartes différentes (sinon la boucle ne finirait jamais)
+		essais += 1
+		assert(essais < 1000, "Pas assez de cartes différentes dans la boutique " + nomStore)
+
+		var cle: String = cles.pick_random() # une orientation de la boutique, au hasard
+		var entree: Dictionary = store[cle].pick_random() # une carte de cette orientation, au hasard
+		# on n'ajoute la carte que si son nom n'est pas déjà dans la liste (pas de doublon)
+		if not contientNom(cartes, entree["nom"]):
+			var rarete := generateurAleatoire.rand_weighted(Equilibrage.POIDS_RARETE_STORE)
+			cartes.append(StructureCarte.new(entree["nom"], entree["description"], int(cle), rarete, nomStore))
+	return cartes
