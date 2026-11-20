@@ -81,24 +81,18 @@ func contientNom(cartes: Array[StructureCarte], nom: String) -> bool:
 		if uneCarte.nom == nom:
 			return true
 	return false
-
-# Renvoie les noms des boutiques du fichier JSON : "CNC" et "Sponsors".
-# (la clé "#commentaire" n'est pas une boutique, on l'ignore)
-func nomsStores() -> Array[String]:
-	# Liste vide qui contiendra les noms
-	var noms: Array[String] = []
-	# .keys() donne toutes les clés du dictionnaire : "#commentaire", "CNC", "Sponsors"
-	for cle in donneesStores.keys():
-		# begins_with("#") : la clé commence par "#" → c'est le commentaire, on la saute
-		if not cle.begins_with("#"):
-			noms.append(cle)
-	return noms
 	
 # Crée un "nombre" de crates différentes pour une boutique.
 # On tire d'abord une orientation de la boutique (CNC : gauche ou extrême gauche,
 # Sponsors : droite ou extreme droite), puis une carte de cette orientation.
-# Chaque carte porte le nom de la boutique dans "organisme".
-func creerCartesStore(nomStore: String, nombre: int) -> Array[StructureCarte]:
+# Chaque carte porte l'organisme de la boutique.
+func creerCartesStore(organisme: StructureCarte.Organisme, nombre: int) -> Array[StructureCarte]:
+	assert(organisme != StructureCarte.Organisme.AUCUN, "AUCUN n'est pas une boutique")
+	# Le nom de l'organisme dans le JSON est celui de l'enum : CNC → "CNC", SPONSORS → "SPONSORS"
+	# organisme est un numéro (CNC = 1, SPONSORS = 2), mais dans StoreTest.json
+	# les boutiques sont rangées sous leur nom : "CNC" et "SPONSORS".
+	# find_key transforme le numéro en nom : 1 donne "CNC", 2 donne "SPONSORS".
+	var nomStore: String = StructureCarte.Organisme.find_key(organisme)
 	assert(donneesStores.has(nomStore), "Boutique inconnue : " + nomStore)
 	var store: Dictionary = donneesStores[nomStore]
 
@@ -120,5 +114,5 @@ func creerCartesStore(nomStore: String, nombre: int) -> Array[StructureCarte]:
 		# on n'ajoute la carte que si son nom n'est pas déjà dans la liste (pas de doublon)
 		if not contientNom(cartes, entree["nom"]):
 			var rarete := generateurAleatoire.rand_weighted(Equilibrage.POIDS_RARETE_STORE)
-			cartes.append(StructureCarte.new(entree["nom"], entree["description"], int(cle), rarete, nomStore))
+			cartes.append(StructureCarte.new(entree["nom"], entree["description"], int(cle), rarete, organisme))
 	return cartes

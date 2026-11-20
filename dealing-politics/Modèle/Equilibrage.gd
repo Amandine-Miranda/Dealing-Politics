@@ -19,11 +19,11 @@ const FOLLOWERS_PAR_RARETE := [10, 30, 80, 200, 500]
 # Une carte rare extrême rapporte donc plus qu'une carte rare neutre.
 const MULTIPLICATEUR_EXTREMISME := [1.0, 1.5, 2.5]
 
-# Pour le déroulement d'une partie (valeurs provisoires, à ajuster en testant) ---
-const NB_TOURS := 10          # nombre de tours d'une partie
-const TAILLE_MAIN := 4        # cartes proposées à chaque tour
-const NB_OFFRES_STORE := 3    # cartes affichées dans une boutique
-const SEUIL_STORES := 150     # total de followers à atteindre pour débloquer les boutiques
+# Pour le déroulement d'une partie (valeurs provisoires, à ajuster en testant)
+const NB_TOURS := 10 # nombre de tours d'une partie
+const TAILLE_MAIN := 4 # cartes proposées à chaque tour
+const NB_OFFRES_STORE := 3 # cartes affichées dans une boutique
+const SEUIL_STORES := 150 # total de followers à atteindre pour débloquer les boutiques
 
 # Répartition des followers selon l'orientation de la carte.
 # Chaque ligne = l'orientation de la carte (extrême gauche, gauche, neutre, droite, extrême droite).

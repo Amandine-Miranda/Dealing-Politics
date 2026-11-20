@@ -24,7 +24,7 @@
 			{"nom": "Offre CNC test extrême E", "description": "Offre de test de la boutique CNC (extrême gauche)."}
 		]
 	},
-	"Sponsors": {
+	"SPONSORS": {
 		"1": [
 			{"nom": "Offre sponsor test A", "description": "Offre de test de la boutique des sponsors (droite)."},
 			{"nom": "Offre sponsor test B", "description": "Offre de test de la boutique des sponsors (droite)."},
