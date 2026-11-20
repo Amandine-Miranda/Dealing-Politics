@@ -65,13 +65,14 @@ func creerCarte(orientation: int, rarete: int) -> StructureCarte:
 func piocherUneCarte() -> StructureCarte:
 	return creerCarte(choixOrientation(), choixRarete())
 	
-# Tire un "nombre" de cartes différentes, qui ne sont pas déjà dans "dejaEnMain"
+# Tire un "nombre" de cartes différentes, et différentes de la carte gardée en cache s'il y en a une
 # (pour ne jamais avoir deux fois la même carte dans la main du joueur)
-func piocherCartes(nombre: int, dejaEnMain: Array[StructureCarte] = []) -> Array[StructureCarte]:
+func piocherCartes(nombre: int, carteGardee: StructureCarte = null) -> Array[StructureCarte]:
 	var nouvelles: Array[StructureCarte] = []
 	while nouvelles.size() < nombre:
 		var uneCarte := piocherUneCarte()
-		if not contientNom(nouvelles, uneCarte.nom) and not contientNom(dejaEnMain, uneCarte.nom):
+		var dejaPrise := carteGardee != null and uneCarte.nom == carteGardee.nom
+		if not dejaPrise and not contientNom(nouvelles, uneCarte.nom):
 			nouvelles.append(uneCarte)
 	return nouvelles
 
