@@ -3,8 +3,14 @@ extends RefCounted
 # permet d'utiliser StructureCarte.new(nom, description, orientation, rarete) n'importe où dans le projet
 class_name StructureCarte
 
-# organisme qui finance une carte : AUCUN pour le deck gratuit, sinon la boutique d'origine
+# Organisme qui finance une carte : AUCUN pour le deck gratuit, sinon la boutique d'origine.
+# Godot attribue un nombre au noms dans l'ordre : AUCUN= 0, CNC = 1,SPONSORS = 2
+# On écrit donc StructureCarte.Organisme.CNC au lieu de 1 : plus lisible, et pas d'erreur de chiffre
 enum Organisme { AUCUN, CNC, SPONSORS }
+
+# Noms des orientations, pour que le controleur n'écrive jamais -2, -1, 0, 1, 2
+# les nombres sont écrits à la main : ce sont les mêmes que les clés du JSON et que orientation + 2 dans Partie
+enum Orientation { EXTREME_GAUCHE = -2, GAUCHE = -1, NEUTRE = 0, DROITE = 1, EXTREME_DROITE = 2 }
 
 var nom: String
 var description: String
