@@ -12,7 +12,7 @@ var followersParOrientation: Array[int] = [0, 0, 0, 0, 0]
 var toursRestants: int = Equilibrage.NB_TOURS
 
 # Joue une carte : calcule ses followers (Equilibrage) et les ajoute aux 5 catégories.
-# ne termine pas le tour : le controleur appelle ensuite finirTour().
+# ne termine pas le tour ! le controleur appelle ensuite finirTour().
 func jouerCarte(uneCarte: StructureCarte) -> void:
 	var total := Equilibrage.calculerFollowers(uneCarte.orientation, uneCarte.rarete)
 	var repartition := Equilibrage.repartirFollowers(uneCarte.orientation, total)
@@ -22,3 +22,22 @@ func jouerCarte(uneCarte: StructureCarte) -> void:
 # Termine le tour (que le joueur ait joué une carte ou passé)
 func finirTour() -> void:
 	toursRestants -= 1
+
+# Total de tous les followers
+func totalFollowers() -> int:
+	var total := 0
+	for nombre in followersParOrientation:
+		total+= nombre
+	return total
+
+# Followers d'une orientation précise, de -2 (extrême gauche) à +2 (extrême droite)
+func followersDe(orientation: int)-> int:
+	return followersParOrientation[orientation + 2]
+
+# Part d'une catégorie dans le total, en pourcentage (0.0 à 100.0)
+# renvoie 0.0 si la partie n'a pas encore de followers (évite de diviser par 0)
+func pourcentageDe(orientation: int) -> float:
+	var total := totalFollowers()
+	if total == 0:
+		return 0.0
+	return 100.0 * followersDe(orientation)/total
