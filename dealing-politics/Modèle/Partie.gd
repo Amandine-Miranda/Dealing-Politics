@@ -41,3 +41,16 @@ func pourcentageDe(orientation: int) -> float:
 	if total == 0:
 		return 0.0
 	return 100.0 * followersDe(orientation)/total
+
+# Numéro du tour en cours, de 1 à 10 (pour afficher "tour 3 / 10")
+# à ne pas appeler quand la partie est terminée : il renverrait 11 !!!
+func numeroTour() -> int:
+	return Equilibrage.NB_TOURS - toursRestants + 1
+
+# Les boutiques s'ouvrent quand le joueur a assez de followers au total !
+func storesDebloques()-> bool:
+	return totalFollowers() >= Equilibrage.SEUIL_STORES
+
+# La partie est finie quand il ne reste plus de tour : le controleur affiche alors l'écran de fin
+func estTerminee() -> bool:
+	return toursRestants <= 0
