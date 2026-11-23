@@ -42,6 +42,28 @@ func pourcentageDe(orientation: int) -> float:
 		return 0.0
 	return 100.0 * followersDe(orientation)/total
 
+# Orientation moyenne pondérée des followers, ramenée sur une échelle de 0.0 à 100.0.
+# 50.0 représente le centre/neutre. Renvoie 50.0 par défaut s'il n'y a aucun follower.
+func orientationMoyenne() -> float:
+	var total := totalFollowers()
+	if total == 0:
+		return 50.0
+	
+	# Somme pondérée des orientations (-2 à +2)
+	var sommePonderee := 0.0
+	for orientation in range(-2, 3):
+		sommePonderee += orientation * followersDe(orientation)
+	
+	# Score moyen entre -2.0 et +2.0
+	var moyenne := sommePonderee / float(total)
+	
+	# Conversion de [-2.0, 2.0] vers l'intervalle [0.0, 100.0]
+	return (moyenne + 2.0) * 25.0
+
+# Calcule et renvoie le nombre de followers qu'une carte donnée rapporterait
+func followersDeLaCarte(uneCarte: StructureCarte) -> int:
+	return Equilibrage.calculerFollowers(uneCarte.orientation, uneCarte.rarete)
+
 # Numéro du tour en cours, de 1 à 10 (pour afficher "tour 3 / 10")
 # à ne pas appeler quand la partie est terminée : il renverrait 11 !!!
 func numeroTour() -> int:
