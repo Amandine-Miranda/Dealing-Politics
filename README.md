@@ -22,11 +22,11 @@
 
 # To-Do list Controleur - modèle 
 
-- [ ] Créer une classe Partie avec pour attribut: 
-    - [ ] Argent 
-    - [ ] Nombre de Followers
-    - [ ] Cohérence
-    - [ ] Orientation politique (int entre 0 et 100), initialisé à 50
+- [x] Créer une classe Partie avec pour attribut: 
+    - [x] Argent 
+    - [x] Nombre de Followers
+    - [x] Cohérence
+    - [x] Orientation politique (int entre 0 et 100), initialisé à 50
 
 CE DONT LE MODÈLE A BESOIN QUE LE CONTRÔLEUR FASSE : 
 
