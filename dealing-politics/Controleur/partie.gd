@@ -1,24 +1,61 @@
-class_name Partie
+class_name ControleurPartie
 extends RefCounted
 
-# Représente l'état d'une partie en cours
+# Contrôleur gérant le cycle de jeu et orchestrant le modèle et le générateur de cartes.
 
-# Quantité d'argent possédée par le joueur
-var argent: int = 0
+# Instances uniques du modèle et du générateur
+var partie: Partie
+var generateur: GenerateurCartes
 
-# Nombre d'abonnés ou sympathisants acquis
-var nombreFollowers: int = 0
+# Main de cartes actuelle du joueur pour le tour en cours
+var mainCartes: Array[StructureCarte] = []
 
-# Niveau de cohérence politique/idéologique du joueur
-var coherence: int = 0
+# Événements / Signaux pour notifier les changements vers la vue
+signal mainChangee(nouvelleMain: Array[StructureCarte])
+signal tourTermine()
+signal partieTerminee()
 
-# Orientation politique du joueur (valeur comprise entre 0 et 100)
-var orientationPolitique: int = 50
+
+func _init() -> void:
+	# Initialisation unique du modèle et du générateur au démarrage
+	generateur = GenerateurCartes.new()
+	partie = Partie.new()
+	commencerNouveauTour()
 
 
-func _init(argentInitial: int = 0, followersInitiaux: int = 0, coherenceInitiale: int = 0, orientationInitiale: int = 50) -> void:
-	# Initialisation des attributs de la partie
-	argent = argentInitial
-	nombreFollowers = followersInitiaux
-	coherence = coherenceInitiale
-	orientationPolitique = clamp(orientationInitiale, 0, 100)
+# Débute un nouveau tour en tirant une nouvelle main de cartes
+func commencerNouveauTour() -> void:
+	if partie.estTerminee():
+		return
+	mainCartes = generateur.piocherCartes(Equilibrage.TAILLE_MAIN)
+	mainChangee.emit(mainCartes)
+
+
+# Joue une carte choisie par le joueur, puis termine le tour
+func jouerCarte(uneCarte: StructureCarte) -> void:
+	if partie.estTerminee():
+		return
+	partie.jouerCarte(uneCarte)
+	finirTour()
+
+
+# Le joueur choisit de passer son tour sans jouer de carte
+func passerTour() -> void:
+	if partie.estTerminee():
+		return
+	finirTour()
+
+
+# Clôture le tour actuel et prépare le suivant ou termine la partie
+func finirTour() -> void:
+	if partie.estTerminee():
+		return
+
+	partie.finirTour()
+	tourTermine.emit()
+
+	if partie.estTerminee():
+		mainCartes.clear()
+		partieTerminee.emit()
+	else:
+		commencerNouveauTour()
