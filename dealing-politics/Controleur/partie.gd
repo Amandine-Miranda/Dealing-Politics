@@ -10,10 +10,14 @@ var generateur: GenerateurCartes
 # Main de cartes actuelle du joueur pour le tour en cours
 var mainCartes: Array[StructureCarte] = []
 
+# Mémorisation des offres des boutiques pour le tour en cours (organisme -> Array[StructureCarte])
+var offresBoutiques: Dictionary = {}
+
 # Événements / Signaux pour notifier les changements vers la vue
 signal mainChangee(nouvelleMain: Array[StructureCarte])
 signal tourTermine()
 signal partieTerminee()
+signal boutiqueOuverte(organisme: StructureCarte.Organisme, offres: Array[StructureCarte])
 
 
 func _init() -> void:
@@ -23,10 +27,11 @@ func _init() -> void:
 	commencerNouveauTour()
 
 
-# Débute un nouveau tour en tirant une nouvelle main de cartes
+# Débute un nouveau tour en tirant une nouvelle main de cartes et réinitialisant les boutiques
 func commencerNouveauTour() -> void:
 	if partie.estTerminee():
 		return
+	offresBoutiques.clear()
 	mainCartes = generateur.piocherCartes(Equilibrage.TAILLE_MAIN)
 	mainChangee.emit(mainCartes)
 
@@ -46,12 +51,41 @@ func passerTour() -> void:
 	finirTour()
 
 
+# Ouvre une boutique si elle est débloquée et génère les offres une seule fois par tour
+func ouvrirBoutique(organisme: StructureCarte.Organisme) -> Array[StructureCarte]:
+	if not partie.storesDebloques():
+		return []
+
+	# Génération des offres une seule fois par boutique pour le tour en cours
+	if not offresBoutiques.has(organisme):
+		var nouvellesOffres: Array[StructureCarte] = generateur.creerCartesStore(organisme, Equilibrage.NB_OFFRES_STORE)
+		offresBoutiques[organisme] = nouvellesOffres
+
+	var offres: Array[StructureCarte] = offresBoutiques[organisme]
+	boutiqueOuverte.emit(organisme, offres)
+	return offres
+
+
+# Choix d'une offre dans une boutique : applique la carte puis termine le tour
+func choisirOffreBoutique(offre: StructureCarte) -> void:
+	if partie.estTerminee():
+		return
+	partie.jouerCarte(offre)
+	finirTour()
+
+
+# Fermeture de la boutique (bouton Retour) : aucune modification du modèle ni fin de tour
+func fermerBoutique() -> void:
+	pass
+
+
 # Clôture le tour actuel et prépare le suivant ou termine la partie
 func finirTour() -> void:
 	if partie.estTerminee():
 		return
 
 	partie.finirTour()
+	offresBoutiques.clear()
 	tourTermine.emit()
 
 	if partie.estTerminee():
