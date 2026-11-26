@@ -1,7 +1,7 @@
 class_name ControleurPartie
 extends RefCounted
 
-# Contrôleur gérant le cycle de jeu et orchestrant le modèle et le générateur de cartes.
+# Contrôleur gérant le cycle de jeu et reliant le modèle et le générateur de cartes.
 
 # Instances uniques du modèle et du générateur
 var partie: Partie
