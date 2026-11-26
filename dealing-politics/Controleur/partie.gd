@@ -93,3 +93,48 @@ func finirTour() -> void:
 		partieTerminee.emit()
 	else:
 		commencerNouveauTour()
+
+
+# =====================
+# Interface pour la Vue 
+# =====================
+
+# Renvoie la main de cartes active du tour en cours
+func obtenirMain() -> Array[StructureCarte]:
+	return mainCartes
+
+
+# Renvoie le total de followers acquis
+func obtenirTotalFollowers() -> int:
+	return partie.totalFollowers()
+
+
+# Renvoie le nombre de followers d'une orientation précise (-2 à +2)
+func obtenirFollowersDe(orientation: int) -> int:
+	return partie.followersDe(orientation)
+
+
+# Renvoie l'orientation moyenne pondérée (entre 0.0 et 100.0, 50.0 étant neutre) pour le curseur
+func obtenirOrientationMoyenne() -> float:
+	return partie.orientationMoyenne()
+
+
+# Renvoie le numéro du tour en cours (ne pas appeler si la partie est terminée)
+func obtenirNumeroTour() -> int:
+	assert(not partie.estTerminee(), "Impossible de demander le numéro de tour : la partie est terminée !")
+	return partie.numeroTour()
+
+
+# Renvoie le nombre de followers rapporté par une carte donnée
+func obtenirFollowersDeLaCarte(uneCarte: StructureCarte) -> int:
+	return partie.followersDeLaCarte(uneCarte)
+
+
+# Indique si les boutiques sont débloquées
+func storesDebloques() -> bool:
+	return partie.storesDebloques()
+
+
+# Indique si la partie est terminée
+func partieEstTerminee() -> bool:
+	return partie.estTerminee()
