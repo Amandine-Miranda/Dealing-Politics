@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://rl0yxuoqf33p"
-path="res://.godot/imported/CurseurJauge.png-5cdd0851af6fa76efb9848b6d261763f.ctex"
+path="res://.godot/imported/CurseurJauge.png-db58b93a47b3b5e1a75389530554b423.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/CurseurJauge.png"
-dest_files=["res://.godot/imported/CurseurJauge.png-5cdd0851af6fa76efb9848b6d261763f.ctex"]
+source_file="res://assets/CurseurJauge.png"
+dest_files=["res://.godot/imported/CurseurJauge.png-db58b93a47b3b5e1a75389530554b423.ctex"]
 
 [params]
 

@@ -1,22 +1,22 @@
 [gd_scene format=4 uid="uid://cqbvl2dm5mib6"]
 
 [ext_resource type="Script" uid="uid://dlsesnqy653bd" path="res://Vue/jeu.gd" id="1_5q2qw"]
-[ext_resource type="VideoStream" uid="uid://bs3t8pp67xung" path="res://Assets/bg.ogv" id="2_5q2qw"]
-[ext_resource type="Texture2D" uid="uid://fnhy3exytwdy" path="res://Assets/ScalableBorder.png" id="3_qgcx1"]
-[ext_resource type="Theme" uid="uid://blsmcnreqm7dd" path="res://Assets/new_theme.res" id="4_6icoi"]
-[ext_resource type="Texture2D" uid="uid://0plhe3fgyfrx" path="res://Assets/PlasticTexture.png" id="5_tkjq4"]
-[ext_resource type="Texture2D" uid="uid://crhjr2a0k6pwk" path="res://Assets/iconeCaddie.png" id="6_dvuey"]
-[ext_resource type="Texture2D" uid="uid://byis40x1eoopg" path="res://Assets/JaugePolitique.png" id="7_rcu3v"]
-[ext_resource type="Texture2D" uid="uid://rl0yxuoqf33p" path="res://Assets/CurseurJauge.png" id="8_6chti"]
+[ext_resource type="VideoStream" uid="uid://bs3t8pp67xung" path="res://assets/bg.ogv" id="2_5q2qw"]
+[ext_resource type="Texture2D" uid="uid://fnhy3exytwdy" path="res://assets/ScalableBorder.png" id="3_qgcx1"]
+[ext_resource type="Theme" uid="uid://blsmcnreqm7dd" path="res://assets/new_theme.res" id="4_6icoi"]
+[ext_resource type="Texture2D" uid="uid://0plhe3fgyfrx" path="res://assets/PlasticTexture.png" id="5_tkjq4"]
+[ext_resource type="Texture2D" uid="uid://crhjr2a0k6pwk" path="res://assets/iconeCaddie.png" id="6_dvuey"]
+[ext_resource type="Texture2D" uid="uid://byis40x1eoopg" path="res://assets/JaugePolitique.png" id="7_rcu3v"]
+[ext_resource type="Texture2D" uid="uid://rl0yxuoqf33p" path="res://assets/CurseurJauge.png" id="8_6chti"]
 [ext_resource type="Script" uid="uid://dcv62ge01hrf3" path="res://Vue/carteMenuSubViewPort.gd" id="9_ncqaw"]
 [ext_resource type="Script" uid="uid://c2hdmicpccx0x" path="res://Vue/carteMenu.gd" id="10_2klve"]
-[ext_resource type="Material" uid="uid://b3j35hmb3o4d4" path="res://Assets/textureCarte.tres" id="11_4dgkq"]
-[ext_resource type="FontFile" uid="uid://lldqqhws61ou" path="res://Assets/GenericMobileSystemNuevo.ttf" id="12_ncqaw"]
+[ext_resource type="Material" uid="uid://b3j35hmb3o4d4" path="res://assets/textureCarte.tres" id="11_4dgkq"]
+[ext_resource type="FontFile" uid="uid://lldqqhws61ou" path="res://assets/GenericMobileSystemNuevo.ttf" id="12_ncqaw"]
 [ext_resource type="Texture2D" uid="uid://4xesixaxqrsu" path="res://CartesVariantes/RareNeutre.png" id="13_m48f7"]
 [ext_resource type="Texture2D" uid="uid://b6uq7ce6154en" path="res://CartesVariantes/CommuneGauche.png" id="14_gmsuu"]
 [ext_resource type="Texture2D" uid="uid://bb18tsoyedu8" path="res://CartesVariantes/PeuCommuneDroite.png" id="15_p1yu2"]
-[ext_resource type="Texture2D" uid="uid://glafe2jyuj35" path="res://Assets/FondBoutonOFF.png" id="16_2klve"]
-[ext_resource type="Texture2D" uid="uid://blynjvbekoelt" path="res://Assets/ScalableBorderLowerOpacity.png" id="17_d3htv"]
+[ext_resource type="Texture2D" uid="uid://glafe2jyuj35" path="res://assets/FondBoutonOFF.png" id="16_2klve"]
+[ext_resource type="Texture2D" uid="uid://blynjvbekoelt" path="res://assets/ScalableBorderLowerOpacity.png" id="17_d3htv"]
 
 [sub_resource type="Gradient" id="Gradient_incv7"]
 offsets = PackedFloat32Array(0.12033195, 0.5560166, 1)
@@ -395,6 +395,7 @@ width = 350.0
 [node name="TitreCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte1/CorpsCarte" unique_id=467398789]
 transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0, 1.0124931, 0.4806871)
 pixel_size = 0.001
+texture_filter = 2
 text = "Titre"
 font = ExtResource("12_ncqaw")
 font_size = 56
@@ -448,6 +449,7 @@ width = 350.0
 [node name="TitreCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte2/CorpsCarte" unique_id=983108801]
 transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0, 1.0124931, 0.4806871)
 pixel_size = 0.001
+texture_filter = 2
 text = "Titre"
 font = ExtResource("12_ncqaw")
 font_size = 56
@@ -493,6 +495,7 @@ width = 350.0
 [node name="TitreCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte3/CorpsCarte" unique_id=88174755]
 transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0, 1.0124931, 0.4806871)
 pixel_size = 0.001
+texture_filter = 2
 text = "Titre"
 font = ExtResource("12_ncqaw")
 font_size = 56
@@ -538,6 +541,7 @@ width = 350.0
 [node name="TitreCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte4/CorpsCarte" unique_id=1033289880]
 transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0, 1.0124931, 0.4806871)
 pixel_size = 0.001
+texture_filter = 2
 text = "Titre"
 font = ExtResource("12_ncqaw")
 font_size = 56

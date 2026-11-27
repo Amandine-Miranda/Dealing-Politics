@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://xrfgknpbxmkn"
-path.s3tc="res://.godot/imported/FondBoutonON.png-b7c7d4ff3ab688a1f2d34ce5deb09241.s3tc.ctex"
+path.s3tc="res://.godot/imported/FondBoutonON.png-32563847b073dffd3f4af0d4d33587c1.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Assets/FondBoutonON.png"
-dest_files=["res://.godot/imported/FondBoutonON.png-b7c7d4ff3ab688a1f2d34ce5deb09241.s3tc.ctex"]
+source_file="res://assets/FondBoutonON.png"
+dest_files=["res://.godot/imported/FondBoutonON.png-32563847b073dffd3f4af0d4d33587c1.s3tc.ctex"]
 
 [params]
 

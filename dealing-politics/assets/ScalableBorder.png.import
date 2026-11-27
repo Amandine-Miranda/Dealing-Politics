@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://fnhy3exytwdy"
-path="res://.godot/imported/ScalableBorder.png-260a600a1ed451fc2b0bc2e72a13a703.ctex"
+path="res://.godot/imported/ScalableBorder.png-34076cf6419f8e624ae72eee466b5449.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/ScalableBorder.png"
-dest_files=["res://.godot/imported/ScalableBorder.png-260a600a1ed451fc2b0bc2e72a13a703.ctex"]
+source_file="res://assets/ScalableBorder.png"
+dest_files=["res://.godot/imported/ScalableBorder.png-34076cf6419f8e624ae72eee466b5449.ctex"]
 
 [params]
 

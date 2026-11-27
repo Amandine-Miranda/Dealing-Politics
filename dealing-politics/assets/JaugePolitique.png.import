@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://byis40x1eoopg"
-path="res://.godot/imported/JaugePolitique.png-b8ecb1fb8efbc3fbc14220bbb0eb5d01.ctex"
+path="res://.godot/imported/JaugePolitique.png-3259c54ad865f84f2215d351e9859328.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/JaugePolitique.png"
-dest_files=["res://.godot/imported/JaugePolitique.png-b8ecb1fb8efbc3fbc14220bbb0eb5d01.ctex"]
+source_file="res://assets/JaugePolitique.png"
+dest_files=["res://.godot/imported/JaugePolitique.png-3259c54ad865f84f2215d351e9859328.ctex"]
 
 [params]
 
