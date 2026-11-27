@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b3j35hmb3o4d4"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0tgpv"]
+load_path = "res://.godot/imported/CommuneNeutre.png-2893e57b37076e15b6ea0ef51d4ea334.s3tc.ctex"
+
+[resource]
+albedo_texture = SubResource("CompressedTexture2D_0tgpv")
+uv1_scale = Vector3(0.678, 0.332, 0.665)
+uv1_offset = Vector3(0.48, -0.515, 0)
+uv1_triplanar = true
+texture_filter = 0
+texture_repeat = false
+grow = true
