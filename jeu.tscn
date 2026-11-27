@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://byis40x1eoopg" path="res://JaugePolitique.png" id="4_aw23n"]
 [ext_resource type="Texture2D" uid="uid://rl0yxuoqf33p" path="res://CurseurJauge.png" id="5_0sqbu"]
 [ext_resource type="Texture2D" uid="uid://crhjr2a0k6pwk" path="res://iconeCaddie.png" id="5_o5b5a"]
-[ext_resource type="Texture2D" uid="uid://c7oxijiio0kti" path="res://PlasticTexture.png" id="5_poe8c"]
+[ext_resource type="Texture2D" uid="uid://0plhe3fgyfrx" path="res://PlasticTexture.png" id="5_poe8c"]
 [ext_resource type="FontFile" uid="uid://lldqqhws61ou" path="res://GenericMobileSystemNuevo.ttf" id="8_0sqbu"]
 [ext_resource type="Theme" uid="uid://blsmcnreqm7dd" path="res://new_theme.res" id="9_xsp2q"]
 [ext_resource type="Texture2D" uid="uid://glafe2jyuj35" path="res://FondBoutonOFF.png" id="10_incv7"]
@@ -404,6 +404,20 @@ text = "Bonus"
 font = ExtResource("8_0sqbu")
 font_size = 42
 
+[node name="btnCarte1" type="Button" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte1" unique_id=326495102]
+anchors_preset = -1
+anchor_left = 0.022000002
+anchor_top = 0.101
+anchor_right = 0.22600001
+anchor_bottom = 0.5
+offset_left = -7.000004
+offset_top = -11.650002
+offset_right = -6.0000305
+offset_bottom = -8.5
+size_flags_horizontal = 4
+size_flags_vertical = 4
+flat = true
+
 [node name="Carte2" type="Node3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport" unique_id=486081437]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.285, 0, 0)
 script = ExtResource("3_hp17q")
@@ -442,6 +456,13 @@ text = "Bonus"
 font = ExtResource("8_0sqbu")
 font_size = 42
 
+[node name="btnCarte2" type="Button" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte2" unique_id=1075246091]
+offset_left = 412.0
+offset_top = 105.5
+offset_right = 724.0
+offset_bottom = 566.5
+flat = true
+
 [node name="Carte3" type="Node3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport" unique_id=705360817]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.285, 0, 0)
 script = ExtResource("3_hp17q")
@@ -478,6 +499,13 @@ pixel_size = 0.001
 text = "Bonus"
 font = ExtResource("8_0sqbu")
 font_size = 42
+
+[node name="btnCarte3" type="Button" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte3" unique_id=1909354209]
+offset_left = 784.0
+offset_top = 105.5
+offset_right = 1091.0
+offset_bottom = 563.5
+flat = true
 
 [node name="Carte4" type="Node3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport" unique_id=934164262]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, 0)
@@ -516,6 +544,13 @@ text = "Bonus"
 font = ExtResource("8_0sqbu")
 font_size = 42
 
+[node name="btnCarte4" type="Button" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte4" unique_id=614884654]
+offset_left = 1148.0
+offset_top = 106.5
+offset_right = 1455.0
+offset_bottom = 565.5
+flat = true
+
 [node name="btnValiderMargeBox" type="MarginContainer" parent="fenetreJeu/jeuPrincipal" unique_id=872305709]
 layout_mode = 2
 theme_override_constants/margin_top = 80
@@ -548,3 +583,27 @@ patch_margin_left = 50
 patch_margin_top = 30
 patch_margin_right = 50
 patch_margin_bottom = 30
+
+[node name="btnMenu" type="Button" parent="." unique_id=601752537]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -124.0
+offset_top = -31.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+offset_transform_enabled = true
+theme = ExtResource("9_xsp2q")
+text = "Menu Principal"
+flat = true
+
+[connection signal="button_up" from="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte1/btnCarte1" to="." method="_on_btn_carte_1_button_up"]
+[connection signal="button_up" from="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte2/btnCarte2" to="." method="_on_btn_carte_2_button_up"]
+[connection signal="button_up" from="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte3/btnCarte3" to="." method="_on_btn_carte_3_button_up"]
+[connection signal="button_up" from="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte4/btnCarte4" to="." method="_on_btn_carte_4_button_up"]
+[connection signal="button_up" from="btnMenu" to="." method="_on_btn_menu_button_up"]

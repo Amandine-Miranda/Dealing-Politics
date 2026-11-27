@@ -9,7 +9,23 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+	
+
+func _on_btn_carte_1_button_up() -> void:
+	pass
+	
+
+func _on_btn_carte_2_button_up() -> void:
+	pass # Replace with function body.
 
 
-func _on_menu_return_pressed() -> void:
-	get_tree().change_scene_to_file("res://menu.scn") # Replace with function body.
+func _on_btn_carte_3_button_up() -> void:
+	pass # Replace with function body.
+
+
+func _on_btn_carte_4_button_up() -> void:
+	pass # Replace with function body.
+
+
+func _on_btn_menu_button_up() -> void:
+	get_tree().change_scene_to_file("res://menu.scn")

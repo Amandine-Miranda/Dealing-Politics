@@ -10,3 +10,4 @@ uv1_offset = Vector3(0.48, -0.515, 0)
 uv1_triplanar = true
 texture_filter = 0
 texture_repeat = false
+grow = true
