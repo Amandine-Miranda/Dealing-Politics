@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://b0sly0i2fprl4"]
 
 [ext_resource type="Script" uid="uid://v5ttsvbm54sw" path="res://Vue/options.gd" id="1_p8250"]
-[ext_resource type="VideoStream" uid="uid://bs3t8pp67xung" path="res://Assets/bg.ogv" id="2_ao2gm"]
-[ext_resource type="FontFile" uid="uid://clx13gnna5ocv" path="res://Assets/balatro.otf" id="2_p8250"]
-[ext_resource type="Texture2D" uid="uid://c68oh6huc7ivj" path="res://Assets/checkbox_checked.png" id="3_kls10"]
-[ext_resource type="Texture2D" uid="uid://0ltp82alp86q" path="res://Assets/checkbox_normal.png" id="4_0kfld"]
-[ext_resource type="Texture2D" uid="uid://dpkpoje61pln3" path="res://Assets/SliderCircle.png" id="6_kls10"]
+[ext_resource type="VideoStream" uid="uid://bs3t8pp67xung" path="res://assets/bg.ogv" id="2_ao2gm"]
+[ext_resource type="FontFile" uid="uid://clx13gnna5ocv" path="res://assets/balatro.otf" id="2_p8250"]
+[ext_resource type="Texture2D" uid="uid://c68oh6huc7ivj" path="res://assets/checkbox_checked.png" id="3_kls10"]
+[ext_resource type="Texture2D" uid="uid://0ltp82alp86q" path="res://assets/checkbox_normal.png" id="4_0kfld"]
+[ext_resource type="Texture2D" uid="uid://dpkpoje61pln3" path="res://assets/SliderCircle.png" id="6_kls10"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_h6c1k"]
 color = Color(1, 1, 1, 1)

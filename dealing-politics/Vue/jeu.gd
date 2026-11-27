@@ -28,4 +28,4 @@ func _on_btn_carte_4_button_up() -> void:
 
 
 func _on_btn_menu_button_up() -> void:
-	get_tree().change_scene_to_file("res://menu.scn")
+	get_tree().change_scene_to_file("res://Vue/menu.scn")

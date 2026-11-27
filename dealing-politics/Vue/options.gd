@@ -44,7 +44,7 @@ func _on_windowedchkbox_pressed() -> void:
 
 
 func _on_return_to_menu_pressed() -> void:
-	get_tree().change_scene_to_file("res://menu.scn")
+	get_tree().change_scene_to_file("res://Vue/menu.scn")
 
 
 func _on_master_value_changed(value: float) -> void:
