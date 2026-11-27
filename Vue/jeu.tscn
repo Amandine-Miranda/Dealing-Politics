@@ -122,6 +122,7 @@ texture_margin_right = 50.0
 texture_margin_bottom = 15.0
 
 [node name="nodeJeu" type="Control" unique_id=1790339709]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -129,7 +130,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_5q2qw")
-metadata/_edit_use_anchors_ = true
 
 [node name="videoArrierePlan" type="VideoStreamPlayer" parent="." unique_id=1072601742]
 layout_mode = 1
@@ -241,9 +241,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -137.5
-offset_top = -200.0
+offset_top = -250.0
 offset_right = 137.5
-offset_bottom = 200.0
+offset_bottom = 252.99976
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_top = 100
@@ -251,6 +251,7 @@ theme_override_constants/margin_top = 100
 [node name="contourCacheCarte" type="NinePatchRect" parent="fenetreJeu/sideBarStatsBoutique/contourSideBar/fondSideBar/cacheCarteMargeBox" unique_id=719974581]
 custom_minimum_size = Vector2(300, 400)
 custom_maximum_size = Vector2(275, 400)
+clip_contents = true
 layout_mode = 2
 texture = ExtResource("3_qgcx1")
 region_rect = Rect2(0, 8, 586, 578)
@@ -264,7 +265,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 9.0
+offset_top = 8.5
+offset_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("5_tkjq4")
@@ -286,6 +288,7 @@ patch_margin_right = 30
 patch_margin_bottom = 30
 
 [node name="btnStore" type="Button" parent="fenetreJeu/sideBarStatsBoutique/contourSideBar/fondSideBar/contourStore" unique_id=1676652820]
+texture_filter = 1
 custom_minimum_size = Vector2(300, 200)
 custom_maximum_size = Vector2(300, 200)
 layout_mode = 1
@@ -303,14 +306,13 @@ grow_vertical = 2
 theme = ExtResource("4_6icoi")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
-theme_override_constants/icon_max_width = 192
+theme_override_constants/icon_max_width = 172
 theme_override_font_sizes/font_size = 50
 text = "Store"
 icon = ExtResource("6_dvuey")
 flat = true
 icon_alignment = 1
 vertical_icon_alignment = 0
-expand_icon = true
 
 [node name="jeuPrincipal" type="VBoxContainer" parent="fenetreJeu" unique_id=727798491]
 layout_mode = 2
@@ -400,6 +402,7 @@ font_size = 56
 [node name="BonusCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte1/CorpsCarte" unique_id=1974412722]
 transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0.01356542, -0.84824395, 0.41296622)
 pixel_size = 0.001
+texture_filter = 0
 text = "Bonus"
 font = ExtResource("12_ncqaw")
 font_size = 42
@@ -410,10 +413,10 @@ anchor_left = 0.022000002
 anchor_top = 0.101
 anchor_right = 0.22600001
 anchor_bottom = 0.5
-offset_left = -7.000004
-offset_top = -11.650002
-offset_right = -6.0000305
-offset_bottom = -8.5
+offset_left = -42.000004
+offset_top = -60.65
+offset_right = 26.99997
+offset_bottom = 30.5
 size_flags_horizontal = 4
 size_flags_vertical = 4
 flat = true
@@ -452,6 +455,7 @@ font_size = 56
 [node name="BonusCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte2/CorpsCarte" unique_id=1980127837]
 transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0.01356542, -0.84824395, 0.41296622)
 pixel_size = 0.001
+texture_filter = 0
 text = "Bonus"
 font = ExtResource("12_ncqaw")
 font_size = 42
@@ -496,6 +500,7 @@ font_size = 56
 [node name="BonusCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte3/CorpsCarte" unique_id=1529599701]
 transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0.01356542, -0.84824395, 0.41296622)
 pixel_size = 0.001
+texture_filter = 0
 text = "Bonus"
 font = ExtResource("12_ncqaw")
 font_size = 42
@@ -540,6 +545,7 @@ font_size = 56
 [node name="BonusCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte4/CorpsCarte" unique_id=826603039]
 transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0.01356542, -0.84824395, 0.41296622)
 pixel_size = 0.001
+texture_filter = 0
 text = "Bonus"
 font = ExtResource("12_ncqaw")
 font_size = 42
