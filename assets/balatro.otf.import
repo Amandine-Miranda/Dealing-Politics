@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://clx13gnna5ocv"
-path="res://.godot/imported/balatro.otf-9066acc60622b20658d3aa6c67895843.fontdata"
+path="res://.godot/imported/balatro.otf-3d9dbbe39790dd4b068746984cf0b13c.fontdata"
 
 [deps]
 
-source_file="res://assets/balatro.otf"
-dest_files=["res://.godot/imported/balatro.otf-9066acc60622b20658d3aa6c67895843.fontdata"]
+source_file="res://Assets/balatro.otf"
+dest_files=["res://.godot/imported/balatro.otf-3d9dbbe39790dd4b068746984cf0b13c.fontdata"]
 
 [params]
 

@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://lldqqhws61ou"
-path="res://.godot/imported/GenericMobileSystemNuevo.ttf-959ebde1c81382bce1cb050c02be05ee.fontdata"
+path="res://.godot/imported/GenericMobileSystemNuevo.ttf-99fa2b9f6cfa62622f6478a7052cd72b.fontdata"
 
 [deps]
 
-source_file="res://assets/GenericMobileSystemNuevo.ttf"
-dest_files=["res://.godot/imported/GenericMobileSystemNuevo.ttf-959ebde1c81382bce1cb050c02be05ee.fontdata"]
+source_file="res://Assets/GenericMobileSystemNuevo.ttf"
+dest_files=["res://.godot/imported/GenericMobileSystemNuevo.ttf-99fa2b9f6cfa62622f6478a7052cd72b.fontdata"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c8wt6jtq806ao"
-path.s3tc="res://.godot/imported/EssaiRareGauche1.png-155f336116b315e6d6cf83c1869fb78a.s3tc.ctex"
+path.s3tc="res://.godot/imported/EssaiRareGauche1.png-7741bebcb3d4553a940f70e29d36c648.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/EssaiRareGauche1.png"
-dest_files=["res://.godot/imported/EssaiRareGauche1.png-155f336116b315e6d6cf83c1869fb78a.s3tc.ctex"]
+source_file="res://Assets/EssaiRareGauche1.png"
+dest_files=["res://.godot/imported/EssaiRareGauche1.png-7741bebcb3d4553a940f70e29d36c648.s3tc.ctex"]
 
 [params]
 

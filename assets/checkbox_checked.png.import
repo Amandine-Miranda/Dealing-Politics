@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c68oh6huc7ivj"
-path="res://.godot/imported/checkbox_checked.png-97aaccc3c87f79ce3ac149c795539878.ctex"
+path="res://.godot/imported/checkbox_checked.png-0dac7a2cba4d9c7617bd6b70cada0b5e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/checkbox_checked.png"
-dest_files=["res://.godot/imported/checkbox_checked.png-97aaccc3c87f79ce3ac149c795539878.ctex"]
+source_file="res://Assets/checkbox_checked.png"
+dest_files=["res://.godot/imported/checkbox_checked.png-0dac7a2cba4d9c7617bd6b70cada0b5e.ctex"]
 
 [params]
 

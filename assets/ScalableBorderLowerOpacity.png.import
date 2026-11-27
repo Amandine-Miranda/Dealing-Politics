@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://blynjvbekoelt"
-path="res://.godot/imported/ScalableBorderLowerOpacity.png-8b4be9818d114c423592c4cd7dc831d8.ctex"
+path="res://.godot/imported/ScalableBorderLowerOpacity.png-1c146092b3840a795900f0c51603512c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ScalableBorderLowerOpacity.png"
-dest_files=["res://.godot/imported/ScalableBorderLowerOpacity.png-8b4be9818d114c423592c4cd7dc831d8.ctex"]
+source_file="res://Assets/ScalableBorderLowerOpacity.png"
+dest_files=["res://.godot/imported/ScalableBorderLowerOpacity.png-1c146092b3840a795900f0c51603512c.ctex"]
 
 [params]
 
