@@ -612,6 +612,39 @@ theme = ExtResource("4_6icoi")
 text = "Menu Principal"
 flat = true
 
+[node name="fenetreBoutique" type="VBoxContainer" parent="." unique_id=1515214220]
+layout_mode = 0
+offset_left = 404.0
+offset_top = 1097.5
+offset_right = 1920.0
+offset_bottom = 1165.5
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="contourFenetreBoutique" type="NinePatchRect" parent="fenetreBoutique" unique_id=360575522]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("3_qgcx1")
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 20
+patch_margin_bottom = 20
+
+[node name="titreBoutique" type="Label" parent="fenetreBoutique/contourFenetreBoutique" unique_id=1825187248]
+layout_mode = 0
+offset_left = 642.0
+offset_right = 874.0
+offset_bottom = 64.0
+size_flags_horizontal = 4
+theme = ExtResource("4_6icoi")
+theme_override_font_sizes/font_size = 64
+text = "Boutique :"
+
+[node name="cartesBoutique" type="HFlowContainer" parent="fenetreBoutique/contourFenetreBoutique" unique_id=867366439]
+layout_mode = 0
+offset_right = 1516.0
+offset_bottom = 64.0
+
 [connection signal="button_up" from="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte1/btnCarte1" to="." method="_on_btn_carte_1_button_up"]
 [connection signal="button_up" from="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte2/btnCarte2" to="." method="_on_btn_carte_2_button_up"]
 [connection signal="button_up" from="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte3/btnCarte3" to="." method="_on_btn_carte_3_button_up"]
