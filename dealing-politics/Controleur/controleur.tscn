@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dr12t3ntrfd63"]
+
+[ext_resource type="Script" uid="uid://8hm28bp3m1gq" path="res://Controleur/controleur.gd" id="1_khc1f"]
+
+[node name="Controleur" type="Node2D" unique_id=866749845]
+script = ExtResource("1_khc1f")
