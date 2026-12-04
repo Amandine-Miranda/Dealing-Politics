@@ -18,6 +18,8 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 Vfxplayer="*uid://b6iqvy8evpyr5"
 MusicController="*uid://dsetbyd1r7swt"
+config/icon="res://icon.svg"
+run/main_scene="uid://bgf2matpsoje8"
 
 [display]
 
