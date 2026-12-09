@@ -117,3 +117,16 @@ func creerCartesStore(organisme: StructureCarte.Organisme, nombre: int) -> Array
 			var rarete := generateurAleatoire.rand_weighted(Equilibrage.POIDS_RARETE_STORE)
 			cartes.append(StructureCarte.new(entree["nom"], entree["description"], int(cle), rarete, organisme))
 	return cartes
+
+
+# Crée un "nombre" de cartes différentes pour le deck payant : uniquement des raretés élevées
+# (poids dans Equilibrage.POIDS_RARETE_PAYANT), avec une orientation au hasard.
+func creerCartesPayantes(nombre: int) -> Array[StructureCarte]:
+	var cartes: Array[StructureCarte] = []
+	while cartes.size() < nombre:
+		var rarete := generateurAleatoire.rand_weighted(Equilibrage.POIDS_RARETE_PAYANT)
+		var uneCarte := creerCarte(choixOrientation(), rarete)
+		# pas deux fois la même carte dans les offres
+		if not contientNom(cartes, uneCarte.nom):
+			cartes.append(uneCarte)
+	return cartes
