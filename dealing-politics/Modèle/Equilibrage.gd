@@ -44,25 +44,8 @@ const NB_OFFRES_STORE := 3 # cartes affichées dans une boutique
 # Followers totaux nécessaires pour débloquer les boutiques
 const SEUIL_STORES := 15000
 
-# Argent : le joueur peut demander du soutien à ses followers à tout moment (dons, abonnements...).
-# Les DEMANDES_SANS_LASSITUDE premières demandes sont gratuites ; ensuite les followers se lassent
-# et PERTE_LASSITUDE de chaque catégorie de followers s'en va à chaque nouvelle demande.
-const ARGENT_PAR_FOLLOWER := 0.10   # euros par follower
-const BONUS_COHERENCE_ARGENT := 0.5   # jusqu'à +50 % quand le curseur est en butée
-const VARIATION_ARGENT := 0.2   # le gain est multiplié par un nombre entre 0.8 et 1.2
-const DEMANDES_SANS_LASSITUDE := 2
-const PERTE_LASSITUDE := 0.25
-
 # Nombre de backlashs à partir duquel l'organisation opposée au joueur ferme sa boutique
 const SEUIL_BACKLASH_FERMETURE := 3
-
-# Deck payant : des cartes rares ou épiques, achetées avec l'argent du joueur.
-# Poids du tirage de la rareté : [commun, peu commun, rare, épique, légendaire]
-const POIDS_RARETE_PAYANT := [0.0, 0.0, 80.0, 20.0, 0.0]
-# Cartes proposées à chaque tour dans le deck payant
-const NB_OFFRES_PAYANTES := 3
-# Prix d'une carte payante selon sa rareté (indice = valeur de StructureCarte.Rarete).
-const PRIX_PAR_RARETE := [500, 1500, 6000, 15000, 40000]
 
 # Fidélité de l'audience : une carte éloignée de l'audience actuelle rapporte moins de followers.
 # L'écart (0 à 4) est la distance entre l'orientation de la carte et l'orientation moyenne des followers.
@@ -136,17 +119,6 @@ static func orientationMoyenneMax() -> float:
 		# i - 2 : la catégorie 0 vaut -2, la 2 vaut 0, la 4 vaut +2
 		somme += REPARTITION[4][i] * (i - 2)
 	return somme
-
-# Argent gagné en demandant du soutien aux followers.
-# tirage : nombre entre 0 et 1 (donné par le controleur). 0 donne -20 %, 0.5 donne le gain normal, 1 donne +20 %.
-# Exemple : 50 000 followers, curseur à 0.8, tirage 0.5 donne 50 000 × 0.10 × 1.4 = 7 000
-static func gainDemandeArgent(totalFollowers: int, positionCurseur: float, tirage: float) -> int:
-	# absf : un curseur à gauche ou à droite donne le même bonus
-	var coherence := 1.0 + BONUS_COHERENCE_ARGENT * absf(positionCurseur)
-	var variation := 1.0 - VARIATION_ARGENT + 2.0 * VARIATION_ARGENT * tirage
-	# roundi plutôt que int : évite de perdre 1 € à cause des arrondis des nombres à virgule
-	return roundi(totalFollowers * ARGENT_PAR_FOLLOWER * coherence * variation)
-
 
 # Coefficient (de COEFF_MINIMUM à 1.0) appliqué aux followers d'une carte selon l'écart avec l'audience.
 # Exemples : écart 1 donne 1.0, écart 2 donne 0.75, écart 3 donne 0.5, écart 4 donne 0.25
