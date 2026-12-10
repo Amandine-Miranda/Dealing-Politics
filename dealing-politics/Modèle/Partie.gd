@@ -14,12 +14,6 @@ var toursRestants: int = Equilibrage.NB_TOURS
 # Nombre de backlashs subis pendant la partie (servira à la monétisation et au verdict de fin)
 var nbBacklashs: int = 0
 
-# Argent du joueur (en euros)
-var argent: int = 0
-
-# Nombre de fois où le joueur a demandé du soutien à ses followers
-var nbDemandes: int = 0
-
 # Boutiques fermées par leur organisation. Indice = StructureCarte.Organisme (AUCUN, CNC, SPONSORS)
 var storesFermes: Array[bool] = [false, false, false]
 
@@ -123,54 +117,6 @@ func fermerStoreOppose() -> void:
 # Une boutique est disponible si les boutiques sont débloquées et que cette organisation ne l'a pas fermée
 func storeDisponible(organisme: int) -> bool:
 	return storesDebloques() and not storesFermes[organisme]
-
-# Le joueur peut demander du soutien à ses followers à tout moment, tant que la partie n'est pas finie
-func peutDemanderArgent() -> bool:
-	return not estTerminee()
-
-# Demande du soutien aux followers. Le gain dépend du nombre de followers, de la cohérence de l'audience
-# (curseur) et d'un peu de hasard (tirage entre 0 et 1, donné par le controleur : randf()).
-# Au-delà de DEMANDES_SANS_LASSITUDE demandes, les followers se lassent et en perdent.
-# Renvoie {"gain": argent gagné, "perdu": followers perdus par lassitude}.
-# La demande prend le tour du joueur : le controleur appelle ensuite finirTour(), comme pour jouerCarte.
-func demanderArgent(tirage: float) -> Dictionary:
-	if not peutDemanderArgent():
-		return {"gain": 0, "perdu": 0}
-	var gain := Equilibrage.gainDemandeArgent(totalFollowers(), positionCurseur(), tirage)
-	argent += gain
-	nbDemandes += 1
-	var perdu := 0
-	if nbDemandes > Equilibrage.DEMANDES_SANS_LASSITUDE:
-		perdu = perdreParLassitude()
-	return {"gain": gain, "perdu": perdu}
-
-# Lassitude : chaque catégorie de followers perd PERTE_LASSITUDE. Renvoie les followers perdus.
-func perdreParLassitude() -> int:
-	var perdu := 0
-	for i in range(5):
-		var part := roundi(followersParOrientation[i] * Equilibrage.PERTE_LASSITUDE)
-		followersParOrientation[i] -= part
-		perdu += part
-	return perdu
-	
-
-# Prix d'une carte du deck payant, selon sa rareté
-func prixDe(uneCarte: StructureCarte) -> int:
-	return Equilibrage.PRIX_PAR_RARETE[uneCarte.rarete]
-
-# Le joueur peut acheter une carte s'il a assez d'argent et que la partie n'est pas finie
-func peutAcheter(uneCarte: StructureCarte) -> bool:
-	return not estTerminee() and argent >= prixDe(uneCarte)
-
-# Achète une carte du deck payant et la joue (comme jouerCarte : ne termine pas le tour).
-# tirage : nombre au hasard entre 0 et 1 pour le backlash (randf()), comme pour jouerCarte.
-# Renvoie les followers perdus par backlash, ou -1 si l'achat est impossible (pas assez d'argent).
-func acheterCarte(uneCarte: StructureCarte, tirage: float = 1.0) -> int:
-	if not peutAcheter(uneCarte):
-		return -1
-	argent -= prixDe(uneCarte)
-	return jouerCarte(uneCarte, tirage)
-
 
 # Followers que rapporterait cette carte à l'audience actuelle (sans la jouer) :
 # les followers de base, réduits si la carte est loin de l'orientation moyenne de l'audience.
