@@ -139,11 +139,6 @@ func followersRapportes(uneCarte: StructureCarte) -> int:
 		return total
 	return int(total * Equilibrage.coefficientAudience(ecartAvecAudience(uneCarte)))
 
-# Followers rapportés par une carte (nom utilisé par le contrôleur)
-func followersDeLaCarte(uneCarte: StructureCarte) -> int:
-	return followersRapportes(uneCarte)
-
 # Écart entre l'orientation d'une carte et l'orientation moyenne de l'audience (de 0.0 à 4.0)
 func ecartAvecAudience(uneCarte: StructureCarte) -> float:
 	return absf(uneCarte.orientation - orientationMoyenne())
-
