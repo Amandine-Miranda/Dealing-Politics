@@ -127,7 +127,7 @@ func obtenirNumeroTour() -> int:
 
 # Renvoie le nombre de followers rapporté par une carte donnée
 func obtenirFollowersDeLaCarte(uneCarte: StructureCarte) -> int:
-	return partie.followersDeLaCarte(uneCarte)
+	return partie.followersRapportes(uneCarte)
 
 
 # Indique si les boutiques sont débloquées
