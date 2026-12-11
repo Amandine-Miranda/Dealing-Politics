@@ -142,3 +142,15 @@ func followersRapportes(uneCarte: StructureCarte) -> int:
 # Écart entre l'orientation d'une carte et l'orientation moyenne de l'audience (de 0.0 à 4.0)
 func ecartAvecAudience(uneCarte: StructureCarte) -> float:
 	return absf(uneCarte.orientation - orientationMoyenne())
+
+# Part des followers aux deux extrêmes (extrême gauche + extrême droite), en pourcentage (0.0 à 100.0)
+func partExtreme() -> float:
+	return pourcentageDe(StructureCarte.Orientation.EXTREME_GAUCHE) + pourcentageDe(StructureCarte.Orientation.EXTREME_DROITE)
+
+# Cohérence de la partie, de 0.0 à 1.0 : part des cartes jouées qui étaient proches de l'audience du moment.
+# Renvoie 0.0 si aucune carte n'a été jouée (évite de diviser par 0)
+func coherence() -> float:
+	if nbCartesJouees == 0:
+		return 0.0
+	return float(nbCartesCoherentes) / nbCartesJouees
+
