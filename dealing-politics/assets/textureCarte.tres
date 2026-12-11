@@ -1,9 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://b3j35hmb3o4d4"]
 
-[ext_resource type="Texture2D" uid="uid://4xesixaxqrsu" path="res://assets/CartesVariantes/RareNeutre.png" id="1_kt58i"]
-
 [resource]
-albedo_texture = ExtResource("1_kt58i")
 uv1_scale = Vector3(0.678, 0.332, 0.665)
 uv1_offset = Vector3(0.48, -0.515, 0)
 uv1_triplanar = true

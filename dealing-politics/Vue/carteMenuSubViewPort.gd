@@ -7,10 +7,10 @@ func _ready() -> void:
 	# Ne remplit le tableau que s'il n'a pas déjà été configuré dans l'inspecteur
 	if card_node_3d.is_empty():
 		card_node_3d = [
-			$SubViewport/Carte1,
-			$SubViewport/Carte2,
-			$SubViewport/Carte3,
-			$SubViewport/Carte4
+			$fenetre3DCartes/Carte1,
+			$fenetre3DCartes/Carte2,
+			$fenetre3DCartes/Carte3,
+			$fenetre3DCartes/Carte4
 		]
 
 func _process(_delta: float) -> void:

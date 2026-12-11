@@ -21,7 +21,7 @@ func slide() -> void:
 		if _tween:
 			_tween.kill()
 		_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		_tween.tween_property(self, "position:y", 1280, 0.75)
+		_tween.tween_property(self, "position:y", get_viewport_rect().size.y+200, 0.75)
 	else:
 		estCache = true
 		if _tween:
