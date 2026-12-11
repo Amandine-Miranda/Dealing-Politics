@@ -11,7 +11,7 @@ var followersParOrientation: Array[int] = [0, 0, 0, 0, 0]
 # Nombre de tours restants
 var toursRestants: int = Equilibrage.NB_TOURS
 
-# Nombre de backlashs subis pendant la partie (servira à la monétisation et au verdict de fin)
+# Nombre de backlashs subis pendant la partie (sert au verdict de fin et à la fermeture des boutiques)
 var nbBacklashs: int = 0
 
 # Pour le bilan de fin de partie : cartes jouées, dont celles proches de l'audience du moment,
