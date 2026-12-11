@@ -116,7 +116,7 @@ func obtenirFollowersDe(orientation: int) -> int:
 
 # Renvoie l'orientation moyenne pondérée (entre 0.0 et 100.0, 50.0 étant neutre) pour le curseur
 func obtenirOrientationMoyenne() -> float:
-	return partie.orientationMoyenne()
+	return (partie.positionCurseur() + 1.0) * 50.0
 
 
 # Renvoie le numéro du tour en cours (ne pas appeler si la partie est terminée)
