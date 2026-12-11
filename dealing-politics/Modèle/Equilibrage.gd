@@ -37,6 +37,16 @@ const PERTE_BACKLASH := 0.3
 # Écart d'orientation à partir duquel un follower est "éloigné" de la carte (2 crans ou plus)
 const ECART_BACKLASH := 2
 
+# Bilan de fin de partie : part des followers qui deviennent des voix (très peu !).
+# Une visibilité n'est pas une influence électorale : 0,5 % des followers en général,
+# 2 % si la partie a été cohérente et sans trop de backlashs (moins de SEUIL_BACKLASH_FERMETURE).
+const TAUX_INFLUENCE := 0.005
+const TAUX_INFLUENCE_COHERENT := 0.02
+# Partie cohérente : au moins 70 % des cartes jouées sont proches de l'audience du moment
+const SEUIL_COHERENCE_BILAN := 0.7
+# Audience de niche : au moins 50 % des followers sont aux deux extrêmes
+const SEUIL_PART_EXTREME := 50.0
+
 # Pour le déroulement d'une partie (valeurs provisoires, à ajuster en testant)
 const NB_TOURS := 10 # nombre de tours d'une partie
 const TAILLE_MAIN := 4 # cartes proposées à chaque tour
