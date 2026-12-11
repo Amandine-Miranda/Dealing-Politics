@@ -40,7 +40,7 @@ func commencerNouveauTour() -> void:
 func jouerCarte(uneCarte: StructureCarte) -> void:
 	if partie.estTerminee():
 		return
-	partie.jouerCarte(uneCarte)
+	partie.jouerCarte(uneCarte, randf())
 	finirTour()
 
 
@@ -70,7 +70,7 @@ func ouvrirBoutique(organisme: StructureCarte.Organisme) -> Array[StructureCarte
 func choisirOffreBoutique(offre: StructureCarte) -> void:
 	if partie.estTerminee():
 		return
-	partie.jouerCarte(offre)
+	partie.jouerCarte(offre, randf())
 	finirTour()
 
 
