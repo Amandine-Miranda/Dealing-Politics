@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Dealing Politics"
-run/main_scene="uid://67xapp0rosqp"
+run/main_scene="uid://cqbvl2dm5mib6"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
@@ -31,6 +31,10 @@ window/stretch/aspect="expand"
 [dotnet]
 
 project/assembly_name="ProtoT3"
+
+[editor_plugins]
+
+enabled=PackedStringArray()
 
 [gui]
 

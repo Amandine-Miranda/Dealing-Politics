@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://crhjr2a0k6pwk" path="res://assets/iconeCaddie.png" id="6_dvuey"]
 [ext_resource type="Texture2D" uid="uid://byis40x1eoopg" path="res://assets/JaugePolitique.png" id="7_rcu3v"]
 [ext_resource type="Texture2D" uid="uid://rl0yxuoqf33p" path="res://assets/CurseurJauge.png" id="8_6chti"]
-[ext_resource type="Script" uid="uid://dcv62ge01hrf3" path="res://Vue/carteMenuSubViewPort.gd" id="9_ncqaw"]
 [ext_resource type="Script" uid="uid://c2hdmicpccx0x" path="res://Vue/carteMenu.gd" id="10_2klve"]
 [ext_resource type="Material" uid="uid://b3j35hmb3o4d4" path="res://assets/textureCarte.tres" id="11_4dgkq"]
 [ext_resource type="FontFile" uid="uid://lldqqhws61ou" path="res://assets/GenericMobileSystemNuevo.ttf" id="12_ncqaw"]
@@ -353,7 +352,6 @@ alignment = 1
 z_index = 1
 layout_mode = 2
 size_flags_horizontal = 3
-script = ExtResource("9_ncqaw")
 
 [node name="SubViewport" type="SubViewport" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer" unique_id=1302686446]
 transparent_bg = true
@@ -369,11 +367,11 @@ fov = 35.0
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport" unique_id=1396855026]
 
 [node name="Carte1" type="Node3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport" unique_id=116463727]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0.7640583, 0)
 script = ExtResource("10_2klve")
 
 [node name="CorpsCarte" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte1" unique_id=605948408]
-transform = Transform3D(0.33045337, 0, 0, 0, 0.2420667, 0, 0, 0, 0.049167033, -0.00999999, 0.803, 0)
+transform = Transform3D(0.33045337, 0, 0, 0, 0.2420667, 0, 0, 0, 0.049167033, -0.00999999, 0.03407502, 0)
 mesh = SubResource("ArrayMesh_aw23n")
 surface_material_override/0 = ExtResource("11_4dgkq")
 
@@ -423,11 +421,11 @@ size_flags_vertical = 4
 flat = true
 
 [node name="Carte2" type="Node3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport" unique_id=486081437]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.285, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.285, 0.75675833, 0)
 script = ExtResource("10_2klve")
 
 [node name="CorpsCarte" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte2" unique_id=159122212]
-transform = Transform3D(0.33045337, 0, 0, 0, 0.2420667, 0, 0, 0, 0.049167033, 0.011567712, 0.7980108, 0.002530396)
+transform = Transform3D(0.33045337, 0, 0, 0, 0.2420667, 0, 0, 0, 0.049167033, 0.011567712, 0.041252434, 0.002530396)
 mesh = SubResource("ArrayMesh_aw23n")
 surface_material_override/0 = SubResource("StandardMaterial3D_pijh1")
 
@@ -470,11 +468,11 @@ offset_bottom = 566.5
 flat = true
 
 [node name="Carte3" type="Node3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport" unique_id=705360817]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.285, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.285, 0.7514801, 0)
 script = ExtResource("10_2klve")
 
 [node name="CorpsCarte" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte3" unique_id=299479777]
-transform = Transform3D(0.33045337, 0, 0, 0, 0.2420667, 0, 0, 0, 0.049167033, 0, 0.8, 0)
+transform = Transform3D(0.33045337, 0, 0, 0, 0.2420667, 0, 0, 0, 0.049167033, 0, 0.04851991, 0)
 mesh = SubResource("ArrayMesh_y0xtp")
 
 [node name="ArrierePlanDescription" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte3/CorpsCarte" unique_id=636999638]
@@ -516,11 +514,11 @@ offset_bottom = 563.5
 flat = true
 
 [node name="Carte4" type="Node3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport" unique_id=934164262]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0.7780201, 0)
 script = ExtResource("10_2klve")
 
 [node name="CorpsCarte" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte4" unique_id=737613735]
-transform = Transform3D(0.33045337, 0, 0, 0, 0.2420667, 0, 0, 0, 0.049167033, -0.012436867, 0.8, 0)
+transform = Transform3D(0.33045337, 0, 0, 0, 0.2420667, 0, 0, 0, 0.049167033, -0.012436867, 0.020784259, 0)
 mesh = SubResource("ArrayMesh_u7gbx")
 
 [node name="ArrierePlanDescription" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/SubViewportContainer/SubViewport/Carte4/CorpsCarte" unique_id=1339496616]
