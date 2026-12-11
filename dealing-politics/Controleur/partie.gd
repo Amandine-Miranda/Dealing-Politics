@@ -138,3 +138,18 @@ func storesDebloques() -> bool:
 # Indique si la partie est terminée
 func partieEstTerminee() -> bool:
 	return partie.estTerminee()
+
+
+# Renvoie le nombre de backlashs subis depuis le début de la partie
+func obtenirNbBacklashs() -> int:
+	return partie.nbBacklashs
+
+
+# Renvoie le risque de backlash d'une carte (entre 0.0 et 1.0), pour l'afficher au joueur
+func obtenirRisqueBacklash(uneCarte: StructureCarte) -> float:
+	return partie.risqueBacklash(uneCarte)
+
+
+# Indique si une boutique est utilisable : débloquée et pas fermée par des backlashs
+func storeDisponible(organisme: StructureCarte.Organisme) -> bool:
+	return partie.storeDisponible(organisme)
