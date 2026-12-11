@@ -14,6 +14,12 @@ var toursRestants: int = Equilibrage.NB_TOURS
 # Nombre de backlashs subis pendant la partie (servira à la monétisation et au verdict de fin)
 var nbBacklashs: int = 0
 
+# Pour le bilan de fin de partie : cartes jouées, dont celles proches de l'audience du moment,
+# et followers perdus à cause des backlashs
+var nbCartesJouees: int = 0
+var nbCartesCoherentes: int = 0
+var followersPerdus: int = 0
+
 # Boutiques fermées par leur organisation. Indice = StructureCarte.Organisme (AUCUN, CNC, SPONSORS)
 var storesFermes: Array[bool] = [false, false, false]
 
@@ -24,6 +30,11 @@ var storesFermes: Array[bool] = [false, false, false]
 # Renvoie le nombre de followers perdus (0 s'il n'y a pas de backlash).
 # Ne termine pas le tour ! le controleur appelle ensuite finirTour().
 func jouerCarte(uneCarte: StructureCarte, tirage: float = 1.0) -> int:
+	# Pour le bilan : cette carte est-elle proche de l'audience du moment ? (on regarde avant d'ajouter ses followers)
+	# Premier tour : l'audience est vide, la carte est cohérente par définition.
+	nbCartesJouees += 1
+	if totalFollowers() == 0 or absf(uneCarte.orientation - orientationMoyenne()) <= Equilibrage.ECART_SANS_PERTE:
+		nbCartesCoherentes += 1
 	var total := followersRapportes(uneCarte)
 	var repartition := Equilibrage.repartirFollowers(uneCarte.orientation, total)
 	for i in range(5):
@@ -31,6 +42,7 @@ func jouerCarte(uneCarte: StructureCarte, tirage: float = 1.0) -> int:
 	if tirage < risqueBacklash(uneCarte):
 		nbBacklashs += 1
 		var perdu := perdreFollowersEloignes(uneCarte.orientation)
+		followersPerdus += perdu
 		# on regarde le curseur après la perte : c'est le camp actuel du joueur
 		fermerStoreOppose()
 		return perdu
