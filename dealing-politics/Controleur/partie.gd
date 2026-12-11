@@ -53,7 +53,7 @@ func passerTour() -> void:
 
 # Ouvre une boutique si elle est débloquée et génère les offres une seule fois par tour
 func ouvrirBoutique(organisme: StructureCarte.Organisme) -> Array[StructureCarte]:
-	if not partie.storesDebloques():
+	if not partie.storeDisponible(organisme):
 		return []
 
 	# Génération des offres une seule fois par boutique pour le tour en cours
