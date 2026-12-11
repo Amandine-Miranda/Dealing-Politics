@@ -33,7 +33,7 @@ func jouerCarte(uneCarte: StructureCarte, tirage: float = 1.0) -> int:
 	# Pour le bilan : cette carte est-elle proche de l'audience du moment ? (on regarde avant d'ajouter ses followers)
 	# Premier tour : l'audience est vide, la carte est cohérente par définition.
 	nbCartesJouees += 1
-	if totalFollowers() == 0 or absf(uneCarte.orientation - orientationMoyenne()) <= Equilibrage.ECART_SANS_PERTE:
+	if totalFollowers() == 0 or ecartAvecAudience(uneCarte) <= Equilibrage.ECART_SANS_PERTE:
 		nbCartesCoherentes += 1
 	var total := followersRapportes(uneCarte)
 	var repartition := Equilibrage.repartirFollowers(uneCarte.orientation, total)
@@ -137,9 +137,13 @@ func followersRapportes(uneCarte: StructureCarte) -> int:
 	# Audience vide (premier tour) : pas d'écart, la carte rapporte tout
 	if totalFollowers() == 0:
 		return total
-	var ecart := absf(uneCarte.orientation - orientationMoyenne())
-	return int(total * Equilibrage.coefficientAudience(ecart))
+	return int(total * Equilibrage.coefficientAudience(ecartAvecAudience(uneCarte)))
 
 # Followers rapportés par une carte (nom utilisé par le contrôleur)
 func followersDeLaCarte(uneCarte: StructureCarte) -> int:
 	return followersRapportes(uneCarte)
+
+# Écart entre l'orientation d'une carte et l'orientation moyenne de l'audience (de 0.0 à 4.0)
+func ecartAvecAudience(uneCarte: StructureCarte) -> float:
+	return absf(uneCarte.orientation - orientationMoyenne())
+
