@@ -5,7 +5,7 @@ class_name GenerateurCartes
 # Fichiers qui contiennent les noms et les descriptions des cartes :
 # le deck gratuit d'un côté, les boutiques (CNC et Sponsors) de l'autre
 const CHEMIN_CARTES := "res://Modèle/Données/CartesDeck.json"
-const CHEMIN_STORES := "res://Modèle/Données/StoreTest.json"
+const CHEMIN_STORES := "res://Modèle/Données/Store.json"
 
 # Cartes du deck gratuit, rangées par orientation. On y accède par étapes, comme des tiroirs :
 # donneesCartes["-2"] donne la liste des cartes d'extrême gauche,
