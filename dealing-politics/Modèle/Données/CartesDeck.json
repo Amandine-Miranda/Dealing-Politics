@@ -1,0 +1,140 @@
+{
+	"#commentaire": [
+		"Cartes du deck principal => lu par GenerateurCartes.gd (lireJson). Un JSON ne peut pas contenir de commentaires donc j'ai créé cette clé pour que ce soit clair",
+		"Les cartes du deck gratuit sont rangées par orientation : \"-2\" extrême gauche, \"-1\" gauche, \"0\" neutre, \"1\" droite, \"2\" extrême droite.",
+		"Les clés sont des textes (\"-2\", \"-1\"...) car une clé JSON est toujours un texte = le code doit utiliser str(orientation) pour les manipuler.",
+		"Une carte = un nom + une description. La rareté et les followers sont ajoutés par le générateur à la création de la carte.",
+		"Chaque nom doit être unique dans sa liste (une main ne peut pas contenir deux cartes du même nom).",
+		"Les boutiques (CNC, sponsors) sont dans un autre fichier : StoresTest.json."
+	],
+	"-2": [
+		{
+			"nom": "Live depuis le piquet de grève",
+			"description": "Caméra à l'épaule au milieu des fumigènes et des pancartes : tu donnes la parole aux travailleurs en lutte contre la réforme."
+		},
+		{
+			"nom": "Debunkage de l'évasion fiscale",
+			"description": "Tableau Excel géant à l'écran pour traquer les milliards des superprofits et les paradis fiscaux du CAC 40."
+		},
+		{
+			"nom": "Action coup de poing chez les actionnaires",
+			"description": "Rediffusion en direct d'un blocage d'assemblée générale : gros pic d'audience garanti, mais la modération surveille."
+		},
+		{
+			"nom": "Lecture commentée du programme radical",
+			"description": "Trois heures de décryptage ligne par ligne sur la planification écologique et la bifurcation économique."
+		},
+		{
+			"nom": "Tribune sur un média indépendant engagé",
+			"description": "Invité sur un plateau alternatif bien connu des militants pour dénoncer la concentration des médias traditionnels."
+		},
+		{
+			"nom": "Appel à la convergence des luttes",
+			"description": "Tu lances un hashtag fédérateur pour rassembler syndicats, associations étudiantes et collectifs écologistes dans la rue."
+		}
+	],
+	"-1": [
+		{
+			"nom": "Thread sur le pouvoir d'achat",
+			"description": "Infographies soignées et courbes à l'appui pour défendre la revalorisation des minima sociaux et des services publics."
+		},
+		{
+			"nom": "Débat sur l'école et l'hôpital public",
+			"description": "Discussion posée avec une infirmière et un enseignant sur les moyens humains nécessaires à la solidarité nationale."
+		},
+		{
+			"nom": "Chronique chez un quotidien progressiste",
+			"description": "Tu analyses une tribune sur la justice fiscale et l'égalité des chances publiée dans un grand journal de référence."
+		},
+		{
+			"nom": "Vulgarisation : la transition juste",
+			"description": "Format pédagogique de 15 minutes expliquant comment financer l'isolation thermique sans pénaliser les ménages modestes."
+		},
+		{
+			"nom": "Micro-trottoir sur les fins de mois",
+			"description": "À la sortie d'un marché populaire, tu recueilles les témoignages sur l'inflation et le coût des transports."
+		},
+		{
+			"nom": "Réaction au rapport sur les inégalités",
+			"description": "Lecture critique des derniers chiffres de l'observatoire social avec un ton grave et institutionnel."
+		}
+	],
+	"0": [
+		{
+			"nom": "Revue de presse matinale",
+			"description": "Tour d'horizon des unes du jour, de l'actualité internationale aux faits divers, sans prendre parti."
+		},
+		{
+			"nom": "Fact-checking d'un débat télévisé",
+			"description": "Vérification en direct des chiffres avancés par les candidats grâce aux données brutes de l'INSEE."
+		},
+		{
+			"nom": "Décryptage des institutions",
+			"description": "Vidéo explicative sur le fonctionnement du 49.3, du Conseil constitutionnel et le calendrier électoral."
+		},
+		{
+			"nom": "Sondage interactif avec le chat",
+			"description": "Tu demandes à ta communauté quels thèmes devraient être prioritaires lors de la prochaine émission."
+		},
+		{
+			"nom": "Analyse de la stratégie numérique",
+			"description": "Focus purement technique sur l'algorithme des réseaux sociaux et la façon dont les campagnes utilisent la vidéo courte."
+		},
+		{
+			"nom": "Interview croisée d'experts",
+			"description": "Face-à-face courtois entre deux économistes aux visions opposées, arbitré chronomètre en main."
+		}
+	],
+	"1": [
+		{
+			"nom": "Focus sur le coût du travail",
+			"description": "Démonstration chiffrée sur la compétitivité des PME et la nécessité de réduire les charges pour libérer l'embauche."
+		},
+		{
+			"nom": "Édito sur la valeur travail",
+			"description": "Prise de parole face caméra pour défendre le mérite individuel, l'entrepreneuriat et la maîtrise de la dette publique."
+		},
+		{
+			"nom": "Passage dans une matinale économique",
+			"description": "Reprise d'un entretien sur une grande radio généraliste autour de la baisse des impôts et de l'attractivité du pays."
+		},
+		{
+			"nom": "Reportage chez les artisans et commerçants",
+			"description": "Immersion auprès des indépendants qui réclament moins de normes administratives et plus de sécurité dans leur quartier."
+		},
+		{
+			"nom": "Débat sur l'autorité et la justice",
+			"description": "Échange ferme sur l'exécution des peines, le soutien aux forces de l'ordre et la fermeté républicaine."
+		},
+		{
+			"nom": "Analyse des finances publiques",
+			"description": "Graphiques sur le déficit budgétaire et plaidoyer pour une gestion rigoureuse de l'argent des contribuables."
+		}
+	],
+	"2": [
+		{
+			"nom": "Séquence choc en zone sensible",
+			"description": "Montage nerveux avec musique anxiogène sur l'insécurité au quotidien : buzz immédiat, mais risque de démonétisation."
+		},
+		{
+			"nom": "Alerte sur le déclin civilisationnel",
+			"description": "Monologue passionné dénonçant la perte des traditions, la submersion migratoire et l'abandon de la souveraineté."
+		},
+		{
+			"nom": "Clash viral sur un plateau d'info en continu",
+			"description": "Extrait de 45 secondes coupé au meilleur moment où tu interromps ton adversaire avec une punchline radicale."
+		},
+		{
+			"nom": "Dénonciation des élites mondialisées",
+			"description": "Live nocturne offensif ciblant les technocrates bruxellois, les juges et le système médiatique."
+		},
+		{
+			"nom": "Appel à la réinformation citoyenne",
+			"description": "Tu invites tes abonnés à partager massivement tes vidéos sur des messageries parallèles pour contourner la censure."
+		},
+		{
+			"nom": "Reportage sur la France oubliée",
+			"description": "Caméra au poing dans la ruralité périphérique pour opposer le peuple enraciné aux métropoles déconnectées."
+		}
+	]
+}
