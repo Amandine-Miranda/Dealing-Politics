@@ -1,9 +1,155 @@
-extends Node2D
+class_name ControleurPartie
+extends RefCounted
 
-@export var Modèle : Script
-@export var CarteTemplate : PackedScene 
+# Contrôleur gérant le cycle de jeu et reliant le modèle et le générateur de cartes.
 
-func creerCarte(piocheGratuite: bool) -> StructureCarte :
-	var x = Modèle.choixOrientation();
-	var y = Modèle.choixRarete(piocheGratuite);
-	return Modèle.creerCarte(x, y);
+# Instances uniques du modèle et du générateur
+var partie: Partie
+var generateur: GenerateurCartes
+
+# Main de cartes actuelle du joueur pour le tour en cours
+var mainCartes: Array[StructureCarte] = []
+
+# Mémorisation des offres des boutiques pour le tour en cours (organisme -> Array[StructureCarte])
+var offresBoutiques: Dictionary = {}
+
+# Événements / Signaux pour notifier les changements vers la vue
+signal mainChangee(nouvelleMain: Array[StructureCarte])
+signal tourTermine()
+signal partieTerminee()
+signal boutiqueOuverte(organisme: StructureCarte.Organisme, offres: Array[StructureCarte])
+
+
+func _init() -> void:
+	# Initialisation unique du modèle et du générateur au démarrage
+	generateur = GenerateurCartes.new()
+	partie = Partie.new()
+	commencerNouveauTour()
+
+
+# Débute un nouveau tour en tirant une nouvelle main de cartes et réinitialisant les boutiques
+func commencerNouveauTour() -> void:
+	if partie.estTerminee():
+		return
+	offresBoutiques.clear()
+	mainCartes = generateur.piocherCartes(Equilibrage.TAILLE_MAIN)
+	mainChangee.emit(mainCartes)
+
+
+# Joue une carte choisie par le joueur, puis termine le tour
+func jouerCarte(uneCarte: StructureCarte) -> void:
+	if partie.estTerminee():
+		return
+	partie.jouerCarte(uneCarte, randf())
+	finirTour()
+
+
+# Le joueur choisit de passer son tour sans jouer de carte
+func passerTour() -> void:
+	if partie.estTerminee():
+		return
+	finirTour()
+
+
+# Ouvre une boutique si elle est débloquée et génère les offres une seule fois par tour
+func ouvrirBoutique(organisme: StructureCarte.Organisme) -> Array[StructureCarte]:
+	if not partie.storeDisponible(organisme):
+		return []
+
+	# Génération des offres une seule fois par boutique pour le tour en cours
+	if not offresBoutiques.has(organisme):
+		var nouvellesOffres: Array[StructureCarte] = generateur.creerCartesStore(organisme, Equilibrage.NB_OFFRES_STORE)
+		offresBoutiques[organisme] = nouvellesOffres
+
+	var offres: Array[StructureCarte] = offresBoutiques[organisme]
+	boutiqueOuverte.emit(organisme, offres)
+	return offres
+
+
+# Choix d'une offre dans une boutique : applique la carte puis termine le tour
+func choisirOffreBoutique(offre: StructureCarte) -> void:
+	if partie.estTerminee():
+		return
+	partie.jouerCarte(offre, randf())
+	finirTour()
+
+
+# Fermeture de la boutique (bouton Retour) : aucune modification du modèle ni fin de tour
+func fermerBoutique() -> void:
+	pass
+
+
+# Clôture le tour actuel et prépare le suivant ou termine la partie
+func finirTour() -> void:
+	if partie.estTerminee():
+		return
+
+	partie.finirTour()
+	offresBoutiques.clear()
+	tourTermine.emit()
+
+	if partie.estTerminee():
+		mainCartes.clear()
+		partieTerminee.emit()
+	else:
+		commencerNouveauTour()
+
+
+# =====================
+# Interface pour la Vue 
+# =====================
+
+# Renvoie la main de cartes active du tour en cours
+func obtenirMain() -> Array[StructureCarte]:
+	return mainCartes
+
+
+# Renvoie le total de followers acquis
+func obtenirTotalFollowers() -> int:
+	return partie.totalFollowers()
+
+
+# Renvoie le nombre de followers d'une orientation précise (-2 à +2)
+func obtenirFollowersDe(orientation: int) -> int:
+	return partie.followersDe(orientation)
+
+
+# Renvoie l'orientation moyenne pondérée (entre 0.0 et 100.0, 50.0 étant neutre) pour le curseur
+func obtenirOrientationMoyenne() -> float:
+	return (partie.positionCurseur() + 1.0) * 50.0
+
+
+# Renvoie le numéro du tour en cours (ne pas appeler si la partie est terminée)
+func obtenirNumeroTour() -> int:
+	assert(not partie.estTerminee(), "Impossible de demander le numéro de tour : la partie est terminée !")
+	return partie.numeroTour()
+
+
+# Renvoie le nombre de followers rapporté par une carte donnée
+func obtenirFollowersDeLaCarte(uneCarte: StructureCarte) -> int:
+	return partie.followersRapportes(uneCarte)
+
+
+# Indique si les boutiques sont débloquées
+func storesDebloques() -> bool:
+	return partie.storesDebloques()
+
+
+# Indique si la partie est terminée
+func partieEstTerminee() -> bool:
+	return partie.estTerminee()
+
+
+# Renvoie le nombre de backlashs subis depuis le début de la partie
+func obtenirNbBacklashs() -> int:
+	return partie.nbBacklashs
+
+
+# Renvoie le risque de backlash d'une carte (entre 0.0 et 1.0), pour l'afficher au joueur
+func obtenirRisqueBacklash(uneCarte: StructureCarte) -> float:
+	return partie.risqueBacklash(uneCarte)
+
+
+# Indique si une boutique est utilisable : débloquée et pas fermée par des backlashs
+func storeDisponible(organisme: StructureCarte.Organisme) -> bool:
+	return partie.storeDisponible(organisme)

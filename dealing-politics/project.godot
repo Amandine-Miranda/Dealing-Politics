@@ -32,13 +32,13 @@ window/stretch/aspect="expand"
 
 project/assembly_name="ProtoT3"
 
-[gui]
-
-theme/default_font_subpixel_positioning=0
-
 [editor_plugins]
 
 enabled=PackedStringArray()
+
+[gui]
+
+theme/default_font_subpixel_positioning=0
 
 [physics]
 
