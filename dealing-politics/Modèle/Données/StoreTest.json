@@ -1,0 +1,43 @@
+{
+	"#commentaire": [
+		"Boutiques de test => lu par GenerateurCartes.gd (lireJson).",
+		"Chaque clé de ce fichier (hors #commentaire) est une boutique : le nom de la clé (CNC, Sponsors) devient le champ organisme de la carte.",
+		"Dans une boutique, les cartes sont rangées par orientation, comme dans CartesTest.json : \"-2\" extrême gauche, \"-1\" gauche, \"1\" droite, \"2\" extrême droite.",
+		"Une boutique peut avoir plusieurs orientations (ex. le CNC : \"-1\" et \"-2\", les sponsors : \"1\" et \"2\").",
+		"Une carte = un nom + une description, qui doit correspondre à son orientation. La rareté et les followers sont ajoutés par le générateur.",
+		"Chaque nom doit être unique dans une boutique (une boutique ne propose pas deux fois la même offre).",
+		"ATTENTION : #commentaire n'est pas une boutique, le code doit l'ignorer quand il parcourt les clés de ce fichier."
+	],
+	"CNC": {
+		"-1": [
+			{"nom": "Offre CNC test A", "description": "Offre de test de la boutique CNC (gauche)."},
+			{"nom": "Offre CNC test B", "description": "Offre de test de la boutique CNC (gauche)."},
+			{"nom": "Offre CNC test C", "description": "Offre de test de la boutique CNC (gauche)."},
+			{"nom": "Offre CNC test D", "description": "Offre de test de la boutique CNC (gauche)."},
+			{"nom": "Offre CNC test E", "description": "Offre de test de la boutique CNC (gauche)."}
+		],
+		"-2": [
+			{"nom": "Offre CNC test extrême A", "description": "Offre de test de la boutique CNC (extrême gauche)."},
+			{"nom": "Offre CNC test extrême B", "description": "Offre de test de la boutique CNC (extrême gauche)."},
+			{"nom": "Offre CNC test extrême C", "description": "Offre de test de la boutique CNC (extrême gauche)."},
+			{"nom": "Offre CNC test extrême D", "description": "Offre de test de la boutique CNC (extrême gauche)."},
+			{"nom": "Offre CNC test extrême E", "description": "Offre de test de la boutique CNC (extrême gauche)."}
+		]
+	},
+	"SPONSORS": {
+		"1": [
+			{"nom": "Offre sponsor test A", "description": "Offre de test de la boutique des sponsors (droite)."},
+			{"nom": "Offre sponsor test B", "description": "Offre de test de la boutique des sponsors (droite)."},
+			{"nom": "Offre sponsor test C", "description": "Offre de test de la boutique des sponsors (droite)."},
+			{"nom": "Offre sponsor test D", "description": "Offre de test de la boutique des sponsors (droite)."},
+			{"nom": "Offre sponsor test E", "description": "Offre de test de la boutique des sponsors (droite)."}
+		],
+		"2": [
+			{"nom": "Offre sponsor test extrême A", "description": "Offre de test de la boutique des sponsors (extrême droite)."},
+			{"nom": "Offre sponsor test extrême B", "description": "Offre de test de la boutique des sponsors (extrême droite)."},
+			{"nom": "Offre sponsor test extrême C", "description": "Offre de test de la boutique des sponsors (extrême droite)."},
+			{"nom": "Offre sponsor test extrême D", "description": "Offre de test de la boutique des sponsors (extrême droite)."},
+			{"nom": "Offre sponsor test extrême E", "description": "Offre de test de la boutique des sponsors (extrême droite)."}
+		]
+	}
+}
