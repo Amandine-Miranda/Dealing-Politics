@@ -113,6 +113,10 @@ func obtenirTotalFollowers() -> int:
 func obtenirFollowersDe(orientation: int) -> int:
 	return partie.followersDe(orientation)
 
+# Renvoie la part d'une orientation (-2 à +2) dans le total des followers, en pourcentage (0.0 à 100.0)
+func obtenirPourcentageDe(orientation: int) -> float:
+	return partie.pourcentageDe(orientation)
+
 
 # Renvoie l'orientation moyenne pondérée (entre 0.0 et 100.0, 50.0 étant neutre) pour le curseur
 func obtenirOrientationMoyenne() -> float:
