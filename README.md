@@ -58,3 +58,8 @@ CE DONT LE MODÈLE A BESOIN QUE LE CONTRÔLEUR FASSE :
 
 8. ne pas écrire à la main les nbres 4, 3, 10 ou 150 : utiliser les constantes d'Equilibrage
    (TAILLE_MAIN, NB_OFFRES_STORE, NB_TOURS, SEUIL_STORES).
+
+## Licence
+
+Ce projet est sous licence MIT, voir le fichier [LICENSE](LICENSE).
+
