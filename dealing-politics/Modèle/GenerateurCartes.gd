@@ -52,32 +52,37 @@ func rangerParOrientation(donnees: Dictionary) -> Array:
 		listes.append(donnees.get(str(orientation), []))
 	return listes
 	
-# Tire "nombre" cartes SANS REMISE dans des tableaux rangés par orientation (indice = orientation + 2).
-# On travaille sur des copies : une carte tirée est retirée de la copie, elle ne peut donc pas ressortir.
-# La boucle fait au plus "nombre" tours : on sait d'avance quand elle s'arrête.
-# carteGardee : une carte à ne pas retirer (null s'il n'y en a pas).
-func tirerSansRemise(listes: Array, nombre: int, poidsRarete: Array, organisme: StructureCarte.Organisme, carteGardee: StructureCarte = null) -> Array[StructureCarte]:
-	# Copie des tableaux, sans la carte gardée (cartesParOrientation n'est jamais abîmé)
-	var restantes: Array = []
+# Copie les tableaux d'orientations, sans la carte gardée (null s'il n'y en a pas).
+# cartesParOrientation n'est donc jamais abîmé par un tirage.
+func copierSansCarte(listes: Array, carteGardee: StructureCarte) -> Array:
+	var copies: Array = []
 	for liste in listes:
 		var copie: Array = []
 		for entree in liste:
 			if carteGardee == null or entree["nom"] != carteGardee.nom:
 				copie.append(entree)
-		restantes.append(copie)
+		copies.append(copie)
+	return copies
 
+# Indices (0 à 4) des orientations qui ont encore au moins une carte
+func orientationsNonVides(listes: Array) -> Array[int]:
+	var indices: Array[int] = []
+	for k in range(listes.size()):
+		if listes[k].size() > 0:
+			indices.append(k)
+	return indices
+
+# Tire "nombre" cartes SANS REMISE : une carte tirée est retirée de la copie, elle ne peut pas ressortir.
+# La boucle fait au plus "nombre" tours : on sait d'avance quand elle s'arrête.
+func tirerSansRemise(listes: Array, nombre: int, poidsRarete: Array, organisme: StructureCarte.Organisme, carteGardee: StructureCarte = null) -> Array[StructureCarte]:
+	var restantes := copierSansCarte(listes, carteGardee)
 	var tirees: Array[StructureCarte] = []
-	# Au plus "nombre" tours
 	for _n in range(nombre):
-		# Les orientations (indices 0 à 4) qui ont encore au moins une carte
-		var possibles: Array[int] = []
-		for k in range(restantes.size()):
-			if restantes[k].size() > 0:
-				possibles.append(k)
+		var possibles := orientationsNonVides(restantes)
 		# Plus aucune carte : on renvoie ce qu'on a, au lieu de bloquer le jeu
 		if possibles.is_empty():
 			break
-		# On tire une orientation au hasard parmi celles qui restent, puis une carte dans cette orientation
+		# On tire une orientation parmi celles qui restent, puis une carte dedans
 		var indiceOrientation: int = possibles[generateurAleatoire.randi_range(0, possibles.size() - 1)]
 		var indiceCarte := generateurAleatoire.randi_range(0, restantes[indiceOrientation].size() - 1)
 		# pop_at renvoie la carte ET la retire du tableau : c'est le "sans remise"
