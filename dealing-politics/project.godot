@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Dealing Politics"
-run/main_scene="uid://cqbvl2dm5mib6"
+run/main_scene="uid://67xapp0rosqp"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]

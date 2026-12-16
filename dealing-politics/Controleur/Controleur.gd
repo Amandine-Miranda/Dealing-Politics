@@ -117,7 +117,6 @@ func obtenirFollowersDe(orientation: int) -> int:
 func obtenirPourcentageDe(orientation: int) -> float:
 	return partie.pourcentageDe(orientation)
 
-
 # Renvoie l'orientation moyenne pondérée (entre 0.0 et 100.0, 50.0 étant neutre) pour le curseur
 func obtenirOrientationMoyenne() -> float:
 	return (partie.positionCurseur() + 1.0) * 50.0
@@ -157,7 +156,6 @@ func obtenirRisqueBacklash(uneCarte: StructureCarte) -> float:
 # Indique si une boutique est utilisable : débloquée et pas fermée par des backlashs
 func storeDisponible(organisme: StructureCarte.Organisme) -> bool:
 	return partie.storeDisponible(organisme)
-
 
 # Voix estimées à l'élection (pour l'écran de fin)
 func obtenirVoixEstimees() -> int:

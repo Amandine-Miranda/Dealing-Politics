@@ -26,9 +26,19 @@ colors = PackedColorArray(0.69411767, 0.3254902, 0.15294118, 1, 0.6901961, 0.086
 gradient = SubResource("Gradient_incv7")
 fill_to = Vector2(0, 1)
 
+[sub_resource type="ImageTexture" id="ImageTexture_sx6p8"]
+
 [sub_resource type="Environment" id="Environment_0yqk5"]
 background_mode = 1
 background_energy_multiplier = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x73yu"]
+uv1_scale = Vector3(0.678, 0.332, 0.665)
+uv1_offset = Vector3(0.48, -0.515, 0)
+uv1_triplanar = true
+texture_filter = 0
+texture_repeat = false
+grow = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_qgcx1"]
 resource_name = "spades-A Cards_mesh_id51"
@@ -39,7 +49,7 @@ _surfaces = [{
 "index_count": 795,
 "index_data": PackedByteArray("AwCHAIgAEwCHAAMAhwBJAIkAhwCKAEkASQCKACYAEwCKAIcAEwADABUAigBFAEYAEwAVABYAigCLAEUARQCLAEcAFQCMABYAigCNAIsAEwCNAIoAiwCOACMAiwCNAI4AjgCNAEgAjwCMABUAjwAVAJAATgCPAJEAkgCPAE4AkgBOAJMAkgCMAI8AUACSACcAlACSAFAAlABQAFEAlQCSAJQAlQCMAJIAlgCUACgAlQCUAJYAlQCWAE8AjACXAJgAjACZAJcAlwCZAFQAjACaAJkAlQCaAIwAmQApAJsAmQCaACkAKQCaAFMAAQCVAJwAAgCVAAEAUgCVAAIAmgCVAFIAUgACAJ0AmgBSAFUAVQBSAJ4AmgBVACoAjQAUAJ8AjQAAABQAjQBKAAAAAABKAKAAjQChAEoASgChAKIAjQCjAKEAjQATAKMAoQCkACQAoQCjAKQApACjAEsApQATAKYATAATAKUAowATAEwATAClAKcAowBMAE0ATQBMAKgAowBNACUAXQAXAKkAXQCqABcAFwCqABgAGAAZABcAGAAaABkAqwAZABoAqwCsABkAGQCsAK0AXgCrAK4ALwCrAF4ALwBeAK8ALwCsAKsAYwAvALAAsQAvAGMAsQBjADEAsgAvALEAsgCsAC8AMACxAGIAsgCxADAAsgAwALMArABfALQArAC1AF8AXwC1ALYArAC3ALUAsgC3AKwAtQBhADMAtQC3AGEAYQC3AGAABwCyALgABQCyAAcAZACyAAUAtwCyAGQAZAAFALkAtwBkAGUAZQBkALoAtwBlADIAqgBZALsAWQC8AL0AqgC8AFkAvAC+ACsAvAC/AL4AqgC/ALwAvgC/AFYAqgAEAL8AvwAsAFcAvwDAACwALADAAMEAvwAEAMAAwADCAFgAwAAEAMIAqgDDAAQABADEAAYABADFAMQAxADFAFsABADDAMUAxQDGAC0AxQDDAMYAxgDDAFoAwwCqAMcAxwCqAF0AxwBdAMgAwwDHAMkAyQDHAFwAwwDJAC4AygDLAMwAzADLAB0AygCCAMsAzAAdAA0AzQCCAMoADQAdABwAzQDOAIIADQAcABsAhADOAM0AGwAcAM8AhADQAM4AGwDPANEAOADQAIQA0QDPANIAOACFANAA0QDSANMA1ACFADgA0wDSANUA1ADWAIUA0wDVANcAhgDWANQA1wDVAH4AhgA5ANYA1wB+AHwAgwA5AIYAfAB+ANgAgwDZADkAfADYANoAgADZAIMA2gDYANsAgACBANkA2gDbANwA3QCBAIAA3ADbADUA3QDeAIEA3AA1ADQAOgDeAN0ANAA1AHsAOgA7AN4ANAB7AHoA3wA7ADoAegB7AHcA3wDgADsAegB3AHkAfQDgAN8AeQB3AOEAfQB/AOAAeQDhAOIA4wB/AH0A4gDhADYA4wDkAH8A4gA2ADcA5QDkAOMANwA2AHUA5QALAOQANwB1AOYAHgALAOUA5gB1AOcAHgAKAAsA5gDnAHMACAAKAB4AcwDnAHEACAAJAAoAcwBxAOgA6QAJAAgA6ABxAOoA6QDrAAkA6ADqAOwAeADrAOkA7ADqAA8AeAB2AOsA7AAPABEA7QB2AHgAEQAPABIA7QDuAHYAEQASABAA7wDuAO0AEAASAA4A7wDwAO4AEAAOAAwAQQDwAO8ADAAOAPEAQQBCAPAADADxAPIA8wBCAEEA8gDxAPQA8wB0AEIA8gD0AGwAcgB0APMAbAD0APUAcgD2AHQAbAD1APcA+AD2AHIA9wD1ADwA+ABwAPYA9wA8AGsARABwAPgAawA8AGkARAD5AHAAawBpAD0AbwD5AEQAPQBpAPoAbwBDAPkAPQD6APsA/ABDAG8A+wD6AD8A/AD9AEMA+wA/AGYAbgD9APwAZgA/AGcAbgD+AP0AZgBnAD4A/wD+AG4APgBnAAAB/wBtAP4APgAAAQEBAgFtAP8AAQEAAUAAAgEDAW0AAQFAAAQBBQEDAQIBBAFAAAYBBQEHAQMBBAEGAWgAIgAHAQUBaAAGAWoAIgAhAAcBaABqAAgBIAAhACIACAFqAAkBIAAfACEACAEJAQoBCwEfACAACgEJAQwBCwEMAR8ACgEMAQsB"),
 "lods": [0.0018631036, PackedByteArray("JgBFAEYAJgBHAEUAJgBIAEcARwBIACMAAwAmAEkAEwAmAAMAEwBIACYAEwADABUASAAAABQASABKAAAASAAkAEoASABLACQASAATAEsASwATAEwASwBMAE0ASwBNACUAEwAVABYAJwAWABUAJwAVAE4ATwAWACcATwAnACgAKAAnAFAAKABQAFEAAgBPAAEAUgBPAAIATwBTABYAUwBPAFIAFgBTAFQAVABTACkAUwBSAFUAUwBVACoAVgAsAFcAVgBYACwAVgAEAFgAGAAEAFYAGABWACsAGAArAFkAGABaAAQABABaAC0ABAAtAAYABgAtAFsAWgBcAC4AWgAYAFwAXAAYAF0AXQAYABcAGAAZABcAGAAaABkALwAaAF4ALwAZABoAGQAzAF8AGQBgADMAMwBgAGEABwAZAC8ABwBgABkABwAvAGIAYgAvAGMAYgBjADEABwBiADAAYAAHAGQAZAAHAAUAYABkAGUAYABlADIAZgBnAD4APgBnAEAAZgA/AGcAPgBAAGgAZgBpAD8AaABAAGoAPQBpAGYAaABqAB8AawBpAD0AaAAfACAAawA8AGkAIAAfACEAbAA8AGsAIAAhACIAbAAOADwAIgAhAG0ADAAOAGwAIgBtAG4AEAAOAAwAbgBtAEMAEAASAA4AbgBDAG8AEQASABAAbwBDAEQAEQAPABIARABDAHAAEQBxAA8ARABwAHIAcwBxABEAcgBwAHQAcwB1AHEAcgB0AEEANwB1AHMAQQB0AEIANwA2AHUAQQBCAHYANwB3ADYAQQB2AHgAeQB3ADcAeAB2AAgAegB3AHkACAB2AAkAegB7AHcACAAJAAoANAB7AHoACAAKAB4ANAA1AHsAHgAKAAsAfAA1ADQAHgALAH0AfAB+ADUAfQALAH8AGwB+AHwAfQB/ADsAGwAcAH4AfQA7ADoADQAcABsAOgA7AIAADQAdABwAgAA7AIEADQCCAB0AgACBAIMAhACCAA0AgwCBADkAhACFAIIAgwA5AIYAOACFAIQAOAA5AIUAhgA5ADgA"), 0.012710829, PackedByteArray("IwAAABQAIwAkAAAAIwATACQAJAATACUAEwAjACYAEwAmAAMAEwADABUAEwAVABYAJwAWABUAKAAWACcAKAApABYAKQAoAAIAAgAoAAEAKQACACoAKwAEACwAGAAEACsABAAtAAYABAAuAC0AGAAuAAQALgAYABcAGAAZABcAGAAaABkALwAZABoAMAAvADEABwAvADAABwAZAC8ABwAyABkAGQAyADMAMgAHAAUANAAcADUANAA1ADYAGwAcADQANAA2ADcADQAcABsANwA2AA8ADQAdABwANwAPABEAOAAdAA0AEQAPABIAOAA5AB0AEQASABAAOgA5ADgAEAASAA4AOgA7ADkAEAAOAAwAOgALADsADAAOADwAHgALADoADAA8AD0AHgAKAAsAPQA8AD4ACAAKAB4APgA8AD8ACAAJAAoAPgA/AEAAQQAJAAgAPgBAACAAQQBCAAkAIABAAB8AQQBDAEIAIAAfACEARABDAEEAIAAhACIAIgBDAEQAIgAhAEMA"), 0.07140828, PackedByteArray("EwAUAAMAFAATAAAAEwADABUAEwAVABYAAQAWABUAAQACABYABAAXAAYAGAAXAAQAGAAZABcAGAAaABkABwAZABoABwAFABkAGwAcAA8ADQAcABsAGwAPABEADQAdABwAEQAPABIAHgAdAA0AEQASABAAHgALAB0AEAASAA4AHgAKAAsAEAAOAAwACAAKAB4ADAAOAB8ACAAJAAoADAAfACAACAAhAAkAIAAfACEAIgAhAAgAIAAhACIA"), 0.49618912, PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAAKAAsADAAJAAgACAALAA0ADAAOAAkADQALAA8AEAAOAAwADQAPABEAEAASAA4AEQAPABIAEQASABAA")],
-"material": ExtResource("11_4dgkq"),
+"material": SubResource("StandardMaterial3D_x73yu"),
 "name": "49",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -47,9 +57,9 @@ _surfaces = [{
 "vertex_data": PackedByteArray("uej///////9FFwAA/////6LrAAD/////AADk8f////+56P//AAAAgEUXAAAAAACAXBT//wAAAICi6wAAAAAAgLno/////8T+uej//wAARP5FF///AAADwFwU//8AAATAousAAP///78AAOTx//9U1aLrAAAAAATARRcAAAAAQ/656AAA//8AwEUXAAD//8T+uegAAAAAA8D//+Tx/////0UX////////AAAJDv///////wkO/////wAA5PEAAAaA///k8QAAAIAAAAkOAAAAgP//CQ4AAACAAAAJDv//VNUAAAkOAABU1QAA5PEAAFTVRRf/////AMD//wkOAABU1f//CQ7//1TV///k8QAAVNX//+Tx//9U1aIJZv//////XPZm//////9z/Wj8/////+gAt/n/////iwKQA/////+iCZgA/////3P9kAP/////lvgKAf////9n/iP7AAAHgVz2Zv8AABaAoglm/wAAOICLAmj8AAAkgBb/PgYAAACAXPaYAAAAKIAt/H8CAABdgKIJmAAAACqAiwKQAwAA3oCLApAD//8q4YsCkAMAAAPgogmYAAAAm/eiCZgA//8S+OgAt/n//1rRiwJo/AAAD8uiCWb///8TwaIJZv8AAJrAXPaYAAAAmMCW+AoB//+DwnP9kAP//1/MLfx/AgAAH8cW/z4GAACV0Fz2Zv///wX4XPZm/wAAivdn/iP7AAA+3HP9aPz//xzh0QN8/f////+LAmj8/////3QFUv7/////ug7g//////90AC/4/////3/u9///////ivpS/v////+K/y/4/////2f+I/v/////dADDB/////+6Dh4A/////9EDfwL/////dAWqAf////9F8R4A/////y38fwL/////iv/DB/////9c9pgA/////y38fP0AAAaAlvjz/gAATIB/7vf/AAAAgND/mPYAAKiAdAVS/gAAKoC6DuD/AAAigOgAt/kAAIqBCwD89AAAAIDQ/1gJAACegHQAwwcAAJmAdAWqAQAAYYDRA38CAAAcgJb4CgEAADiAc/2QAwAAGYB/EQcAAAAAgBcMTAAAAAiALfx/Av//wshz/ZADAAAAy4r/wwf//+XSlvgKAQAAqsHQ/1gJAACl01z2mAD//w/BRfEeAP//F8DQ/5j2AAC41or/L/j//1bYZ/4j+///DN0t/Hz9AABa5X8RBwAAAPn/ivpS/v//h+26Dh4A///m/Zb48/4AAGfyFwxMAAAAdPt/7vf/AAD5/3QFqgEAADrsf+73////cv90BaoB//+d7dEDfwL//xPn0QN/AgAAb+V0AMMH//9b2LoO4P///xjAdADDBwAA8de6DuD/AAADwHQFUv7//xvFdAVS/gAAzsMLAPz0AACM1NEDfP3//9HIdAAv+P//6NLoALf5AACZ0IsCaPz//2vMCwD89P////8AAGfz/////y4AmPb/////lwEj+/////9oB/P+////////hwz/////fxH3//////8XDLL//////wsA8wr/////AACHDP////8uAFgJ/////5cB1AT/////6AA+Bv////9oBwoB/////38RBwD/////FwxMAP/////Q/1gJ//////P/8wr/////Fv8+Bv////+K+qoB/////2f+1AT/////XBQAAP////9/7gcA/////+fzTAD/////XBT///////+i6////////+fzsv//////RfHg//////8t/Hz9/////5b48/7/////8//89P///////2fz/////9D/mPb/////Fv+3+f////8AAGfzAADyi///Z/MAAACA//+HDAAAAIALAPMKAAAIgAAAhwwAAM2E8//zCgAABoOK/8MHAADRgGf+1AQAAN6AivqqAQAACYBF8R4AAAAAgOfzTAAAAB6ALgBYCQAAr4GXAdQEAAAQgOgAPgYAAD2AaAcKAQAAAIB/7gcAAAAJgFwUAAAAAACAug4eAAAAHIDz//z0AAA4ghb/t/kAAACAiv8v+AAAsoFz/Wj8AAA5gIr6Uv4AAACARfHg/wAAAIDn87L/AAAhgKLr//8AAACA0QN8/QAAAIB/Eff/AAAAgBcMsv8AAACAaAfz/gAAF4B0AC/4AAAGgC4AmPYAAE2DlwEj+wAAQIALAPz0///H1AAAZ/MAABnVAABn8///N9UuAJj2//8G1C4AmPYAAKjTAACHDAAAc9V0AC/4AABg0gAAhwz//4/VCwDzCgAA6dULAPMK//8b1pcBI/v//zzPLgBYCQAAt9aXASP7AAA1zi4AWAn//wPX6AA+BgAAuNnRA3z9AAArx+gAPgb//0zalwHUBAAAStyXAdQE//8Y3WgH8/7//4rCaAfz/gAAsMEXDLL///9gwBcMsv8AACbAaAcKAQAAe/JoBwoB//9u838R9////wLAfxH3/wAA/79cFP//////vxcMTAD//377ug4eAAAAL/5/EQcA//9w/6Lr/////7P/XBQAAAAA6P6i6///AADl/lwUAAD//7X/RfHg////4f1F8eD/AAAq/ufzsv///3f75/Oy/wAAa/t/7gcAAAD/v3/uBwD//wLAlvjz/v//W/NF8R4AAAADwOfzTAAAACbAivpS/gAAIezn80wA//9ewC38fP3///vmc/1o/AAA9d+K+qoBAADFw4r6qgH//xLFFv+3+f//Q9oW/7f5AACw2Yr/L/gAAO3X0P+Y9v//Atdn/tQEAAAtzmf+1AT//zbP8//89P//G9bz//z0AADn1Rb/Pgb//1bR//9n8///jNWK/8MHAABc0v//Z/MAAHLV0P9YCf//A9Tz//MKAACL1PP/8wr//8fU//+HDP//N9X//4cMAAAb1f9/////f////3/+/wKA/P//f/9//3//f/9/////////pX6sQBp+8kC+BKB9cwZZfN39+IGqKqoqivmpg+SBDL+f/S+BWYFSv0L7XYL8f/v//3////F/8f//f////3//f/9/////f/9//3///6oqqiqqKqoqqiqqKl8Cz35U1VTVVNVU1VTVVNVU1VTVSIC2/7Z/tv9Xf1b/u3+7/2x/a//Lf8r/CoDz/5WAaP////////////9//3//f/9///////9//3//f/9///////9//3+/ME0eqS8JIBc6VwthOxsJOCitLw4kAjkSES5f6RDYYifv/5xh6S2sdNvCyLvfp74M2HzPo8TV9u7FmPQB0nPcRc+j4Q6A8P+ogFb//3/+/3aAh/+mgFj//n/9//9//v/Kf8n/4H/g/9N+0v7qf+n/G4Dj/w2B8f4AgP7/VoCn/yOA2v8hgNz//3//f/9//3///////3//f/////////////////9//3///////3//f/9//3//f/9//3//f///////f////////+TessH82+LGydZX0uXpYqhC1lvTA++hoJT4Bo2g1NrWqNO/2DzRq90Jzq7kLINevpHJEO1WPkYDVMj47/07tgfQfKFB7TRiFdXAV/53NtkSfTPMGP4xPhtYLDsncwfncvgr1ydBCHV1ORxQSHkb3ks9KpIrKiEsPjcpoy30J3wwlSQnN/5//f+ChHv7+3v7+weA9///f/7/8X/x/wKA/P8kgNn/6H/n/2drZ+uCfYH97n/t/xZ+Ff7/f/7//n/+/wSA+v9kf2T/hXWE9QuA8/8MgPH/A34D/v9///8JgPT/0H/Q//9/////f////n/+/4h/iP/4f/j/KoDU/xKB7P5Oe077EITt+0OAuv//f/9//3//f/9//3//f/9//3//f/9//3///////3//f/9//3//f/9//3//f/9//3//f/9///////9//3///////3////9//3///////////////////////3//f/9//3///////3////9//3////////////////////////////9//39XKlMriSrvKpkqzSrmKT0svymgLLkqiCoEKTEuzCplKvUqBiobK8IpwyasMl0rJSlnJt0znSu5KNMsBCZRIDdBXi0lJQMufiPILkYishamUzAWa1fYC+NpKAwTbbM39Q8oOYMNFgTQeVMGqHogAg1+Fz27BWU9BgUoP6oBOn9iQBiC777pfQ1BxYCbv6rBs/ybwvL668I7+gbEP/iq+VqF7Psnht/GavLG93aK3/PXkhzLhuoy9AGWjMwc51vQ6d+V5Pyz1eONt6XSz9ov0/PZB9Qj2GHURNec2RXMP9lKzeLUPdYK1fbVyNdM0DTVltX81snRRtV11RvWvdPD1WrUptWs1GTVMtVz1RLV")
 }]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6icoi"]
-uv1_scale = Vector3(0.678, 0.332, 0.665)
-uv1_offset = Vector3(0.48, -0.515, 0)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j486t"]
+uv1_scale = Vector3(0.713, 0.352, 0.665)
+uv1_offset = Vector3(0.505, -0.53, 0)
 uv1_triplanar = true
 texture_filter = 0
 texture_repeat = false
@@ -74,7 +84,7 @@ _surfaces = [{
 "index_count": 795,
 "index_data": PackedByteArray("AwCHAIgAEwCHAAMAhwBJAIkAhwCKAEkASQCKACYAEwCKAIcAEwADABUAigBFAEYAEwAVABYAigCLAEUARQCLAEcAFQCMABYAigCNAIsAEwCNAIoAiwCOACMAiwCNAI4AjgCNAEgAjwCMABUAjwAVAJAATgCPAJEAkgCPAE4AkgBOAJMAkgCMAI8AUACSACcAlACSAFAAlABQAFEAlQCSAJQAlQCMAJIAlgCUACgAlQCUAJYAlQCWAE8AjACXAJgAjACZAJcAlwCZAFQAjACaAJkAlQCaAIwAmQApAJsAmQCaACkAKQCaAFMAAQCVAJwAAgCVAAEAUgCVAAIAmgCVAFIAUgACAJ0AmgBSAFUAVQBSAJ4AmgBVACoAjQAUAJ8AjQAAABQAjQBKAAAAAABKAKAAjQChAEoASgChAKIAjQCjAKEAjQATAKMAoQCkACQAoQCjAKQApACjAEsApQATAKYATAATAKUAowATAEwATAClAKcAowBMAE0ATQBMAKgAowBNACUAXQAXAKkAXQCqABcAFwCqABgAGAAZABcAGAAaABkAqwAZABoAqwCsABkAGQCsAK0AXgCrAK4ALwCrAF4ALwBeAK8ALwCsAKsAYwAvALAAsQAvAGMAsQBjADEAsgAvALEAsgCsAC8AMACxAGIAsgCxADAAsgAwALMArABfALQArAC1AF8AXwC1ALYArAC3ALUAsgC3AKwAtQBhADMAtQC3AGEAYQC3AGAABwCyALgABQCyAAcAZACyAAUAtwCyAGQAZAAFALkAtwBkAGUAZQBkALoAtwBlADIAqgBZALsAWQC8AL0AqgC8AFkAvAC+ACsAvAC/AL4AqgC/ALwAvgC/AFYAqgAEAL8AvwAsAFcAvwDAACwALADAAMEAvwAEAMAAwADCAFgAwAAEAMIAqgDDAAQABADEAAYABADFAMQAxADFAFsABADDAMUAxQDGAC0AxQDDAMYAxgDDAFoAwwCqAMcAxwCqAF0AxwBdAMgAwwDHAMkAyQDHAFwAwwDJAC4AygDLAMwAzADLAB0AygCCAMsAzAAdAA0AzQCCAMoADQAdABwAzQDOAIIADQAcABsAhADOAM0AGwAcAM8AhADQAM4AGwDPANEAOADQAIQA0QDPANIAOACFANAA0QDSANMA1ACFADgA0wDSANUA1ADWAIUA0wDVANcAhgDWANQA1wDVAH4AhgA5ANYA1wB+AHwAgwA5AIYAfAB+ANgAgwDZADkAfADYANoAgADZAIMA2gDYANsAgACBANkA2gDbANwA3QCBAIAA3ADbADUA3QDeAIEA3AA1ADQAOgDeAN0ANAA1AHsAOgA7AN4ANAB7AHoA3wA7ADoAegB7AHcA3wDgADsAegB3AHkAfQDgAN8AeQB3AOEAfQB/AOAAeQDhAOIA4wB/AH0A4gDhADYA4wDkAH8A4gA2ADcA5QDkAOMANwA2AHUA5QALAOQANwB1AOYAHgALAOUA5gB1AOcAHgAKAAsA5gDnAHMACAAKAB4AcwDnAHEACAAJAAoAcwBxAOgA6QAJAAgA6ABxAOoA6QDrAAkA6ADqAOwAeADrAOkA7ADqAA8AeAB2AOsA7AAPABEA7QB2AHgAEQAPABIA7QDuAHYAEQASABAA7wDuAO0AEAASAA4A7wDwAO4AEAAOAAwAQQDwAO8ADAAOAPEAQQBCAPAADADxAPIA8wBCAEEA8gDxAPQA8wB0AEIA8gD0AGwAcgB0APMAbAD0APUAcgD2AHQAbAD1APcA+AD2AHIA9wD1ADwA+ABwAPYA9wA8AGsARABwAPgAawA8AGkARAD5AHAAawBpAD0AbwD5AEQAPQBpAPoAbwBDAPkAPQD6APsA/ABDAG8A+wD6AD8A/AD9AEMA+wA/AGYAbgD9APwAZgA/AGcAbgD+AP0AZgBnAD4A/wD+AG4APgBnAAAB/wBtAP4APgAAAQEBAgFtAP8AAQEAAUAAAgEDAW0AAQFAAAQBBQEDAQIBBAFAAAYBBQEHAQMBBAEGAWgAIgAHAQUBaAAGAWoAIgAhAAcBaABqAAgBIAAhACIACAFqAAkBIAAfACEACAEJAQoBCwEfACAACgEJAQwBCwEMAR8ACgEMAQsB"),
 "lods": [0.0018631036, PackedByteArray("JgBFAEYAJgBHAEUAJgBIAEcARwBIACMAAwAmAEkAEwAmAAMAEwBIACYAEwADABUASAAAABQASABKAAAASAAkAEoASABLACQASAATAEsASwATAEwASwBMAE0ASwBNACUAEwAVABYAJwAWABUAJwAVAE4ATwAWACcATwAnACgAKAAnAFAAKABQAFEAAgBPAAEAUgBPAAIATwBTABYAUwBPAFIAFgBTAFQAVABTACkAUwBSAFUAUwBVACoAVgAsAFcAVgBYACwAVgAEAFgAGAAEAFYAGABWACsAGAArAFkAGABaAAQABABaAC0ABAAtAAYABgAtAFsAWgBcAC4AWgAYAFwAXAAYAF0AXQAYABcAGAAZABcAGAAaABkALwAaAF4ALwAZABoAGQAzAF8AGQBgADMAMwBgAGEABwAZAC8ABwBgABkABwAvAGIAYgAvAGMAYgBjADEABwBiADAAYAAHAGQAZAAHAAUAYABkAGUAYABlADIAZgBnAD4APgBnAEAAZgA/AGcAPgBAAGgAZgBpAD8AaABAAGoAPQBpAGYAaABqAB8AawBpAD0AaAAfACAAawA8AGkAIAAfACEAbAA8AGsAIAAhACIAbAAOADwAIgAhAG0ADAAOAGwAIgBtAG4AEAAOAAwAbgBtAEMAEAASAA4AbgBDAG8AEQASABAAbwBDAEQAEQAPABIARABDAHAAEQBxAA8ARABwAHIAcwBxABEAcgBwAHQAcwB1AHEAcgB0AEEANwB1AHMAQQB0AEIANwA2AHUAQQBCAHYANwB3ADYAQQB2AHgAeQB3ADcAeAB2AAgAegB3AHkACAB2AAkAegB7AHcACAAJAAoANAB7AHoACAAKAB4ANAA1AHsAHgAKAAsAfAA1ADQAHgALAH0AfAB+ADUAfQALAH8AGwB+AHwAfQB/ADsAGwAcAH4AfQA7ADoADQAcABsAOgA7AIAADQAdABwAgAA7AIEADQCCAB0AgACBAIMAhACCAA0AgwCBADkAhACFAIIAgwA5AIYAOACFAIQAOAA5AIUAhgA5ADgA"), 0.012710829, PackedByteArray("IwAAABQAIwAkAAAAIwATACQAJAATACUAEwAjACYAEwAmAAMAEwADABUAEwAVABYAJwAWABUAKAAWACcAKAApABYAKQAoAAIAAgAoAAEAKQACACoAKwAEACwAGAAEACsABAAtAAYABAAuAC0AGAAuAAQALgAYABcAGAAZABcAGAAaABkALwAZABoAMAAvADEABwAvADAABwAZAC8ABwAyABkAGQAyADMAMgAHAAUANAAcADUANAA1ADYAGwAcADQANAA2ADcADQAcABsANwA2AA8ADQAdABwANwAPABEAOAAdAA0AEQAPABIAOAA5AB0AEQASABAAOgA5ADgAEAASAA4AOgA7ADkAEAAOAAwAOgALADsADAAOADwAHgALADoADAA8AD0AHgAKAAsAPQA8AD4ACAAKAB4APgA8AD8ACAAJAAoAPgA/AEAAQQAJAAgAPgBAACAAQQBCAAkAIABAAB8AQQBDAEIAIAAfACEARABDAEEAIAAhACIAIgBDAEQAIgAhAEMA"), 0.07140828, PackedByteArray("EwAUAAMAFAATAAAAEwADABUAEwAVABYAAQAWABUAAQACABYABAAXAAYAGAAXAAQAGAAZABcAGAAaABkABwAZABoABwAFABkAGwAcAA8ADQAcABsAGwAPABEADQAdABwAEQAPABIAHgAdAA0AEQASABAAHgALAB0AEAASAA4AHgAKAAsAEAAOAAwACAAKAB4ADAAOAB8ACAAJAAoADAAfACAACAAhAAkAIAAfACEAIgAhAAgAIAAhACIA"), 0.49618912, PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAAKAAsADAAJAAgACAALAA0ADAAOAAkADQALAA8AEAAOAAwADQAPABEAEAASAA4AEQAPABIAEQASABAA")],
-"material": ExtResource("11_4dgkq"),
+"material": SubResource("StandardMaterial3D_x73yu"),
 "name": "49",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -82,9 +92,9 @@ _surfaces = [{
 "vertex_data": PackedByteArray("uej///////9FFwAA/////6LrAAD/////AADk8f////+56P//AAAAgEUXAAAAAACAXBT//wAAAICi6wAAAAAAgLno/////8T+uej//wAARP5FF///AAADwFwU//8AAATAousAAP///78AAOTx//9U1aLrAAAAAATARRcAAAAAQ/656AAA//8AwEUXAAD//8T+uegAAAAAA8D//+Tx/////0UX////////AAAJDv///////wkO/////wAA5PEAAAaA///k8QAAAIAAAAkOAAAAgP//CQ4AAACAAAAJDv//VNUAAAkOAABU1QAA5PEAAFTVRRf/////AMD//wkOAABU1f//CQ7//1TV///k8QAAVNX//+Tx//9U1aIJZv//////XPZm//////9z/Wj8/////+gAt/n/////iwKQA/////+iCZgA/////3P9kAP/////lvgKAf////9n/iP7AAAHgVz2Zv8AABaAoglm/wAAOICLAmj8AAAkgBb/PgYAAACAXPaYAAAAKIAt/H8CAABdgKIJmAAAACqAiwKQAwAA3oCLApAD//8q4YsCkAMAAAPgogmYAAAAm/eiCZgA//8S+OgAt/n//1rRiwJo/AAAD8uiCWb///8TwaIJZv8AAJrAXPaYAAAAmMCW+AoB//+DwnP9kAP//1/MLfx/AgAAH8cW/z4GAACV0Fz2Zv///wX4XPZm/wAAivdn/iP7AAA+3HP9aPz//xzh0QN8/f////+LAmj8/////3QFUv7/////ug7g//////90AC/4/////3/u9///////ivpS/v////+K/y/4/////2f+I/v/////dADDB/////+6Dh4A/////9EDfwL/////dAWqAf////9F8R4A/////y38fwL/////iv/DB/////9c9pgA/////y38fP0AAAaAlvjz/gAATIB/7vf/AAAAgND/mPYAAKiAdAVS/gAAKoC6DuD/AAAigOgAt/kAAIqBCwD89AAAAIDQ/1gJAACegHQAwwcAAJmAdAWqAQAAYYDRA38CAAAcgJb4CgEAADiAc/2QAwAAGYB/EQcAAAAAgBcMTAAAAAiALfx/Av//wshz/ZADAAAAy4r/wwf//+XSlvgKAQAAqsHQ/1gJAACl01z2mAD//w/BRfEeAP//F8DQ/5j2AAC41or/L/j//1bYZ/4j+///DN0t/Hz9AABa5X8RBwAAAPn/ivpS/v//h+26Dh4A///m/Zb48/4AAGfyFwxMAAAAdPt/7vf/AAD5/3QFqgEAADrsf+73////cv90BaoB//+d7dEDfwL//xPn0QN/AgAAb+V0AMMH//9b2LoO4P///xjAdADDBwAA8de6DuD/AAADwHQFUv7//xvFdAVS/gAAzsMLAPz0AACM1NEDfP3//9HIdAAv+P//6NLoALf5AACZ0IsCaPz//2vMCwD89P////8AAGfz/////y4AmPb/////lwEj+/////9oB/P+////////hwz/////fxH3//////8XDLL//////wsA8wr/////AACHDP////8uAFgJ/////5cB1AT/////6AA+Bv////9oBwoB/////38RBwD/////FwxMAP/////Q/1gJ//////P/8wr/////Fv8+Bv////+K+qoB/////2f+1AT/////XBQAAP////9/7gcA/////+fzTAD/////XBT///////+i6////////+fzsv//////RfHg//////8t/Hz9/////5b48/7/////8//89P///////2fz/////9D/mPb/////Fv+3+f////8AAGfzAADyi///Z/MAAACA//+HDAAAAIALAPMKAAAIgAAAhwwAAM2E8//zCgAABoOK/8MHAADRgGf+1AQAAN6AivqqAQAACYBF8R4AAAAAgOfzTAAAAB6ALgBYCQAAr4GXAdQEAAAQgOgAPgYAAD2AaAcKAQAAAIB/7gcAAAAJgFwUAAAAAACAug4eAAAAHIDz//z0AAA4ghb/t/kAAACAiv8v+AAAsoFz/Wj8AAA5gIr6Uv4AAACARfHg/wAAAIDn87L/AAAhgKLr//8AAACA0QN8/QAAAIB/Eff/AAAAgBcMsv8AAACAaAfz/gAAF4B0AC/4AAAGgC4AmPYAAE2DlwEj+wAAQIALAPz0///H1AAAZ/MAABnVAABn8///N9UuAJj2//8G1C4AmPYAAKjTAACHDAAAc9V0AC/4AABg0gAAhwz//4/VCwDzCgAA6dULAPMK//8b1pcBI/v//zzPLgBYCQAAt9aXASP7AAA1zi4AWAn//wPX6AA+BgAAuNnRA3z9AAArx+gAPgb//0zalwHUBAAAStyXAdQE//8Y3WgH8/7//4rCaAfz/gAAsMEXDLL///9gwBcMsv8AACbAaAcKAQAAe/JoBwoB//9u838R9////wLAfxH3/wAA/79cFP//////vxcMTAD//377ug4eAAAAL/5/EQcA//9w/6Lr/////7P/XBQAAAAA6P6i6///AADl/lwUAAD//7X/RfHg////4f1F8eD/AAAq/ufzsv///3f75/Oy/wAAa/t/7gcAAAD/v3/uBwD//wLAlvjz/v//W/NF8R4AAAADwOfzTAAAACbAivpS/gAAIezn80wA//9ewC38fP3///vmc/1o/AAA9d+K+qoBAADFw4r6qgH//xLFFv+3+f//Q9oW/7f5AACw2Yr/L/gAAO3X0P+Y9v//Atdn/tQEAAAtzmf+1AT//zbP8//89P//G9bz//z0AADn1Rb/Pgb//1bR//9n8///jNWK/8MHAABc0v//Z/MAAHLV0P9YCf//A9Tz//MKAACL1PP/8wr//8fU//+HDP//N9X//4cMAAAb1f9/////f////3/+/wKA/P//f/9//3//f/9/////////pX6sQBp+8kC+BKB9cwZZfN39+IGqKqoqivmpg+SBDL+f/S+BWYFSv0L7XYL8f/v//3////F/8f//f////3//f/9/////f/9//3///6oqqiqqKqoqqiqqKl8Cz35U1VTVVNVU1VTVVNVU1VTVSIC2/7Z/tv9Xf1b/u3+7/2x/a//Lf8r/CoDz/5WAaP////////////9//3//f/9///////9//3//f/9///////9//3+/ME0eqS8JIBc6VwthOxsJOCitLw4kAjkSES5f6RDYYifv/5xh6S2sdNvCyLvfp74M2HzPo8TV9u7FmPQB0nPcRc+j4Q6A8P+ogFb//3/+/3aAh/+mgFj//n/9//9//v/Kf8n/4H/g/9N+0v7qf+n/G4Dj/w2B8f4AgP7/VoCn/yOA2v8hgNz//3//f/9//3///////3//f/////////////////9//3///////3//f/9//3//f/9//3//f///////f////////+TessH82+LGydZX0uXpYqhC1lvTA++hoJT4Bo2g1NrWqNO/2DzRq90Jzq7kLINevpHJEO1WPkYDVMj47/07tgfQfKFB7TRiFdXAV/53NtkSfTPMGP4xPhtYLDsncwfncvgr1ydBCHV1ORxQSHkb3ks9KpIrKiEsPjcpoy30J3wwlSQnN/5//f+ChHv7+3v7+weA9///f/7/8X/x/wKA/P8kgNn/6H/n/2drZ+uCfYH97n/t/xZ+Ff7/f/7//n/+/wSA+v9kf2T/hXWE9QuA8/8MgPH/A34D/v9///8JgPT/0H/Q//9/////f////n/+/4h/iP/4f/j/KoDU/xKB7P5Oe077EITt+0OAuv//f/9//3//f/9//3//f/9//3//f/9//3///////3//f/9//3//f/9//3//f/9//3//f/9///////9//3///////3////9//3///////////////////////3//f/9//3///////3////9//3////////////////////////////9//39XKlMriSrvKpkqzSrmKT0svymgLLkqiCoEKTEuzCplKvUqBiobK8IpwyasMl0rJSlnJt0znSu5KNMsBCZRIDdBXi0lJQMufiPILkYishamUzAWa1fYC+NpKAwTbbM39Q8oOYMNFgTQeVMGqHogAg1+Fz27BWU9BgUoP6oBOn9iQBiC777pfQ1BxYCbv6rBs/ybwvL668I7+gbEP/iq+VqF7Psnht/GavLG93aK3/PXkhzLhuoy9AGWjMwc51vQ6d+V5Pyz1eONt6XSz9ov0/PZB9Qj2GHURNec2RXMP9lKzeLUPdYK1fbVyNdM0DTVltX81snRRtV11RvWvdPD1WrUptWs1GTVMtVz1RLV")
 }]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tkjq4"]
-uv1_scale = Vector3(0.678, 0.332, 0.665)
-uv1_offset = Vector3(0.48, -0.515, 0)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qgcx1"]
+uv1_scale = Vector3(0.713, 0.352, 0.665)
+uv1_offset = Vector3(0.505, -0.53, 0)
 uv1_triplanar = true
 texture_filter = 0
 texture_repeat = false
@@ -117,9 +127,9 @@ _surfaces = [{
 "vertex_data": PackedByteArray("uej///////9FFwAA/////6LrAAD/////AADk8f////+56P//AAAAgEUXAAAAAACAXBT//wAAAICi6wAAAAAAgLno/////8T+uej//wAARP5FF///AAADwFwU//8AAATAousAAP///78AAOTx//9U1aLrAAAAAATARRcAAAAAQ/656AAA//8AwEUXAAD//8T+uegAAAAAA8D//+Tx/////0UX////////AAAJDv///////wkO/////wAA5PEAAAaA///k8QAAAIAAAAkOAAAAgP//CQ4AAACAAAAJDv//VNUAAAkOAABU1QAA5PEAAFTVRRf/////AMD//wkOAABU1f//CQ7//1TV///k8QAAVNX//+Tx//9U1aIJZv//////XPZm//////9z/Wj8/////+gAt/n/////iwKQA/////+iCZgA/////3P9kAP/////lvgKAf////9n/iP7AAAHgVz2Zv8AABaAoglm/wAAOICLAmj8AAAkgBb/PgYAAACAXPaYAAAAKIAt/H8CAABdgKIJmAAAACqAiwKQAwAA3oCLApAD//8q4YsCkAMAAAPgogmYAAAAm/eiCZgA//8S+OgAt/n//1rRiwJo/AAAD8uiCWb///8TwaIJZv8AAJrAXPaYAAAAmMCW+AoB//+DwnP9kAP//1/MLfx/AgAAH8cW/z4GAACV0Fz2Zv///wX4XPZm/wAAivdn/iP7AAA+3HP9aPz//xzh0QN8/f////+LAmj8/////3QFUv7/////ug7g//////90AC/4/////3/u9///////ivpS/v////+K/y/4/////2f+I/v/////dADDB/////+6Dh4A/////9EDfwL/////dAWqAf////9F8R4A/////y38fwL/////iv/DB/////9c9pgA/////y38fP0AAAaAlvjz/gAATIB/7vf/AAAAgND/mPYAAKiAdAVS/gAAKoC6DuD/AAAigOgAt/kAAIqBCwD89AAAAIDQ/1gJAACegHQAwwcAAJmAdAWqAQAAYYDRA38CAAAcgJb4CgEAADiAc/2QAwAAGYB/EQcAAAAAgBcMTAAAAAiALfx/Av//wshz/ZADAAAAy4r/wwf//+XSlvgKAQAAqsHQ/1gJAACl01z2mAD//w/BRfEeAP//F8DQ/5j2AAC41or/L/j//1bYZ/4j+///DN0t/Hz9AABa5X8RBwAAAPn/ivpS/v//h+26Dh4A///m/Zb48/4AAGfyFwxMAAAAdPt/7vf/AAD5/3QFqgEAADrsf+73////cv90BaoB//+d7dEDfwL//xPn0QN/AgAAb+V0AMMH//9b2LoO4P///xjAdADDBwAA8de6DuD/AAADwHQFUv7//xvFdAVS/gAAzsMLAPz0AACM1NEDfP3//9HIdAAv+P//6NLoALf5AACZ0IsCaPz//2vMCwD89P////8AAGfz/////y4AmPb/////lwEj+/////9oB/P+////////hwz/////fxH3//////8XDLL//////wsA8wr/////AACHDP////8uAFgJ/////5cB1AT/////6AA+Bv////9oBwoB/////38RBwD/////FwxMAP/////Q/1gJ//////P/8wr/////Fv8+Bv////+K+qoB/////2f+1AT/////XBQAAP////9/7gcA/////+fzTAD/////XBT///////+i6////////+fzsv//////RfHg//////8t/Hz9/////5b48/7/////8//89P///////2fz/////9D/mPb/////Fv+3+f////8AAGfzAADyi///Z/MAAACA//+HDAAAAIALAPMKAAAIgAAAhwwAAM2E8//zCgAABoOK/8MHAADRgGf+1AQAAN6AivqqAQAACYBF8R4AAAAAgOfzTAAAAB6ALgBYCQAAr4GXAdQEAAAQgOgAPgYAAD2AaAcKAQAAAIB/7gcAAAAJgFwUAAAAAACAug4eAAAAHIDz//z0AAA4ghb/t/kAAACAiv8v+AAAsoFz/Wj8AAA5gIr6Uv4AAACARfHg/wAAAIDn87L/AAAhgKLr//8AAACA0QN8/QAAAIB/Eff/AAAAgBcMsv8AAACAaAfz/gAAF4B0AC/4AAAGgC4AmPYAAE2DlwEj+wAAQIALAPz0///H1AAAZ/MAABnVAABn8///N9UuAJj2//8G1C4AmPYAAKjTAACHDAAAc9V0AC/4AABg0gAAhwz//4/VCwDzCgAA6dULAPMK//8b1pcBI/v//zzPLgBYCQAAt9aXASP7AAA1zi4AWAn//wPX6AA+BgAAuNnRA3z9AAArx+gAPgb//0zalwHUBAAAStyXAdQE//8Y3WgH8/7//4rCaAfz/gAAsMEXDLL///9gwBcMsv8AACbAaAcKAQAAe/JoBwoB//9u838R9////wLAfxH3/wAA/79cFP//////vxcMTAD//377ug4eAAAAL/5/EQcA//9w/6Lr/////7P/XBQAAAAA6P6i6///AADl/lwUAAD//7X/RfHg////4f1F8eD/AAAq/ufzsv///3f75/Oy/wAAa/t/7gcAAAD/v3/uBwD//wLAlvjz/v//W/NF8R4AAAADwOfzTAAAACbAivpS/gAAIezn80wA//9ewC38fP3///vmc/1o/AAA9d+K+qoBAADFw4r6qgH//xLFFv+3+f//Q9oW/7f5AACw2Yr/L/gAAO3X0P+Y9v//Atdn/tQEAAAtzmf+1AT//zbP8//89P//G9bz//z0AADn1Rb/Pgb//1bR//9n8///jNWK/8MHAABc0v//Z/MAAHLV0P9YCf//A9Tz//MKAACL1PP/8wr//8fU//+HDP//N9X//4cMAAAb1f9/////f////3/+/wKA/P//f/9//3//f/9/////////pX6sQBp+8kC+BKB9cwZZfN39+IGqKqoqivmpg+SBDL+f/S+BWYFSv0L7XYL8f/v//3////F/8f//f////3//f/9/////f/9//3///6oqqiqqKqoqqiqqKl8Cz35U1VTVVNVU1VTVVNVU1VTVSIC2/7Z/tv9Xf1b/u3+7/2x/a//Lf8r/CoDz/5WAaP////////////9//3//f/9///////9//3//f/9///////9//3+/ME0eqS8JIBc6VwthOxsJOCitLw4kAjkSES5f6RDYYifv/5xh6S2sdNvCyLvfp74M2HzPo8TV9u7FmPQB0nPcRc+j4Q6A8P+ogFb//3/+/3aAh/+mgFj//n/9//9//v/Kf8n/4H/g/9N+0v7qf+n/G4Dj/w2B8f4AgP7/VoCn/yOA2v8hgNz//3//f/9//3///////3//f/////////////////9//3///////3//f/9//3//f/9//3//f///////f////////+TessH82+LGydZX0uXpYqhC1lvTA++hoJT4Bo2g1NrWqNO/2DzRq90Jzq7kLINevpHJEO1WPkYDVMj47/07tgfQfKFB7TRiFdXAV/53NtkSfTPMGP4xPhtYLDsncwfncvgr1ydBCHV1ORxQSHkb3ks9KpIrKiEsPjcpoy30J3wwlSQnN/5//f+ChHv7+3v7+weA9///f/7/8X/x/wKA/P8kgNn/6H/n/2drZ+uCfYH97n/t/xZ+Ff7/f/7//n/+/wSA+v9kf2T/hXWE9QuA8/8MgPH/A34D/v9///8JgPT/0H/Q//9/////f////n/+/4h/iP/4f/j/KoDU/xKB7P5Oe077EITt+0OAuv//f/9//3//f/9//3//f/9//3//f/9//3///////3//f/9//3//f/9//3//f/9//3//f/9///////9//3///////3////9//3///////////////////////3//f/9//3///////3////9//3////////////////////////////9//39XKlMriSrvKpkqzSrmKT0svymgLLkqiCoEKTEuzCplKvUqBiobK8IpwyasMl0rJSlnJt0znSu5KNMsBCZRIDdBXi0lJQMufiPILkYishamUzAWa1fYC+NpKAwTbbM39Q8oOYMNFgTQeVMGqHogAg1+Fz27BWU9BgUoP6oBOn9iQBiC777pfQ1BxYCbv6rBs/ybwvL668I7+gbEP/iq+VqF7Psnht/GavLG93aK3/PXkhzLhuoy9AGWjMwc51vQ6d+V5Pyz1eONt6XSz9ov0/PZB9Qj2GHURNec2RXMP9lKzeLUPdYK1fbVyNdM0DTVltX81snRRtV11RvWvdPD1WrUptWs1GTVMtVz1RLV")
 }]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dvuey"]
-uv1_scale = Vector3(0.678, 0.332, 0.665)
-uv1_offset = Vector3(0.48, -0.515, 0)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6icoi"]
+uv1_scale = Vector3(0.713, 0.352, 0.665)
+uv1_offset = Vector3(0.505, -0.53, 0)
 uv1_triplanar = true
 texture_filter = 0
 texture_repeat = false
@@ -152,9 +162,9 @@ _surfaces = [{
 "vertex_data": PackedByteArray("uej///////9FFwAA/////6LrAAD/////AADk8f////+56P//AAAAgEUXAAAAAACAXBT//wAAAICi6wAAAAAAgLno/////8T+uej//wAARP5FF///AAADwFwU//8AAATAousAAP///78AAOTx//9U1aLrAAAAAATARRcAAAAAQ/656AAA//8AwEUXAAD//8T+uegAAAAAA8D//+Tx/////0UX////////AAAJDv///////wkO/////wAA5PEAAAaA///k8QAAAIAAAAkOAAAAgP//CQ4AAACAAAAJDv//VNUAAAkOAABU1QAA5PEAAFTVRRf/////AMD//wkOAABU1f//CQ7//1TV///k8QAAVNX//+Tx//9U1aIJZv//////XPZm//////9z/Wj8/////+gAt/n/////iwKQA/////+iCZgA/////3P9kAP/////lvgKAf////9n/iP7AAAHgVz2Zv8AABaAoglm/wAAOICLAmj8AAAkgBb/PgYAAACAXPaYAAAAKIAt/H8CAABdgKIJmAAAACqAiwKQAwAA3oCLApAD//8q4YsCkAMAAAPgogmYAAAAm/eiCZgA//8S+OgAt/n//1rRiwJo/AAAD8uiCWb///8TwaIJZv8AAJrAXPaYAAAAmMCW+AoB//+DwnP9kAP//1/MLfx/AgAAH8cW/z4GAACV0Fz2Zv///wX4XPZm/wAAivdn/iP7AAA+3HP9aPz//xzh0QN8/f////+LAmj8/////3QFUv7/////ug7g//////90AC/4/////3/u9///////ivpS/v////+K/y/4/////2f+I/v/////dADDB/////+6Dh4A/////9EDfwL/////dAWqAf////9F8R4A/////y38fwL/////iv/DB/////9c9pgA/////y38fP0AAAaAlvjz/gAATIB/7vf/AAAAgND/mPYAAKiAdAVS/gAAKoC6DuD/AAAigOgAt/kAAIqBCwD89AAAAIDQ/1gJAACegHQAwwcAAJmAdAWqAQAAYYDRA38CAAAcgJb4CgEAADiAc/2QAwAAGYB/EQcAAAAAgBcMTAAAAAiALfx/Av//wshz/ZADAAAAy4r/wwf//+XSlvgKAQAAqsHQ/1gJAACl01z2mAD//w/BRfEeAP//F8DQ/5j2AAC41or/L/j//1bYZ/4j+///DN0t/Hz9AABa5X8RBwAAAPn/ivpS/v//h+26Dh4A///m/Zb48/4AAGfyFwxMAAAAdPt/7vf/AAD5/3QFqgEAADrsf+73////cv90BaoB//+d7dEDfwL//xPn0QN/AgAAb+V0AMMH//9b2LoO4P///xjAdADDBwAA8de6DuD/AAADwHQFUv7//xvFdAVS/gAAzsMLAPz0AACM1NEDfP3//9HIdAAv+P//6NLoALf5AACZ0IsCaPz//2vMCwD89P////8AAGfz/////y4AmPb/////lwEj+/////9oB/P+////////hwz/////fxH3//////8XDLL//////wsA8wr/////AACHDP////8uAFgJ/////5cB1AT/////6AA+Bv////9oBwoB/////38RBwD/////FwxMAP/////Q/1gJ//////P/8wr/////Fv8+Bv////+K+qoB/////2f+1AT/////XBQAAP////9/7gcA/////+fzTAD/////XBT///////+i6////////+fzsv//////RfHg//////8t/Hz9/////5b48/7/////8//89P///////2fz/////9D/mPb/////Fv+3+f////8AAGfzAADyi///Z/MAAACA//+HDAAAAIALAPMKAAAIgAAAhwwAAM2E8//zCgAABoOK/8MHAADRgGf+1AQAAN6AivqqAQAACYBF8R4AAAAAgOfzTAAAAB6ALgBYCQAAr4GXAdQEAAAQgOgAPgYAAD2AaAcKAQAAAIB/7gcAAAAJgFwUAAAAAACAug4eAAAAHIDz//z0AAA4ghb/t/kAAACAiv8v+AAAsoFz/Wj8AAA5gIr6Uv4AAACARfHg/wAAAIDn87L/AAAhgKLr//8AAACA0QN8/QAAAIB/Eff/AAAAgBcMsv8AAACAaAfz/gAAF4B0AC/4AAAGgC4AmPYAAE2DlwEj+wAAQIALAPz0///H1AAAZ/MAABnVAABn8///N9UuAJj2//8G1C4AmPYAAKjTAACHDAAAc9V0AC/4AABg0gAAhwz//4/VCwDzCgAA6dULAPMK//8b1pcBI/v//zzPLgBYCQAAt9aXASP7AAA1zi4AWAn//wPX6AA+BgAAuNnRA3z9AAArx+gAPgb//0zalwHUBAAAStyXAdQE//8Y3WgH8/7//4rCaAfz/gAAsMEXDLL///9gwBcMsv8AACbAaAcKAQAAe/JoBwoB//9u838R9////wLAfxH3/wAA/79cFP//////vxcMTAD//377ug4eAAAAL/5/EQcA//9w/6Lr/////7P/XBQAAAAA6P6i6///AADl/lwUAAD//7X/RfHg////4f1F8eD/AAAq/ufzsv///3f75/Oy/wAAa/t/7gcAAAD/v3/uBwD//wLAlvjz/v//W/NF8R4AAAADwOfzTAAAACbAivpS/gAAIezn80wA//9ewC38fP3///vmc/1o/AAA9d+K+qoBAADFw4r6qgH//xLFFv+3+f//Q9oW/7f5AACw2Yr/L/gAAO3X0P+Y9v//Atdn/tQEAAAtzmf+1AT//zbP8//89P//G9bz//z0AADn1Rb/Pgb//1bR//9n8///jNWK/8MHAABc0v//Z/MAAHLV0P9YCf//A9Tz//MKAACL1PP/8wr//8fU//+HDP//N9X//4cMAAAb1f9/////f////3/+/wKA/P//f/9//3//f/9/////////pX6sQBp+8kC+BKB9cwZZfN39+IGqKqoqivmpg+SBDL+f/S+BWYFSv0L7XYL8f/v//3////F/8f//f////3//f/9/////f/9//3///6oqqiqqKqoqqiqqKl8Cz35U1VTVVNVU1VTVVNVU1VTVSIC2/7Z/tv9Xf1b/u3+7/2x/a//Lf8r/CoDz/5WAaP////////////9//3//f/9///////9//3//f/9///////9//3+/ME0eqS8JIBc6VwthOxsJOCitLw4kAjkSES5f6RDYYifv/5xh6S2sdNvCyLvfp74M2HzPo8TV9u7FmPQB0nPcRc+j4Q6A8P+ogFb//3/+/3aAh/+mgFj//n/9//9//v/Kf8n/4H/g/9N+0v7qf+n/G4Dj/w2B8f4AgP7/VoCn/yOA2v8hgNz//3//f/9//3///////3//f/////////////////9//3///////3//f/9//3//f/9//3//f///////f////////+TessH82+LGydZX0uXpYqhC1lvTA++hoJT4Bo2g1NrWqNO/2DzRq90Jzq7kLINevpHJEO1WPkYDVMj47/07tgfQfKFB7TRiFdXAV/53NtkSfTPMGP4xPhtYLDsncwfncvgr1ydBCHV1ORxQSHkb3ks9KpIrKiEsPjcpoy30J3wwlSQnN/5//f+ChHv7+3v7+weA9///f/7/8X/x/wKA/P8kgNn/6H/n/2drZ+uCfYH97n/t/xZ+Ff7/f/7//n/+/wSA+v9kf2T/hXWE9QuA8/8MgPH/A34D/v9///8JgPT/0H/Q//9/////f////n/+/4h/iP/4f/j/KoDU/xKB7P5Oe077EITt+0OAuv//f/9//3//f/9//3//f/9//3//f/9//3///////3//f/9//3//f/9//3//f/9//3//f/9///////9//3///////3////9//3///////////////////////3//f/9//3///////3////9//3////////////////////////////9//39XKlMriSrvKpkqzSrmKT0svymgLLkqiCoEKTEuzCplKvUqBiobK8IpwyasMl0rJSlnJt0znSu5KNMsBCZRIDdBXi0lJQMufiPILkYishamUzAWa1fYC+NpKAwTbbM39Q8oOYMNFgTQeVMGqHogAg1+Fz27BWU9BgUoP6oBOn9iQBiC777pfQ1BxYCbv6rBs/ybwvL668I7+gbEP/iq+VqF7Psnht/GavLG93aK3/PXkhzLhuoy9AGWjMwc51vQ6d+V5Pyz1eONt6XSz9ov0/PZB9Qj2GHURNec2RXMP9lKzeLUPdYK1fbVyNdM0DTVltX81snRRtV11RvWvdPD1WrUptWs1GTVMtVz1RLV")
 }]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rcu3v"]
-uv1_scale = Vector3(0.678, 0.332, 0.665)
-uv1_offset = Vector3(0.48, -0.515, 0)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tkjq4"]
+uv1_scale = Vector3(0.713, 0.352, 0.665)
+uv1_offset = Vector3(0.505, -0.53, 0)
 uv1_triplanar = true
 texture_filter = 0
 texture_repeat = false
@@ -190,6 +200,12 @@ colors = PackedColorArray(0.69411767, 0.3254902, 0.15294118, 1, 0.6901961, 0.086
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_x73yu"]
 gradient = SubResource("Gradient_j486t")
 fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_x73yu"]
+colors = PackedColorArray(1, 1, 1, 0.33, 1, 1, 1, 0.33)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_j486t"]
+gradient = SubResource("Gradient_x73yu")
 
 [node name="nodeJeu" type="Control" unique_id=1790339709]
 texture_filter = 1
@@ -364,6 +380,12 @@ size_flags_horizontal = 3
 size_flags_vertical = 4
 flat = true
 
+[node name="TextureRect" type="TextureRect" parent="fenetreJeu/sideBarStatsBoutique/contourSideBar/fondSideBar/cacheCarteMargeBox/contourCacheCarte" unique_id=1743956747]
+layout_mode = 0
+offset_right = 268.5
+offset_bottom = 402.0
+texture = SubResource("ImageTexture_sx6p8")
+
 [node name="contourStore" type="NinePatchRect" parent="fenetreJeu/sideBarStatsBoutique/contourSideBar/fondSideBar" unique_id=1415676159]
 custom_minimum_size = Vector2(400, 250)
 layout_mode = 1
@@ -499,12 +521,11 @@ shadow_enabled = true
 
 [node name="Carte1" type="Node3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes" unique_id=116463727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0, 0)
-script = ExtResource("10_2klve")
 
 [node name="CorpsCarte" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte1" unique_id=605948408]
 transform = Transform3D(0.33045337, 0, 0, 0, 0.2420667, 0, 0, 0, 0.049167033, -0.00999999, 0.803, 0)
 mesh = SubResource("ArrayMesh_qgcx1")
-surface_material_override/0 = SubResource("StandardMaterial3D_6icoi")
+surface_material_override/0 = SubResource("StandardMaterial3D_j486t")
 script = ExtResource("12_6chti")
 
 [node name="ArrierePlanDescription" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte1/CorpsCarte" unique_id=1596670514]
@@ -541,12 +562,11 @@ offset_bottom = 40.0
 
 [node name="Carte2" type="Node3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes" unique_id=486081437]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.285, 0, 0)
-script = ExtResource("10_2klve")
 
 [node name="CorpsCarte" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte2" unique_id=159122212]
 transform = Transform3D(0.33045337, 0, 0, 0, 0.2420667, 0, 0, 0, 0.049167033, 0.011567712, 0.7980108, 0.002530396)
 mesh = SubResource("ArrayMesh_aw23n")
-surface_material_override/0 = SubResource("StandardMaterial3D_tkjq4")
+surface_material_override/0 = SubResource("StandardMaterial3D_qgcx1")
 
 [node name="ArrierePlanDescription" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte2/CorpsCarte" unique_id=925844743]
 transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0, -3.3305993, -0.30784076)
@@ -582,12 +602,11 @@ offset_bottom = 40.0
 
 [node name="Carte3" type="Node3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes" unique_id=705360817]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.285, 0, 0)
-script = ExtResource("10_2klve")
 
 [node name="CorpsCarte" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte3" unique_id=299479777]
 transform = Transform3D(0.33045337, 0, 0, 0, 0.2420667, 0, 0, 0, 0.049167033, 0, 0.8, 0)
 mesh = SubResource("ArrayMesh_y0xtp")
-surface_material_override/0 = SubResource("StandardMaterial3D_dvuey")
+surface_material_override/0 = SubResource("StandardMaterial3D_6icoi")
 
 [node name="ArrierePlanDescription" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte3/CorpsCarte" unique_id=636999638]
 transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0, -3.3305993, -0.30784076)
@@ -623,12 +642,11 @@ offset_bottom = 40.0
 
 [node name="Carte4" type="Node3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes" unique_id=934164262]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, 0)
-script = ExtResource("10_2klve")
 
 [node name="CorpsCarte" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte4" unique_id=737613735]
 transform = Transform3D(0.33045337, 0, 0, 0, 0.2420667, 0, 0, 0, 0.049167033, -0.012436867, 0.8, 0)
 mesh = SubResource("ArrayMesh_u7gbx")
-surface_material_override/0 = SubResource("StandardMaterial3D_rcu3v")
+surface_material_override/0 = SubResource("StandardMaterial3D_tkjq4")
 
 [node name="ArrierePlanDescription" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte4/CorpsCarte" unique_id=1339496616]
 transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0, -3.3305993, -0.30784076)
@@ -816,9 +834,8 @@ text = "Boutique CNC :"
 [node name="cartesBoutiqueCNC" type="HFlowContainer" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC" unique_id=225145774]
 custom_minimum_size = Vector2(750, 0)
 layout_mode = 2
-size_flags_horizontal = 0
 size_flags_vertical = 8
-theme_override_constants/h_separation = 100
+theme_override_constants/h_separation = 175
 theme_override_constants/v_separation = -125
 alignment = 1
 
@@ -830,29 +847,71 @@ stretch_mode = 0
 
 [node name="grpChoixCarteCNC1" type="VBoxContainer" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC1" unique_id=582962412]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -172.5
+offset_right = 95.0
+offset_bottom = 172.5
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="lblTitre" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC1/grpChoixCarteCNC1" unique_id=1725977184]
+custom_minimum_size = Vector2(190, 0)
+custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 6
 theme = ExtResource("4_6icoi")
-theme_override_font_sizes/font_size = 48
-
-[node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC1/grpChoixCarteCNC1" unique_id=2012406505]
-layout_mode = 2
-size_flags_vertical = 6
-theme = ExtResource("4_6icoi")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC1/grpChoixCarteCNC1" unique_id=1911883387]
+custom_minimum_size = Vector2(190, 100)
+custom_maximum_size = Vector2(190, 100)
+layout_mode = 2
+texture = SubResource("GradientTexture1D_j486t")
+
+[node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC1/grpChoixCarteCNC1/arrierePlanDescription" unique_id=2012406505]
+custom_minimum_size = Vector2(190, 0)
+custom_maximum_size = Vector2(190, -1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -10.0
+offset_right = 95.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme = ExtResource("4_6icoi")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="lblBonus" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC1/grpChoixCarteCNC1" unique_id=1858481581]
+custom_minimum_size = Vector2(190, 0)
+custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 6
 theme = ExtResource("4_6icoi")
-theme_override_font_sizes/font_size = 34
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="choixCarteCNC2" type="TextureButton" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC" unique_id=322246579]
 texture_filter = 1
@@ -862,29 +921,71 @@ stretch_mode = 0
 
 [node name="grpChoixCarteCNC2" type="VBoxContainer" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC2" unique_id=1295242502]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -172.5
+offset_right = 95.0
+offset_bottom = 172.5
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="lblTitre" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC2/grpChoixCarteCNC2" unique_id=874686063]
+custom_minimum_size = Vector2(190, 0)
+custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 6
 theme = ExtResource("4_6icoi")
-theme_override_font_sizes/font_size = 48
-
-[node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC2/grpChoixCarteCNC2" unique_id=1053942142]
-layout_mode = 2
-size_flags_vertical = 6
-theme = ExtResource("4_6icoi")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC2/grpChoixCarteCNC2" unique_id=1488562267]
+custom_minimum_size = Vector2(190, 100)
+custom_maximum_size = Vector2(190, 100)
+layout_mode = 2
+texture = SubResource("GradientTexture1D_j486t")
+
+[node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC2/grpChoixCarteCNC2/arrierePlanDescription" unique_id=1053942142]
+custom_minimum_size = Vector2(190, 0)
+custom_maximum_size = Vector2(190, -1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -10.0
+offset_right = 95.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme = ExtResource("4_6icoi")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="lblBonus" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC2/grpChoixCarteCNC2" unique_id=229027883]
+custom_minimum_size = Vector2(190, 0)
+custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 6
 theme = ExtResource("4_6icoi")
-theme_override_font_sizes/font_size = 34
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="choixCarteCNC3" type="TextureButton" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC" unique_id=1666801524]
 texture_filter = 1
@@ -894,29 +995,71 @@ stretch_mode = 0
 
 [node name="grpChoixCarteCNC3" type="VBoxContainer" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC3" unique_id=900788369]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -172.5
+offset_right = 95.0
+offset_bottom = 172.5
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="lblTitre" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC3/grpChoixCarteCNC3" unique_id=652749045]
+custom_minimum_size = Vector2(190, 0)
+custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 6
 theme = ExtResource("4_6icoi")
-theme_override_font_sizes/font_size = 48
-
-[node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC3/grpChoixCarteCNC3" unique_id=697869517]
-layout_mode = 2
-size_flags_vertical = 6
-theme = ExtResource("4_6icoi")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC3/grpChoixCarteCNC3" unique_id=1566526685]
+custom_minimum_size = Vector2(190, 100)
+custom_maximum_size = Vector2(190, 100)
+layout_mode = 2
+texture = SubResource("GradientTexture1D_j486t")
+
+[node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC3/grpChoixCarteCNC3/arrierePlanDescription" unique_id=697869517]
+custom_minimum_size = Vector2(190, 0)
+custom_maximum_size = Vector2(190, -1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -10.0
+offset_right = 95.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme = ExtResource("4_6icoi")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="lblBonus" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC3/grpChoixCarteCNC3" unique_id=1975501773]
+custom_minimum_size = Vector2(190, 0)
+custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 6
 theme = ExtResource("4_6icoi")
-theme_override_font_sizes/font_size = 34
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="contourBoutiqueSponso" type="NinePatchRect" parent="fenetreBoutique/fondFenetreBoutique" unique_id=1972523005]
 z_index = 20
@@ -965,9 +1108,8 @@ text = "Boutique Sponsors :"
 [node name="cartesBoutiqueSponso" type="HFlowContainer" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso" unique_id=527933818]
 custom_minimum_size = Vector2(750, 0)
 layout_mode = 2
-size_flags_horizontal = 0
 size_flags_vertical = 8
-theme_override_constants/h_separation = 100
+theme_override_constants/h_separation = 175
 theme_override_constants/v_separation = -125
 alignment = 1
 
@@ -979,29 +1121,71 @@ stretch_mode = 0
 
 [node name="grpChoixCarteSponso1" type="VBoxContainer" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso1" unique_id=1610008643]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -172.5
+offset_right = 95.0
+offset_bottom = 172.5
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="lblTitre" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso1/grpChoixCarteSponso1" unique_id=1647575851]
+custom_minimum_size = Vector2(190, 0)
+custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 6
 theme = ExtResource("4_6icoi")
-theme_override_font_sizes/font_size = 48
-
-[node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso1/grpChoixCarteSponso1" unique_id=520053736]
-layout_mode = 2
-size_flags_vertical = 6
-theme = ExtResource("4_6icoi")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso1/grpChoixCarteSponso1" unique_id=1557974363]
+custom_minimum_size = Vector2(190, 100)
+custom_maximum_size = Vector2(190, 100)
+layout_mode = 2
+texture = SubResource("GradientTexture1D_j486t")
+
+[node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso1/grpChoixCarteSponso1/arrierePlanDescription" unique_id=520053736]
+custom_minimum_size = Vector2(190, 0)
+custom_maximum_size = Vector2(190, -1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -10.0
+offset_right = 95.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme = ExtResource("4_6icoi")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="lblBonus" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso1/grpChoixCarteSponso1" unique_id=1555871142]
+custom_minimum_size = Vector2(190, 0)
+custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 6
 theme = ExtResource("4_6icoi")
-theme_override_font_sizes/font_size = 34
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="choixCarteSponso2" type="TextureButton" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso" unique_id=1723267433]
 texture_filter = 1
@@ -1011,29 +1195,71 @@ stretch_mode = 0
 
 [node name="grpChoixCarteSponso2" type="VBoxContainer" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso2" unique_id=2006192694]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -172.5
+offset_right = 95.0
+offset_bottom = 172.5
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="lblTitre" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso2/grpChoixCarteSponso2" unique_id=2114000629]
+custom_minimum_size = Vector2(190, 0)
+custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 6
 theme = ExtResource("4_6icoi")
-theme_override_font_sizes/font_size = 48
-
-[node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso2/grpChoixCarteSponso2" unique_id=1477508539]
-layout_mode = 2
-size_flags_vertical = 6
-theme = ExtResource("4_6icoi")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso2/grpChoixCarteSponso2" unique_id=1348474428]
+custom_minimum_size = Vector2(190, 100)
+custom_maximum_size = Vector2(190, 100)
+layout_mode = 2
+texture = SubResource("GradientTexture1D_j486t")
+
+[node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso2/grpChoixCarteSponso2/arrierePlanDescription" unique_id=1477508539]
+custom_minimum_size = Vector2(190, 0)
+custom_maximum_size = Vector2(190, -1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -10.0
+offset_right = 95.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme = ExtResource("4_6icoi")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="lblBonus" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso2/grpChoixCarteSponso2" unique_id=183490386]
+custom_minimum_size = Vector2(190, 0)
+custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 6
 theme = ExtResource("4_6icoi")
-theme_override_font_sizes/font_size = 34
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="choixCarteSponso3" type="TextureButton" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso" unique_id=1738729207]
 texture_filter = 1
@@ -1043,29 +1269,71 @@ stretch_mode = 0
 
 [node name="grpChoixCarteSponso3" type="VBoxContainer" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso3" unique_id=1750118664]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -172.5
+offset_right = 95.0
+offset_bottom = 172.5
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="lblTitre" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso3/grpChoixCarteSponso3" unique_id=1840976830]
+custom_minimum_size = Vector2(190, 0)
+custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 6
 theme = ExtResource("4_6icoi")
-theme_override_font_sizes/font_size = 48
-
-[node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso3/grpChoixCarteSponso3" unique_id=1128154581]
-layout_mode = 2
-size_flags_vertical = 6
-theme = ExtResource("4_6icoi")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso3/grpChoixCarteSponso3" unique_id=2124622603]
+custom_minimum_size = Vector2(190, 100)
+custom_maximum_size = Vector2(190, 100)
+layout_mode = 2
+texture = SubResource("GradientTexture1D_j486t")
+
+[node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso3/grpChoixCarteSponso3/arrierePlanDescription" unique_id=1128154581]
+custom_minimum_size = Vector2(190, 0)
+custom_maximum_size = Vector2(190, -1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -10.0
+offset_right = 95.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme = ExtResource("4_6icoi")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="lblBonus" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso3/grpChoixCarteSponso3" unique_id=1674330525]
+custom_minimum_size = Vector2(190, 0)
+custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 6
 theme = ExtResource("4_6icoi")
-theme_override_font_sizes/font_size = 34
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [connection signal="button_up" from="fenetreJeu/sideBarStatsBoutique/contourSideBar/fondSideBar/cacheCarteMargeBox/contourCacheCarte/btnCarteCache" to="." method="_on_btn_carte_cache_button_up"]
 [connection signal="button_up" from="fenetreJeu/sideBarStatsBoutique/contourSideBar/fondSideBar/contourStore/btnStore" to="." method="_on_btn_store_button_up"]
