@@ -67,7 +67,7 @@ var positionOriginale: Vector3 = Vector3.ZERO
 
 var carteReservee: Node3D = null
 var boutonCarte: Button = null
-var newCardSprite: NinePatchRect = null
+var newCardSprite: TextureRect = null
 
 # true quand la carte du cache est "sélectionnée" (elle est montée, seul le bouton valider reste actif)
 var carteCacheSelectionnee: bool = false
@@ -217,11 +217,11 @@ func _on_btn_reserver_carte_button_up() -> void:
 		textureCarte = materiau.albedo_texture
 
 	# Nouveau sprite à chaque réservation
-	newCardSprite = NinePatchRect.new()
+	newCardSprite = TextureRect.new()
 	newCardSprite.texture = textureCarte
 	newCardSprite.size = TAILLE_CARTE
-	newCardSprite.patch_margin_right = 2
-	newCardSprite.patch_margin_bottom = 2
+	#newCardSprite.patch_margin_right = 2
+	#newCardSprite.patch_margin_bottom = 2
 	newCardSprite.top_level = true
 
 	var margesBox := MarginContainer.new()
@@ -237,15 +237,25 @@ func _on_btn_reserver_carte_button_up() -> void:
 
 	var labelTitre := _creer_label(_texte_label3d(CHEMIN_CARTES_3D + numCarte + "/CorpsCarte/TitreCarte"), 48)
 	var labelDescription := _creer_label(_texte_label3d(CHEMIN_CARTES_3D + numCarte + "/CorpsCarte/ArrierePlanDescription/DescriptionCarte"), 28)
-	labelDescription.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var labelBonus := _creer_label(_texte_label3d(CHEMIN_CARTES_3D + numCarte + "/CorpsCarte/BonusCarte"), 34)
+
+	var arrierePlanDescription: TextureRect = TextureRect.new()
+	
+	arrierePlanDescription.custom_minimum_size = Vector2(TAILLE_CARTE.x - 60, 150)
+	arrierePlanDescription.custom_maximum_size = Vector2(TAILLE_CARTE.x - 60, 150)
+	arrierePlanDescription.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	
+	arrierePlanDescription.texture = make_transparent_white_texture()
+
+	arrierePlanDescription.add_child(labelDescription)
+	labelDescription.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 10) 
 
 	newCardSprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margesBox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	boxLabels.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	boxLabels.add_child(labelTitre)
-	boxLabels.add_child(labelDescription)
+	boxLabels.add_child(arrierePlanDescription)
 	boxLabels.add_child(labelBonus)
 	margesBox.add_child(boxLabels)
 	newCardSprite.add_child(margesBox)
@@ -442,7 +452,6 @@ func _afficher_carte(i: int) -> void:
 		if materiau is BaseMaterial3D:
 			materiau.albedo_texture = _texture_carte(carteModele) if carteModele else null
 
-
 func _texture_carte(carte: StructureCarte) -> Texture2D:
 	# signi(orientation) + 1 : -2 et -1 -> 0 (gauche), 0 -> 1 (neutre), 1 et 2 -> 2 (droite)
 	return TEXTURES_CARTES[carte.rarete][signi(carte.orientation) + 1]
@@ -524,3 +533,10 @@ func _fermer_boutique() -> void:
 	offresBoutiques.clear()
 	if get_node("fenetreBoutique").estCache:
 		get_node("fenetreBoutique").slide()
+		
+		
+		
+func make_transparent_white_texture(alpha: float = 0.25) -> ImageTexture:
+	var img := Image.create(1, 1, false, Image.FORMAT_RGBA8)
+	img.set_pixel(0, 0, Color(1.0, 1.0, 1.0, alpha))
+	return ImageTexture.create_from_image(img)
