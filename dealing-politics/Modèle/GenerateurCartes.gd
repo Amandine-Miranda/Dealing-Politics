@@ -115,13 +115,6 @@ func tirerSansRemise(listes: Array, nombre: int, poidsRarete: Array, organisme: 
 func piocherCartes(nombre: int, carteGardee: StructureCarte = null) -> Array[StructureCarte]:
 	return tirerSansRemise(cartesParOrientation, nombre, Equilibrage.POIDS_RARETE, StructureCarte.Organisme.AUCUN, carteGardee)
 
-# Vrai si une carte de la liste porte déjà ce nom
-func contientNom(cartes: Array[StructureCarte], nom: String) -> bool:
-	for uneCarte in cartes:
-		if uneCarte.nom == nom:
-			return true
-	return false
-	
 # Lit StoreTest.json une seule fois et range les cartes de chaque boutique par orientation.
 # C'est le seul endroit où l'on utilise les noms de boutique du JSON ("CNC", "SPONSORS").
 func chargerStores() -> void:
