@@ -74,16 +74,45 @@ func creerCarte(orientation: int, rarete: int) -> StructureCarte:
 func piocherUneCarte() -> StructureCarte:
 	return creerCarte(choixOrientation(), choixRarete())
 	
-# Tire un "nombre" de cartes différentes, et différentes de la carte gardée en cache s'il y en a une
+# Tire "nombre" cartes SANS REMISE dans des tableaux rangés par orientation (indice = orientation + 2).
+# On travaille sur des copies : une carte tirée est retirée de la copie, elle ne peut donc pas ressortir.
+# La boucle fait au plus "nombre" tours : on sait d'avance quand elle s'arrête.
+# carteGardee : une carte à ne pas retirer (null s'il n'y en a pas).
+func tirerSansRemise(listes: Array, nombre: int, poidsRarete: Array, organisme: StructureCarte.Organisme, carteGardee: StructureCarte = null) -> Array[StructureCarte]:
+	# Copie des tableaux, sans la carte gardée (cartesParOrientation n'est jamais abîmé)
+	var restantes: Array = []
+	for liste in listes:
+		var copie: Array = []
+		for entree in liste:
+			if carteGardee == null or entree["nom"] != carteGardee.nom:
+				copie.append(entree)
+		restantes.append(copie)
+
+	var tirees: Array[StructureCarte] = []
+	# Au plus "nombre" tours
+	for _n in range(nombre):
+		# Les orientations (indices 0 à 4) qui ont encore au moins une carte
+		var possibles: Array[int] = []
+		for k in range(restantes.size()):
+			if restantes[k].size() > 0:
+				possibles.append(k)
+		# Plus aucune carte : on renvoie ce qu'on a, au lieu de bloquer le jeu
+		if possibles.is_empty():
+			break
+		# On tire une orientation au hasard parmi celles qui restent, puis une carte dans cette orientation
+		var indiceOrientation: int = possibles[generateurAleatoire.randi_range(0, possibles.size() - 1)]
+		var indiceCarte := generateurAleatoire.randi_range(0, restantes[indiceOrientation].size() - 1)
+		# pop_at renvoie la carte ET la retire du tableau : c'est le "sans remise"
+		var entree: Dictionary = restantes[indiceOrientation].pop_at(indiceCarte)
+		var rarete := generateurAleatoire.rand_weighted(poidsRarete)
+		# indiceOrientation - 2 : on revient à l'orientation (-2 à 2)
+		tirees.append(StructureCarte.new(entree["nom"], entree["description"], indiceOrientation - 2, rarete, organisme))
+	return tirees
+
+# Tire un "nombre" de cartes différentes du deck gratuit, et différentes de la carte gardée s'il y en a une
 # (pour ne jamais avoir deux fois la même carte dans la main du joueur)
 func piocherCartes(nombre: int, carteGardee: StructureCarte = null) -> Array[StructureCarte]:
-	var nouvelles: Array[StructureCarte] = []
-	while nouvelles.size() < nombre:
-		var uneCarte := piocherUneCarte()
-		var dejaPrise := carteGardee != null and uneCarte.nom == carteGardee.nom
-		if not dejaPrise and not contientNom(nouvelles, uneCarte.nom):
-			nouvelles.append(uneCarte)
-	return nouvelles
+	return tirerSansRemise(cartesParOrientation, nombre, Equilibrage.POIDS_RARETE, StructureCarte.Organisme.AUCUN, carteGardee)
 
 # Vrai si une carte de la liste porte déjà ce nom
 func contientNom(cartes: Array[StructureCarte], nom: String) -> bool:
