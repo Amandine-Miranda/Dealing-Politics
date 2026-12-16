@@ -9,7 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://crhjr2a0k6pwk" path="res://assets/iconeCaddie.png" id="6_dvuey"]
 [ext_resource type="Texture2D" uid="uid://byis40x1eoopg" path="res://assets/JaugePolitique.png" id="7_rcu3v"]
 [ext_resource type="Texture2D" uid="uid://rl0yxuoqf33p" path="res://assets/CurseurJauge.png" id="8_6chti"]
-[ext_resource type="Script" uid="uid://dcv62ge01hrf3" path="res://Vue/carteMenuSubViewPort.gd" id="9_ncqaw"]
 [ext_resource type="Script" uid="uid://c2hdmicpccx0x" path="res://Vue/carteMenu.gd" id="10_2klve"]
 [ext_resource type="Material" uid="uid://b3j35hmb3o4d4" path="res://assets/textureCarte.tres" id="11_4dgkq"]
 [ext_resource type="Script" uid="uid://dvmy26iqrrgfv" path="res://Vue/corps_carte.gd" id="12_6chti"]
@@ -444,7 +443,6 @@ alignment = 1
 z_index = 1
 layout_mode = 2
 size_flags_horizontal = 3
-script = ExtResource("9_ncqaw")
 
 [node name="grpBtnsCartes" type="HBoxContainer" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes" unique_id=2025413151]
 custom_minimum_size = Vector2(1500, 650)
@@ -537,6 +535,10 @@ texture_filter = 0
 font = ExtResource("12_ncqaw")
 font_size = 42
 
+[node name="Hoverable" type="TextureButton" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte1" unique_id=312286594]
+offset_right = 40.0
+offset_bottom = 40.0
+
 [node name="Carte2" type="Node3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes" unique_id=486081437]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.285, 0, 0)
 script = ExtResource("10_2klve")
@@ -573,6 +575,10 @@ pixel_size = 0.001
 texture_filter = 0
 font = ExtResource("12_ncqaw")
 font_size = 42
+
+[node name="Hoverable" type="TextureButton" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte2" unique_id=1963469781]
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="Carte3" type="Node3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes" unique_id=705360817]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.285, 0, 0)
@@ -611,6 +617,10 @@ texture_filter = 0
 font = ExtResource("12_ncqaw")
 font_size = 42
 
+[node name="Hoverable" type="TextureButton" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte3" unique_id=1027127242]
+offset_right = 40.0
+offset_bottom = 40.0
+
 [node name="Carte4" type="Node3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes" unique_id=934164262]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, 0)
 script = ExtResource("10_2klve")
@@ -647,6 +657,10 @@ pixel_size = 0.001
 texture_filter = 0
 font = ExtResource("12_ncqaw")
 font_size = 42
+
+[node name="Hoverable" type="TextureButton" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte4" unique_id=892300388]
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="Node3D" type="Node3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes" unique_id=1201094512]
 
