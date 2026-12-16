@@ -51,29 +51,6 @@ func rangerParOrientation(donnees: Dictionary) -> Array:
 		# get(clé, []) renvoie un tableau vide si la clé n'existe pas
 		listes.append(donnees.get(str(orientation), []))
 	return listes
-
-# Tire une rareté (0 à 4) selon les poids définis dans Equilibrage (POIDS_RARETE)
-func choixRarete() -> int:
-	return generateurAleatoire.rand_weighted(Equilibrage.POIDS_RARETE)
-
-# Tire une orientation (-2 à +2), chaque orientation a la même chance
-func choixOrientation() -> int:
-	return generateurAleatoire.randi_range(-2, 2)
-	
-# Crée une carte du deck gratuit : le nom et la description sont tirés au hasard
-# parmi ceux de l'orientation demandée
-func creerCarte(orientation: int, rarete: int) -> StructureCarte:
-	assert(orientation >= -2 and orientation <= 2, "Orientation invalide : %d" % orientation)
-	assert(rarete >= 0 and rarete < Equilibrage.POIDS_RARETE.size(), "Rareté invalide : %d" % rarete)
-	# Les cartes de cette orientation (indice = orientation + 2)
-	var liste: Array = cartesParOrientation[orientation + 2]
-	assert(liste.size() > 0, "Aucune carte pour l'orientation %d" % orientation)
-	var entree: Dictionary = liste.pick_random()
-	return StructureCarte.new(entree["nom"], entree["description"], orientation, rarete)
-
-# Tire une carte complète du deck gratuit (orientation et rareté au hasard)
-func piocherUneCarte() -> StructureCarte:
-	return creerCarte(choixOrientation(), choixRarete())
 	
 # Tire "nombre" cartes SANS REMISE dans des tableaux rangés par orientation (indice = orientation + 2).
 # On travaille sur des copies : une carte tirée est retirée de la copie, elle ne peut donc pas ressortir.
