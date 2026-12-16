@@ -7,10 +7,10 @@ class_name GenerateurCartes
 const CHEMIN_CARTES := "res://Modèle/Données/CartesTest.json"
 const CHEMIN_STORES := "res://Modèle/Données/StoreTest.json"
 
-# Cartes du deck gratuit, rangées par orientation. On y accède par étapes, comme des tiroirs :
-# donneesCartes["-2"] donne la liste des cartes d'extrême gauche,
-# et chaque carte de cette liste a un "nom" et une "description".
-var donneesCartes: Dictionary = {}
+# Cartes du deck gratuit : un tableau de 5 tableaux, un par orientation.
+# Indice = orientation + 2 : cartesParOrientation[0] = extrême gauche, [2] = neutre, [4] = extrême droite.
+# Chaque carte de ces tableaux a un "nom" et une "description" (lus dans le JSON).
+var cartesParOrientation: Array = []
 
 # Cartes des boutiques (CNC, Sponsors), rangées par orientation :
 # donneesStores["CNC"]["-2"] donne la liste des offres d'extrême gauche du CNC.
@@ -23,7 +23,7 @@ var generateurAleatoire := RandomNumberGenerator.new()
 # _init() est le constructeur : appelé à chaque GenerateurCartes.new().
 # On charge donc les deux fichiers une seule fois, dès la création du générateur.
 func _init() -> void:
-	donneesCartes = lireJson(CHEMIN_CARTES)
+	cartesParOrientation = rangerParOrientation(lireJson(CHEMIN_CARTES))
 	donneesStores = lireJson(CHEMIN_STORES)
 
 # Lit un fichier JSON et renvoie son contenu sous forme de Dictionary.
@@ -41,6 +41,16 @@ func lireJson(chemin: String) -> Dictionary:
 
 	return contenu
 
+# Dans le JSON, les cartes sont rangées sous des clés texte : "-2", "-1", "0", "1", "2".
+# On les range UNE SEULE FOIS dans un tableau de 5 tableaux (indice = orientation + 2).
+# Une orientation absente du JSON donne un tableau vide.
+func rangerParOrientation(donnees: Dictionary) -> Array:
+	var listes: Array = []
+	for orientation in range(-2, 3):
+		# get(clé, []) renvoie un tableau vide si la clé n'existe pas
+		listes.append(donnees.get(str(orientation), []))
+	return listes
+
 # Tire une rareté (0 à 4) selon les poids définis dans Equilibrage (POIDS_RARETE)
 func choixRarete() -> int:
 	return generateurAleatoire.rand_weighted(Equilibrage.POIDS_RARETE)
@@ -54,9 +64,8 @@ func choixOrientation() -> int:
 func creerCarte(orientation: int, rarete: int) -> StructureCarte:
 	assert(orientation >= -2 and orientation <= 2, "Orientation invalide : %d" % orientation)
 	assert(rarete >= 0 and rarete < Equilibrage.POIDS_RARETE.size(), "Rareté invalide : %d" % rarete)
-	# Dans le JSON, les cartes sont rangées sous les clés "-2", "-1", "0", "1" et "2"
-	# (une clé JSON est toujours un texte, d'où le str())
-	var liste: Array = donneesCartes[str(orientation)]
+	# Les cartes de cette orientation (indice = orientation + 2)
+	var liste: Array = cartesParOrientation[orientation + 2]
 	assert(liste.size() > 0, "Aucune carte pour l'orientation %d" % orientation)
 	var entree: Dictionary = liste.pick_random()
 	return StructureCarte.new(entree["nom"], entree["description"], orientation, rarete)
