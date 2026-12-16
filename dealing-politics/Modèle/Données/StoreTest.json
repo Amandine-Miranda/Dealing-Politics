@@ -1,43 +1,45 @@
 {
 	"#commentaire": [
 		"Boutiques de test => lu par GenerateurCartes.gd (lireJson).",
-		"Chaque clé de ce fichier (hors #commentaire) est une boutique : le nom de la clé (CNC, Sponsors) devient le champ organisme de la carte.",
-		"Dans une boutique, les cartes sont rangées par orientation, comme dans CartesTest.json : \"-2\" extrême gauche, \"-1\" gauche, \"1\" droite, \"2\" extrême droite.",
-		"Une boutique peut avoir plusieurs orientations (ex. le CNC : \"-1\" et \"-2\", les sponsors : \"1\" et \"2\").",
-		"Une carte = un nom + une description, qui doit correspondre à son orientation. La rareté et les followers sont ajoutés par le générateur.",
-		"Chaque nom doit être unique dans une boutique (une boutique ne propose pas deux fois la même offre).",
-		"ATTENTION : #commentaire n'est pas une boutique, le code doit l'ignorer quand il parcourt les clés de ce fichier."
+		"Chaque clé de ce fichier (hors #commentaire) est une boutique : le nom de la clé devient le champ organisme de la carte.",
+		"Dans une boutique, les cartes sont rangées par orientation, comme dans CartesTest.json.",
+		"Une boutique peut avoir plusieurs orientations (CNC : \"-1\" et \"-2\", sponsors : \"1\" et \"2\").",
+		"Une carte = un nom + une description, qui doit correspondre à son orientation.",
+		"Chaque nom doit être unique dans une boutique.",
+		"ATTENTION : #commentaire n'est pas une boutique, le code doit l'ignorer.",
+		"Les actions de gauche (-1, -2) sont financées par le CNC ; les actions de droite (1, 2) sont financées par les sponsors.",
+		"Les actions peuvent être entreprises par un streamer politique de n'importe quel bord."
 	],
 	"CNC": {
 		"-1": [
-			{"nom": "Offre CNC test A", "description": "Offre de test de la boutique CNC (gauche)."},
-			{"nom": "Offre CNC test B", "description": "Offre de test de la boutique CNC (gauche)."},
-			{"nom": "Offre CNC test C", "description": "Offre de test de la boutique CNC (gauche)."},
-			{"nom": "Offre CNC test D", "description": "Offre de test de la boutique CNC (gauche)."},
-			{"nom": "Offre CNC test E", "description": "Offre de test de la boutique CNC (gauche)."}
+			{"nom": "Fonds d'aide à la vulgarisation citoyenne", "description": "Subvention publique pour produire une série explicative sur l'accès aux droits sociaux et la solidarité."},
+			{"nom": "Bourse documentaire : L'école de demain", "description": "Financement institutionnel pour un grand reportage sur la mixité sociale et l'avenir des services publics éducatifs.."},
+			{"nom": "Aide à la création : Transition écologique", "description": "Série animée soutenue par les pouvoirs publics pour sensibiliser le jeune public aux enjeux climatiques et à la justice sociale."},
+			{"nom": "Programme culturel : Mémoires des quartiers", "description": "Mini-série documentaire labellisée mettant en lumière le tissu associatif, la culture populaire et l'accueil local."},
+			{"nom": "Soutien au format long : Enquête santé", "description": "Dotation audiovisuelle pour décrypter les déserts médicaux et le financement de l'hôpital public."}
 		],
 		"-2": [
-			{"nom": "Offre CNC test extrême A", "description": "Offre de test de la boutique CNC (extrême gauche)."},
-			{"nom": "Offre CNC test extrême B", "description": "Offre de test de la boutique CNC (extrême gauche)."},
-			{"nom": "Offre CNC test extrême C", "description": "Offre de test de la boutique CNC (extrême gauche)."},
-			{"nom": "Offre CNC test extrême D", "description": "Offre de test de la boutique CNC (extrême gauche)."},
-			{"nom": "Offre CNC test extrême E", "description": "Offre de test de la boutique CNC (extrême gauche)."}
+			{"nom": "Documentaire d'investigation anticapitaliste", "description": "Production financée par un fonds d'aide à la création indépendante : immersion longue durée auprès des collectifs en lutte."},
+			{"nom": "Web-série : Les coulisses du grand capital", "description": "Format pédagogique subventionné décortiquant l'évasion fiscale du CAC 40 et les alternatives autogestionnaires."},
+			{"nom": "Archive des luttes ouvrières et syndicales", "description": "Série documentaire patrimoniale retraçant l'histoire des grèves générales et des grandes conquêtes sociales en France."},
+			{"nom": "Fonds expérimental : Médias libres", "description": "Bourse destinée aux créateurs alternatifs qui dénoncent la concentration des médias aux mains des milliardaires."},
+			{"nom": "Chroniques de la désobéissance civile", "description": "Reportage immersif subventionné suivant les militants écologistes et sociaux lors d'actions de blocage."}
 		]
 	},
 	"SPONSORS": {
 		"1": [
-			{"nom": "Offre sponsor test A", "description": "Offre de test de la boutique des sponsors (droite)."},
-			{"nom": "Offre sponsor test B", "description": "Offre de test de la boutique des sponsors (droite)."},
-			{"nom": "Offre sponsor test C", "description": "Offre de test de la boutique des sponsors (droite)."},
-			{"nom": "Offre sponsor test D", "description": "Offre de test de la boutique des sponsors (droite)."},
-			{"nom": "Offre sponsor test E", "description": "Offre de test de la boutique des sponsors (droite)."}
+			{"nom": "Partenariat plateforme d'investissement", "description": "Sponsoring d'une application de gestion d'épargne, d'assurance-vie et de placement boursier pour faire fructifier son capital."},
+			{"nom": "Sponsoring logiciel de comptabilité PME", "description": "Mise en avant d'un outil numérique destiné aux entrepreneurs, artisans et indépendants pour optimiser leur gestion."},
+			{"nom": "Opération hebdomadaire économique", "description": "Code promo pour un abonnement numérique à un magazine libéral spécialisé dans la finance et les marchés."},
+			{"nom": "Placement néobanque des indépendants", "description": "Partenariat rémunérateur avec un compte pro pensé pour faciliter la création d'entreprise et le mérite individuel."},
+			{"nom": "Sponsoring cabinet de conseil patrimonial", "description": "Mise en avant d'une solution de défiscalisation immobilière et d'optimisation fiscale pour les contribuables."}
 		],
 		"2": [
-			{"nom": "Offre sponsor test extrême A", "description": "Offre de test de la boutique des sponsors (extrême droite)."},
-			{"nom": "Offre sponsor test extrême B", "description": "Offre de test de la boutique des sponsors (extrême droite)."},
-			{"nom": "Offre sponsor test extrême C", "description": "Offre de test de la boutique des sponsors (extrême droite)."},
-			{"nom": "Offre sponsor test extrême D", "description": "Offre de test de la boutique des sponsors (extrême droite)."},
-			{"nom": "Offre sponsor test extrême E", "description": "Offre de test de la boutique des sponsors (extrême droite)."}
+			{"nom": "Sponsoring boutique de survie & autonomie", "description": "Placement pour des kits d'urgence, filtres à eau et réserves alimentaires longue conservation pour se préparer à l'effondrement."},
+			{"nom": "Partenariat négoce d'or physique", "description": "Code promo pour acheter des pièces d'or et protéger son patrimoine contre la faillite de l'euro et des banques."},
+			{"nom": "Placement messagerie chiffrée anti-censure", "description": "Mise en avant d'un ouvrage polémique sur le déclin civilisationnel, l'identité nationale et la critique du système médiatique."},
+			{"nom": "Sponsoring artisanat et terroir enraciné", "description": "Partenariat avec une plateforme alternative promettant une liberté d'expression totale sans aucune modération."},
+			{"nom": "Opération maison d'édition souverainiste", "description": "Mise en avant d'une boutique en ligne vendant des produits régionaux traditionnels pour défendre la France périphérique."}
 		]
 	}
 }

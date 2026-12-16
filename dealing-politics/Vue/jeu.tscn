@@ -535,7 +535,7 @@ texture_filter = 0
 font = ExtResource("12_ncqaw")
 font_size = 42
 
-[node name="Hoverable" type="TextureButton" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte1" unique_id=312286594]
+[node name="Hoverable" type="TextureButton" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte1" unique_id=1378229430]
 offset_right = 40.0
 offset_bottom = 40.0
 
@@ -576,7 +576,7 @@ texture_filter = 0
 font = ExtResource("12_ncqaw")
 font_size = 42
 
-[node name="Hoverable" type="TextureButton" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte2" unique_id=1963469781]
+[node name="Hoverable" type="TextureButton" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte2" unique_id=1056175299]
 offset_right = 40.0
 offset_bottom = 40.0
 
@@ -617,7 +617,7 @@ texture_filter = 0
 font = ExtResource("12_ncqaw")
 font_size = 42
 
-[node name="Hoverable" type="TextureButton" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte3" unique_id=1027127242]
+[node name="Hoverable" type="TextureButton" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte3" unique_id=1272509063]
 offset_right = 40.0
 offset_bottom = 40.0
 
@@ -658,7 +658,7 @@ texture_filter = 0
 font = ExtResource("12_ncqaw")
 font_size = 42
 
-[node name="Hoverable" type="TextureButton" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte4" unique_id=892300388]
+[node name="Hoverable" type="TextureButton" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte4" unique_id=1727168024]
 offset_right = 40.0
 offset_bottom = 40.0
 
