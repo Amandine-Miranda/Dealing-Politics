@@ -1,5 +1,7 @@
 extends Control
 
+const Controleur = preload("res://Controleur/Controleur.gd")
+
 const TEXTURE_CONTOUR = preload("res://assets/ScalableBorder.png")
 const TEXTURE_CONTOUR_OPACITE_BASSE = preload("res://assets/ScalableBorderLowerOpacity.png")
 const THEME = preload("res://assets/new_theme.res")
@@ -15,7 +17,34 @@ const DECALAGE_DEPART = Vector2(35, 20)
 const DECALAGE_SELECTION_CACHE = Vector2(0, -50)  # de combien la carte du cache monte quand elle est sélectionnée
 const DECALAGE_SLIDE_CACHE = Vector2(0, -400)  # position de départ du glissement, au-dessus du cache (carte entièrement hors du cache)
 
+# Texture du corps de carte : ligne = rareté (commune -> légendaire), colonne = camp (gauche, neutre, droite)
+const TEXTURES_CARTES = [
+	[preload("res://assets/CartesVariantes/CommuneGauche.png"), preload("res://assets/CartesVariantes/CommuneNeutre.png"), preload("res://assets/CartesVariantes/CommuneDroite.png")],
+	[preload("res://assets/CartesVariantes/PeuCommuneGauche.png"), preload("res://assets/CartesVariantes/PeuCommuneNeutre.png"), preload("res://assets/CartesVariantes/PeuCommuneDroite.png")],
+	[preload("res://assets/CartesVariantes/RareGauche.png"), preload("res://assets/CartesVariantes/RareNeutre.png"), preload("res://assets/CartesVariantes/RareDroite.png")],
+	[preload("res://assets/CartesVariantes/EpiqueGauche.png"), preload("res://assets/CartesVariantes/EpiqueNeutre.png"), preload("res://assets/CartesVariantes/EpiqueDroite.png")],
+	[preload("res://assets/CartesVariantes/LegendaireGauche.png"), preload("res://assets/CartesVariantes/LegendaireNeutre.png"), preload("res://assets/CartesVariantes/LegendaireDroite.png")],
+]
+
+# Libellés des 5 orientations, dans l'ordre de -2 (extrême gauche) à +2 (extrême droite)
+const NOMS_ORIENTATIONS = ["Extrême gauche", "Gauche", "Neutre", "Droite", "Extrême Droite"]
+
+# Boutiques de la scène : organisme -> [dossier des offres dans fenetreBoutique, suffixe des noms de nœuds]
+const BOUTIQUES = {
+	StructureCarte.Organisme.CNC: ["contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC", "CNC"],
+	StructureCarte.Organisme.SPONSORS: ["contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso", "Sponso"],
+}
+
 var numCarteReservee : int = -1 #-1 si pas de carte réservée, numéro de carte si carte réservée
+
+# Le contrôleur (créé dans _ready) : la vue ne parle qu'à lui, jamais directement au modèle
+var controleur: Controleur
+
+# Carte du modèle (StructureCarte) qui est dans le cache : la main change à chaque tour, on la retient ici
+var carteModeleReservee: StructureCarte = null
+
+# Offres affichées dans la boutique ouverte (organisme -> Array[StructureCarte]), vidée à la fermeture
+var offresBoutiques: Dictionary = {}
 
 @onready var btn_valider = $fenetreJeu/jeuPrincipal/btnValiderReserverMargeBox/btnValiderJournee
 @onready var contour_valider = $fenetreJeu/jeuPrincipal/btnValiderReserverMargeBox/btnValiderJournee/contourBoutonValiderJournee
@@ -25,13 +54,20 @@ var numCarteReservee : int = -1 #-1 si pas de carte réservée, numéro de carte
 @onready var btn_store = $fenetreJeu/sideBarStatsBoutique/contourSideBar/fondSideBar/contourStore/btnStore
 @onready var btn_cache_carte = $fenetreJeu/sideBarStatsBoutique/contourSideBar/fondSideBar/cacheCarteMargeBox/contourCacheCarte/btnCarteCache
 
+@onready var lbl_followers = $fenetreJeu/sideBarStatsBoutique/contourSideBar/fondSideBar/contourStats/statsMargeBox/statistiquesBox/followersBox/nbFollowers
+@onready var lbl_pourcentages = $fenetreJeu/sideBarStatsBoutique/contourSideBar/fondSideBar/contourStats/statsMargeBox/statistiquesBox/followersBox/pourcentageFollowers
+
+@onready var box_jauge = $fenetreJeu/jeuPrincipal/jaugePolitiqueMargeBox/jaugePolitiqueBox
+@onready var img_jauge = $fenetreJeu/jeuPrincipal/jaugePolitiqueMargeBox/jaugePolitiqueBox/imgJaugePolitique
+@onready var img_curseur = $fenetreJeu/jeuPrincipal/jaugePolitiqueMargeBox/jaugePolitiqueBox/imgCurseurJauge
+
 var numCarte: String = ""
 var carteSelectionnee: Node3D = null
 var positionOriginale: Vector3 = Vector3.ZERO
 
 var carteReservee: Node3D = null
 var boutonCarte: Button = null
-var newCardSprite: NinePatchRect = null
+var newCardSprite: TextureRect = null
 
 # true quand la carte du cache est "sélectionnée" (elle est montée, seul le bouton valider reste actif)
 var carteCacheSelectionnee: bool = false
@@ -42,6 +78,23 @@ var carteCacheJouee: bool = false
 var positionsCartes: PackedVector3Array = ([Vector3(-0.85, 0, 0), Vector3(-0.285, 0, 0), Vector3(0.285, 0, 0), Vector3(0.85, 0, 0)])
 
 func _ready() -> void:
+	# Le contrôleur crée la partie et tire la première main dès sa construction
+	controleur = Controleur.new()
+
+	# Le conteneur de la jauge recentre le curseur à chaque tri : on le décale juste après
+	box_jauge.sort_children.connect(_placer_curseur)
+
+	for i in range(1, 5):
+		_afficher_carte(i)
+
+	# Les boutons des offres n'ont pas de signal dans la scène : on les connecte ici
+	for organisme in BOUTIQUES:
+		for n in range(1, Equilibrage.NB_OFFRES_STORE + 1):
+			var btn: TextureButton = get_node_or_null(_chemin_offre(organisme, n))
+			if btn:
+				btn.button_up.connect(_on_offre_boutique.bind(organisme, n - 1))
+
+	_mettre_a_jour_stats()
 	_mettre_a_jour_boutons()
 
 
@@ -59,7 +112,7 @@ func _mettre_a_jour_boutons() -> void:
 	contour_reserver.texture = TEXTURE_CONTOUR if peut_reserver else TEXTURE_CONTOUR_OPACITE_BASSE
 
 	# Pendant que la carte du cache est sélectionnée, on ne peut rien faire d'autre
-	btn_store.disabled = carteCacheSelectionnee
+	btn_store.disabled = carteCacheSelectionnee or not controleur.storesDebloques()
 	for i in range(1, 5):
 		var btn: Button = get_node_or_null(CHEMIN_BOUTONS_CARTES + str(i))
 		if btn:
@@ -120,6 +173,9 @@ func _on_btn_menu_button_up() -> void:
 
 
 func _on_btn_store_button_up() -> void:
+	# estCache = true : la fenêtre est affichée, ce clic la ferme. Sinon elle va s'ouvrir.
+	if not get_node("fenetreBoutique").estCache:
+		_remplir_boutique()
 	get_node("fenetreBoutique").slide()
 
 
@@ -161,11 +217,11 @@ func _on_btn_reserver_carte_button_up() -> void:
 		textureCarte = materiau.albedo_texture
 
 	# Nouveau sprite à chaque réservation
-	newCardSprite = NinePatchRect.new()
+	newCardSprite = TextureRect.new()
 	newCardSprite.texture = textureCarte
 	newCardSprite.size = TAILLE_CARTE
-	newCardSprite.patch_margin_right = 2
-	newCardSprite.patch_margin_bottom = 2
+	#newCardSprite.patch_margin_right = 2
+	#newCardSprite.patch_margin_bottom = 2
 	newCardSprite.top_level = true
 
 	var margesBox := MarginContainer.new()
@@ -181,15 +237,25 @@ func _on_btn_reserver_carte_button_up() -> void:
 
 	var labelTitre := _creer_label(_texte_label3d(CHEMIN_CARTES_3D + numCarte + "/CorpsCarte/TitreCarte"), 48)
 	var labelDescription := _creer_label(_texte_label3d(CHEMIN_CARTES_3D + numCarte + "/CorpsCarte/ArrierePlanDescription/DescriptionCarte"), 28)
-	labelDescription.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var labelBonus := _creer_label(_texte_label3d(CHEMIN_CARTES_3D + numCarte + "/CorpsCarte/BonusCarte"), 34)
+
+	var arrierePlanDescription: TextureRect = TextureRect.new()
+	
+	arrierePlanDescription.custom_minimum_size = Vector2(TAILLE_CARTE.x - 60, 150)
+	arrierePlanDescription.custom_maximum_size = Vector2(TAILLE_CARTE.x - 60, 150)
+	arrierePlanDescription.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	
+	arrierePlanDescription.texture = make_transparent_white_texture()
+
+	arrierePlanDescription.add_child(labelDescription)
+	labelDescription.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 10) 
 
 	newCardSprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margesBox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	boxLabels.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	boxLabels.add_child(labelTitre)
-	boxLabels.add_child(labelDescription)
+	boxLabels.add_child(arrierePlanDescription)
 	boxLabels.add_child(labelBonus)
 	margesBox.add_child(boxLabels)
 	newCardSprite.add_child(margesBox)
@@ -212,6 +278,7 @@ func _on_btn_reserver_carte_button_up() -> void:
 	t.finished.connect(func(): btn_cache_carte.disabled = false)
 
 	numCarteReservee = int(numCarte)
+	carteModeleReservee = controleur.obtenirMain()[numCarteReservee - 1]
 
 	# On remet la carte 3D dans son état d'origine avant de la cacher
 	carteReservee = carte
@@ -246,7 +313,16 @@ func _on_btn_carte_cache_button_up() -> void:
 
 
 func _on_btn_valider_journee_button_up() -> void:
-	#augmenter stats
+	_fermer_boutique()
+
+	# Le contrôleur joue la carte (cache ou main), termine le tour et tire la nouvelle main
+	if carteCacheSelectionnee:
+		controleur.jouerCarte(carteModeleReservee)
+		carteModeleReservee = null
+	else:
+		controleur.jouerCarte(controleur.obtenirMain()[int(numCarte) - 1])
+	carteSelectionnee = null  # sinon la carte jouée resterait "sélectionnée" pour le tour suivant
+	_mettre_a_jour_stats()
 
 	# Si la carte du cache est sélectionnée, c'est elle qu'on joue : elle sort du cache
 	if carteCacheSelectionnee:
@@ -272,6 +348,8 @@ func _jouer_carte_cache() -> void:
 	await t.finished
 	sprite.queue_free()
 
+func initialiserCartes() -> void:
+	pass
 
 func reinitialiserCartes() -> void:
 	
@@ -284,6 +362,12 @@ func reinitialiserCartes() -> void:
 	btn_cache_carte.disabled = true
 	btn_store.disabled = true
 	
+	# Pas de clic sur une carte pendant les animations (_mettre_a_jour_boutons les réactive à la fin)
+	for i in range(1, 5):
+		var btn: Button = get_node_or_null(CHEMIN_BOUTONS_CARTES + str(i))
+		if btn:
+			btn.disabled = true
+	
 	for i in range(1, 5):
 		var chemin = CHEMIN_CARTES_3D + str(i)
 		var carte: Node3D = get_node_or_null(chemin)
@@ -291,7 +375,7 @@ func reinitialiserCartes() -> void:
 			continue
 
 		# La carte sort de l'écran, et on attend vraiment la fin de l'animation
-		var t = _animer_carte(carte, Vector3.ONE, Vector3(2, 0, 0), 1)
+		var t = _animer_carte(carte, Vector3.ONE, Vector3(2, 0, 0), 0.3)
 		await t.finished
 
 		# Ensuite seulement, on vide la carte
@@ -308,6 +392,11 @@ func reinitialiserCartes() -> void:
 			if materiau is BaseMaterial3D:
 				materiau.albedo_texture = null
 	
+	# Dernier tour joué : le contrôleur n'a plus de main à donner
+	if controleur.partieEstTerminee():
+		_on_partie_terminee()
+		return
+	
 	#piocher nouvelles cartes
 	
 	for i in range(1, 5):
@@ -316,28 +405,17 @@ func reinitialiserCartes() -> void:
 		if carte == null:
 			continue
 
-		if(i == numCarteReservee):
+		if(i == numCarteReservee and carteCacheJouee):
 			var carteARepiocher: Node3D = get_node_or_null(CHEMIN_CARTES_3D + str(i))
 			carteARepiocher.visible = true
 
-		# La carte sort de l'écran, et on attend vraiment la fin de l'animation
+		# On reremplit la carte avec la nouvelle main du contrôleur
+		_afficher_carte(i)
 		
-		var t = _animer_carte(carte, Vector3.ONE, positionsCartes[i - 1], 1)
+		# Ensuite la carte revient dans l'écran, et on attend vraiment la fin de l'animation
+		
+		var t = _animer_carte(carte, Vector3.ONE, positionsCartes[i - 1], 0.3)
 		await t.finished
-
-		# Ensuite seulement, on vide la carte
-		var lblTitre: Label3D = get_node_or_null(chemin + "/CorpsCarte/TitreCarte")
-		var lblDescription: Label3D = get_node_or_null(chemin + "/CorpsCarte/ArrierePlanDescription/DescriptionCarte")
-		var lblBonus: Label3D = get_node_or_null(chemin + "/CorpsCarte/BonusCarte")
-		var corpsCarte: MeshInstance3D = get_node_or_null(chemin + "/CorpsCarte")
-
-		if lblTitre: lblTitre.text = "" #inserer nouveau titre
-		if lblDescription: lblDescription.text = "" #inserer nouvelle description
-		if lblBonus: lblBonus.text = "" #inserer nouveau bonus
-		if corpsCarte:
-			var materiau := corpsCarte.get_surface_override_material(0)
-			if materiau is BaseMaterial3D:
-				materiau.albedo_texture = null #inserer nouvelle texture
 				
 	# La carte du cache a été jouée : le cache est vide et son emplacement dans la main est repioché
 	if carteCacheJouee:
@@ -348,4 +426,118 @@ func reinitialiserCartes() -> void:
 	_mettre_a_jour_boutons()
 	
 	btn_cache_carte.disabled = false
-	btn_store.disabled = false
+	btn_store.disabled = not controleur.storesDebloques()
+
+
+# =====================
+# Liaison avec le Contrôleur
+# =====================
+
+# Affiche dans la carte 3D n° i (1 à 4) la carte de la main du contrôleur (vide s'il n'y en a pas)
+func _afficher_carte(i: int) -> void:
+	var chemin = CHEMIN_CARTES_3D + str(i)
+	var main := controleur.obtenirMain()
+	var carteModele: StructureCarte = main[i - 1] if i - 1 < main.size() else null
+
+	var lblTitre: Label3D = get_node_or_null(chemin + "/CorpsCarte/TitreCarte")
+	var lblDescription: Label3D = get_node_or_null(chemin + "/CorpsCarte/ArrierePlanDescription/DescriptionCarte")
+	var lblBonus: Label3D = get_node_or_null(chemin + "/CorpsCarte/BonusCarte")
+	var corpsCarte: MeshInstance3D = get_node_or_null(chemin + "/CorpsCarte")
+
+	if lblTitre: lblTitre.text = carteModele.nom if carteModele else ""
+	if lblDescription: lblDescription.text = carteModele.description if carteModele else ""
+	if lblBonus: lblBonus.text = ("+%d followers" % controleur.obtenirFollowersDeLaCarte(carteModele)) if carteModele else ""
+	if corpsCarte:
+		var materiau := corpsCarte.get_surface_override_material(0)
+		if materiau is BaseMaterial3D:
+			materiau.albedo_texture = _texture_carte(carteModele) if carteModele else null
+
+func _texture_carte(carte: StructureCarte) -> Texture2D:
+	# signi(orientation) + 1 : -2 et -1 -> 0 (gauche), 0 -> 1 (neutre), 1 et 2 -> 2 (droite)
+	return TEXTURES_CARTES[carte.rarete][signi(carte.orientation) + 1]
+
+
+# Followers (total et répartition en %) et curseur de la jauge politique
+func _mettre_a_jour_stats() -> void:
+	var total := controleur.obtenirTotalFollowers()
+	lbl_followers.text = "Followers : %d" % total
+
+	var lignes: Array[String] = []
+	for orientation in range(StructureCarte.Orientation.EXTREME_GAUCHE, StructureCarte.Orientation.EXTREME_DROITE + 1):
+		var pourcentage := 0.0 if total == 0 else 100.0 * controleur.obtenirFollowersDe(orientation) / total
+		lignes.append("\t- %s : %d%%" % [NOMS_ORIENTATIONS[orientation + 2], roundi(pourcentage)])
+	lbl_pourcentages.text = "\n".join(lignes)
+
+	_placer_curseur()
+
+
+# Place le curseur sur la jauge : 0 = tout à gauche, 50 = neutre, 100 = tout à droite
+func _placer_curseur() -> void:
+	var ratio := controleur.obtenirOrientationMoyenne() / 100.0
+	img_curseur.position.x = img_jauge.position.x + lerpf(0.0, img_jauge.size.x - img_curseur.size.x, ratio)
+
+
+func _on_partie_terminee() -> void:
+	# TODO : écran de fin (il n'existe pas encore dans le projet). Pour l'instant la partie est simplement bloquée.
+	print("Partie terminée : %d followers" % controleur.obtenirTotalFollowers())
+
+
+# Chemin du bouton de l'offre n (1 à 3) d'une boutique
+func _chemin_offre(organisme: int, n: int) -> String:
+	var infos: Array = BOUTIQUES[organisme]
+	return "fenetreBoutique/fondFenetreBoutique/%s/choixCarte%s%d" % [infos[0], infos[1], n]
+
+
+# Demande les offres au contrôleur (les mêmes si on rouvre la boutique dans le tour) et les affiche
+func _remplir_boutique() -> void:
+	for organisme in BOUTIQUES:
+		# renvoie [] si la boutique est fermée par ses backlashs : les emplacements restent vides
+		var offres: Array[StructureCarte] = controleur.ouvrirBoutique(organisme)
+		offresBoutiques[organisme] = offres
+		for n in range(1, Equilibrage.NB_OFFRES_STORE + 1):
+			_afficher_offre(organisme, n, offres[n - 1] if n - 1 < offres.size() else null)
+
+
+func _afficher_offre(organisme: int, n: int, offre: StructureCarte) -> void:
+	var chemin := _chemin_offre(organisme, n)
+	var chemin_labels := chemin + "/grpChoixCarte%s%d/" % [BOUTIQUES[organisme][1], n]
+	var chemin_lbl_description := chemin  + "/grpChoixCarte%s%d/" % [BOUTIQUES[organisme][1], n] + "arrierePlanDescription/"
+	var btn: TextureButton = get_node_or_null(chemin)
+	var lblTitre: Label = get_node_or_null(chemin_labels + "lblTitre")
+	var lblDescription: Label = get_node_or_null(chemin_lbl_description + "lblDescription")
+	var lblBonus: Label = get_node_or_null(chemin_labels + "lblBonus")
+
+	if btn:
+		btn.disabled = offre == null
+		btn.texture_normal = _texture_carte(offre) if offre else null
+	if lblTitre: lblTitre.text = offre.nom if offre else ""
+	if lblDescription: lblDescription.text = offre.description if offre else ""
+	if lblBonus: lblBonus.text = ("+%d followers" % controleur.obtenirFollowersDeLaCarte(offre)) if offre else ""
+
+
+# Le joueur choisit une offre : le contrôleur la joue et termine le tour, comme pour une carte de la main
+func _on_offre_boutique(organisme: int, indice: int) -> void:
+	var offres: Array = offresBoutiques.get(organisme, [])
+	if indice >= offres.size():
+		return
+	var offre: StructureCarte = offres[indice]
+
+	_fermer_boutique()  # vide aussi offresBoutiques : un 2e clic pendant la fermeture ne fait rien
+	controleur.choisirOffreBoutique(offre)
+	carteSelectionnee = null
+	_mettre_a_jour_stats()
+	reinitialiserCartes()
+
+
+# Ferme la fenêtre si elle est ouverte et oublie les offres affichées
+func _fermer_boutique() -> void:
+	offresBoutiques.clear()
+	if get_node("fenetreBoutique").estCache:
+		get_node("fenetreBoutique").slide()
+		
+		
+		
+func make_transparent_white_texture(alpha: float = 0.25) -> ImageTexture:
+	var img := Image.create(1, 1, false, Image.FORMAT_RGBA8)
+	img.set_pixel(0, 0, Color(1.0, 1.0, 1.0, alpha))
+	return ImageTexture.create_from_image(img)
