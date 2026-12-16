@@ -153,3 +153,28 @@ func obtenirRisqueBacklash(uneCarte: StructureCarte) -> float:
 # Indique si une boutique est utilisable : débloquée et pas fermée par des backlashs
 func storeDisponible(organisme: StructureCarte.Organisme) -> bool:
 	return partie.storeDisponible(organisme)
+
+
+# Voix estimées à l'élection (pour l'écran de fin)
+func obtenirVoixEstimees() -> int:
+	return partie.voixEstimees()
+
+# Cohérence de la partie, de 0.0 à 1.0 : part des cartes jouées proches de l'audience
+func obtenirCoherence() -> float:
+	return partie.coherence()
+
+# Part des followers aux deux extrêmes, en pourcentage (0.0 à 100.0)
+func obtenirPartExtreme() -> float:
+	return partie.partExtreme()
+
+# Followers perdus à cause des backlashs pendant la partie
+func obtenirFollowersPerdus() -> int:
+	return partie.followersPerdus
+
+# Nombre de boutiques fermées par des backlashs
+func obtenirNbStoresFermes() -> int:
+	return partie.nbStoresFermes()
+
+# Phrase qui résume la partie
+func obtenirVerdict() -> String:
+	return partie.verdict()
