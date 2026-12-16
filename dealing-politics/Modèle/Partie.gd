@@ -153,4 +153,31 @@ func coherence() -> float:
 	if nbCartesJouees == 0:
 		return 0.0
 	return float(nbCartesCoherentes) / nbCartesJouees
+	
 
+# Vrai si la ligne de la partie était claire : assez de cartes proches de l'audience du moment
+func estCoherente() -> bool:
+	return coherence() >= Equilibrage.SEUIL_COHERENCE_BILAN
+
+# Voix estimées à l'élection : une petite part des followers.
+# Le taux est plus haut si la ligne est cohérente et que les backlashs sont restés rares.
+func voixEstimees() -> int:
+	var taux := Equilibrage.TAUX_INFLUENCE
+	if estCoherente() and nbBacklashs < Equilibrage.SEUIL_BACKLASH_FERMETURE:
+		taux = Equilibrage.TAUX_INFLUENCE_COHERENT
+	return roundi(totalFollowers() * taux)
+
+# Nombre de boutiques fermées à cause des backlashs
+func nbStoresFermes() -> int:
+	return storesFermes.count(true)
+
+# Phrase qui résume la partie, selon la part d'extrêmes et la cohérence
+func verdict() -> String:
+	var extreme := partExtreme() >= Equilibrage.SEUIL_PART_EXTREME
+	if extreme and not estCoherente():
+		return "Tout le monde parle de toi, tu as fait le buzz ! Cela dit, personne ne saurait dire ce que tu défends."
+	if extreme:
+		return "Tes fans les plus radicaux te suivent partout. Est-ce que ton buzz ne serait que superficiel ?"
+	if not estCoherente():
+		return "Un jour à gauche, le lendemain à droite : ton audience a fini par décrocher..."
+	return "Moins de bruit, moins de followers, mais tes fans te suivront jusque dans l'urne."
