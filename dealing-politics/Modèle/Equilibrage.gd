@@ -52,7 +52,7 @@ const NB_TOURS := 10 # nombre de tours d'une partie
 const TAILLE_MAIN := 4 # cartes proposées à chaque tour
 const NB_OFFRES_STORE := 3 # cartes affichées dans une boutique
 # Followers totaux nécessaires pour débloquer les boutiques
-const SEUIL_STORES := 15000
+const SEUIL_STORES := 0
 
 # Nombre de backlashs à partir duquel l'organisation opposée au joueur ferme sa boutique
 const SEUIL_BACKLASH_FERMETURE := 3

@@ -501,9 +501,10 @@ func _remplir_boutique() -> void:
 func _afficher_offre(organisme: int, n: int, offre: StructureCarte) -> void:
 	var chemin := _chemin_offre(organisme, n)
 	var chemin_labels := chemin + "/grpChoixCarte%s%d/" % [BOUTIQUES[organisme][1], n]
+	var chemin_lbl_description := chemin  + "/grpChoixCarte%s%d/" % [BOUTIQUES[organisme][1], n] + "arrierePlanDescription/"
 	var btn: TextureButton = get_node_or_null(chemin)
 	var lblTitre: Label = get_node_or_null(chemin_labels + "lblTitre")
-	var lblDescription: Label = get_node_or_null(chemin_labels + "lblDescription")
+	var lblDescription: Label = get_node_or_null(chemin_lbl_description + "lblDescription")
 	var lblBonus: Label = get_node_or_null(chemin_labels + "lblBonus")
 
 	if btn:

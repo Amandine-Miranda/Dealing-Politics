@@ -37,7 +37,7 @@ func _on_windowedchkbox_pressed() -> void:
 	var fullscreen = $Options/WindowMode/HBoxContainer/fullscreenchkbox
 	var windowed = $Options/WindowMode/HBoxContainer/windowedchkbox
 	get_window().mode = Window.MODE_WINDOWED
-	get_window().size = Vector2i(1280, 960)
+	get_window().size = Vector2i(1680, 1200)
 	get_window().move_to_center()
 	fullscreen.button_pressed = false
 	windowed.button_pressed = true
