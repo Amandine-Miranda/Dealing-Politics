@@ -1,12 +1,12 @@
 {
 	"#commentaire": [
 		"Boutiques de test => lu par GenerateurCartes.gd (lireJson).",
-		"Chaque clé de ce fichier (hors #commentaire) est une boutique : le nom de la clé (CNC, Sponsors) devient le champ organisme de la carte.",
+		"Chaque clé de ce fichier (hors #commentaire) est une boutique : son nom (CNC, SPONSORS) est celui de l'enum StructureCarte.Organisme. GenerateurCartes range les cartes de chaque boutique par orientation au chargement.",
 		"Dans une boutique, les cartes sont rangées par orientation, comme dans CartesTest.json : \"-2\" extrême gauche, \"-1\" gauche, \"1\" droite, \"2\" extrême droite.",
 		"Une boutique peut avoir plusieurs orientations (ex. le CNC : \"-1\" et \"-2\", les sponsors : \"1\" et \"2\").",
-		"Une carte = un nom + une description, qui doit correspondre à son orientation. La rareté et les followers sont ajoutés par le générateur.",
+		"Une carte = un nom + une description, qui doit correspondre à son orientation. La rareté est tirée par le générateur, et les followers sont calculés ensuite par la Partie.",
 		"Chaque nom doit être unique dans une boutique (une boutique ne propose pas deux fois la même offre).",
-		"ATTENTION : #commentaire n'est pas une boutique, le code doit l'ignorer quand il parcourt les clés de ce fichier."
+		"ATTENTION : #commentaire n'est pas une boutique. Le code ne lit que les clés CNC et SPONSORS, donc il l'ignore."
 	],
 	"CNC": {
 		"-1": [

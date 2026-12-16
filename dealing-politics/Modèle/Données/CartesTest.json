@@ -2,10 +2,10 @@
 	"#commentaire": [
 		"Cartes de test => lu par GenerateurCartes.gd (lireJson). Un JSON ne peut pas contenir de commentaires donc j'ai créé cette clé pour que ce soit clair",
 		"Les cartes du deck gratuit sont rangées par orientation : \"-2\" extrême gauche, \"-1\" gauche, \"0\" neutre, \"1\" droite, \"2\" extrême droite.",
-		"Les clés sont des textes (\"-2\", \"-1\"...) car une clé JSON est toujours un texte = le code doit utiliser str(orientation) pour les manipuler.",
-		"Une carte = un nom + une description. La rareté et les followers sont ajoutés par le générateur à la création de la carte.",
-		"Chaque nom doit être unique dans sa liste (une main ne peut pas contenir deux cartes du même nom).",
-		"Les boutiques (CNC, sponsors) sont dans un autre fichier : StoresTest.json."
+		"Les clés sont des textes (\"-2\", \"-1\"...) car une clé JSON est toujours un texte. GenerateurCartes les range une seule fois au chargement dans un tableau (indice = orientation + 2).",
+		"Une carte = un nom + une description. La rareté est tirée par le générateur, et les followers sont calculés ensuite par la Partie.",
+		"Chaque nom doit être unique dans tout le fichier : une main peut mélanger plusieurs orientations, donc deux cartes de même nom pourraient s'y retrouver.",
+		"Les boutiques (CNC, sponsors) sont dans un autre fichier : StoreTest.json."
 	],
 	"-2": [
 		{"nom": "Test -2 A", "description": "Carte de test, extrême gauche (orientation -2)."},
