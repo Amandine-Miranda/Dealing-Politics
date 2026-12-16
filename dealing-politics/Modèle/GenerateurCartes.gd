@@ -12,9 +12,10 @@ const CHEMIN_STORES := "res://Modèle/Données/StoreTest.json"
 # Chaque carte de ces tableaux a un "nom" et une "description" (lus dans le JSON).
 var cartesParOrientation: Array = []
 
-# Cartes des boutiques (CNC, Sponsors), rangées par orientation :
-# donneesStores["CNC"]["-2"] donne la liste des offres d'extrême gauche du CNC.
-var donneesStores: Dictionary = {}
+# Cartes des boutiques. Indice = StructureCarte.Organisme (AUCUN = 0, CNC = 1, SPONSORS = 2).
+# Chaque case contient, comme le deck, un tableau de 5 tableaux (indice = orientation + 2).
+# Les orientations que la boutique n'a pas restent vides. La case AUCUN reste vide aussi.
+var cartesStores: Array = [[], [], []]
 
 # génère un nombre aléatoire
 # utilisé dans les méthodes pour tirer la rareté et l'orientation
@@ -24,7 +25,7 @@ var generateurAleatoire := RandomNumberGenerator.new()
 # On charge donc les deux fichiers une seule fois, dès la création du générateur.
 func _init() -> void:
 	cartesParOrientation = rangerParOrientation(lireJson(CHEMIN_CARTES))
-	donneesStores = lireJson(CHEMIN_STORES)
+	chargerStores()
 
 # Lit un fichier JSON et renvoie son contenu sous forme de Dictionary.
 func lireJson(chemin: String) -> Dictionary:
@@ -121,37 +122,18 @@ func contientNom(cartes: Array[StructureCarte], nom: String) -> bool:
 			return true
 	return false
 	
-# Crée un "nombre" de crates différentes pour une boutique.
-# On tire d'abord une orientation de la boutique (CNC : gauche ou extrême gauche,
-# Sponsors : droite ou extreme droite), puis une carte de cette orientation.
+# Lit StoreTest.json une seule fois et range les cartes de chaque boutique par orientation.
+# C'est le seul endroit où l'on utilise les noms de boutique du JSON ("CNC", "SPONSORS").
+func chargerStores() -> void:
+	var donneesStores := lireJson(CHEMIN_STORES)
+	for organisme in [StructureCarte.Organisme.CNC, StructureCarte.Organisme.SPONSORS]:
+		# find_key transforme le numéro de l'enum en nom : 1 donne "CNC", 2 donne "SPONSORS"
+		var nomStore: String = StructureCarte.Organisme.find_key(organisme)
+		assert(donneesStores.has(nomStore), "Boutique inconnue : " + nomStore)
+		cartesStores[organisme] = rangerParOrientation(donneesStores[nomStore])
+
+# Crée "nombre" offres différentes pour une boutique : même tirage sans remise que le deck.
 # Chaque carte porte l'organisme de la boutique.
 func creerCartesStore(organisme: StructureCarte.Organisme, nombre: int) -> Array[StructureCarte]:
 	assert(organisme != StructureCarte.Organisme.AUCUN, "AUCUN n'est pas une boutique")
-	# Le nom de l'organisme dans le JSON est celui de l'enum : CNC → "CNC", SPONSORS → "SPONSORS"
-	# organisme est un numéro (CNC = 1, SPONSORS = 2), mais dans StoreTest.json
-	# les boutiques sont rangées sous leur nom : "CNC" et "SPONSORS".
-	# find_key transforme le numéro en nom : 1 donne "CNC", 2 donne "SPONSORS".
-	var nomStore: String = StructureCarte.Organisme.find_key(organisme)
-	assert(donneesStores.has(nomStore), "Boutique inconnue : " + nomStore)
-	var store: Dictionary = donneesStores[nomStore]
-
-	# Les orientations de la boutique : toutes les clés sauf le commentaire (donc : "-2", "-1" pour le CNC)
-	var cles: Array[String] = []
-	for cle in store.keys():
-		if not cle.begins_with("#"):
-			cles.append(cle)
-
-	var cartes: Array[StructureCarte] = []
-	var essais := 0
-	while cartes.size() < nombre:
-		# Protection : arrête le jeu s'il n'y a pas assez de cartes différentes (sinon la boucle ne finirait jamais)
-		essais += 1
-		assert(essais < 1000, "Pas assez de cartes différentes dans la boutique " + nomStore)
-
-		var cle: String = cles.pick_random() # une orientation de la boutique, au hasard
-		var entree: Dictionary = store[cle].pick_random() # une carte de cette orientation, au hasard
-		# on n'ajoute la carte que si son nom n'est pas déjà dans la liste (pas de doublon)
-		if not contientNom(cartes, entree["nom"]):
-			var rarete := generateurAleatoire.rand_weighted(Equilibrage.POIDS_RARETE_STORE)
-			cartes.append(StructureCarte.new(entree["nom"], entree["description"], int(cle), rarete, organisme))
-	return cartes
+	return tirerSansRemise(cartesStores[organisme], nombre, Equilibrage.POIDS_RARETE_STORE, organisme)
