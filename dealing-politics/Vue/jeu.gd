@@ -1,4 +1,5 @@
 extends Control
+class_name Jeu
 
 const Controleur = preload("res://Controleur/Controleur.gd")
 
@@ -38,7 +39,7 @@ const BOUTIQUES = {
 var numCarteReservee : int = -1 #-1 si pas de carte réservée, numéro de carte si carte réservée
 
 # Le contrôleur (créé dans _ready) : la vue ne parle qu'à lui, jamais directement au modèle
-var controleur: Controleur
+static var controleur: ControleurPartie
 
 # Carte du modèle (StructureCarte) qui est dans le cache : la main change à chaque tour, on la retient ici
 var carteModeleReservee: StructureCarte = null
@@ -479,8 +480,8 @@ func _placer_curseur() -> void:
 
 func _on_partie_terminee() -> void:
 	# TODO : écran de fin (il n'existe pas encore dans le projet). Pour l'instant la partie est simplement bloquée.
-	print("Partie terminée : %d followers" % controleur.obtenirTotalFollowers())
-
+	# print("Partie terminée : %d followers" % controleur.obtenirTotalFollowers())
+	get_tree().change_scene_to_file("res://Vue/ecranBilan.tscn")
 
 # Chemin du bouton de l'offre n (1 à 3) d'une boutique
 func _chemin_offre(organisme: int, n: int) -> String:

@@ -1,0 +1,192 @@
+[gd_scene format=3 uid="uid://ck2efxgcpulhn"]
+
+[ext_resource type="VideoStream" uid="uid://bs3t8pp67xung" path="res://assets/bg.ogv" id="1_pqndj"]
+[ext_resource type="Script" uid="uid://c1ltr3hbn3c5q" path="res://Vue/ecranBilan.gd" id="1_qeouk"]
+[ext_resource type="Theme" uid="uid://blsmcnreqm7dd" path="res://assets/new_theme.res" id="2_xmokh"]
+[ext_resource type="Texture2D" uid="uid://blhdcqb64hw7v" path="res://assets/FondBoutonONpressed.png" id="3_re410"]
+[ext_resource type="Texture2D" uid="uid://fnhy3exytwdy" path="res://assets/ScalableBorder.png" id="4_xrway"]
+
+[node name="EcranBilan" type="Control" unique_id=782034643]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_qeouk")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1307890845]
+z_index = -999
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("1_pqndj")
+autoplay = true
+expand = true
+loop = true
+
+[node name="fondGrpBilanTitre" type="NinePatchRect" parent="." unique_id=315104461]
+custom_minimum_size = Vector2(1600, 928)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -801.5
+offset_top = -467.0
+offset_right = 801.5
+offset_bottom = 467.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_re410")
+region_rect = Rect2(16.355747, 0, 432.5331, 70)
+patch_margin_bottom = 1
+
+[node name="contourGrpBilanTitre" type="NinePatchRect" parent="fondGrpBilanTitre" unique_id=569983825]
+custom_minimum_size = Vector2(1610, 950)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -809.5
+offset_top = -475.0
+offset_right = 809.5
+offset_bottom = 475.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_xrway")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="grpBilanTitre" type="VBoxContainer" parent="fondGrpBilanTitre/contourGrpBilanTitre" unique_id=1907814751]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.067
+anchor_right = 0.744
+anchor_bottom = 0.5
+offset_left = -394.5
+offset_top = 0.34999847
+offset_right = -0.53601074
+offset_bottom = 411.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 100
+
+[node name="lblTitreBilan" type="Label" parent="fondGrpBilanTitre/contourGrpBilanTitre/grpBilanTitre" unique_id=496101777]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme = ExtResource("2_xmokh")
+theme_override_font_sizes/font_size = 72
+text = "Fin de la présidentielle 2027 !
+Résultat des votes :"
+horizontal_alignment = 1
+
+[node name="grpBilan" type="VBoxContainer" parent="fondGrpBilanTitre/contourGrpBilanTitre/grpBilanTitre" unique_id=1641546453]
+custom_minimum_size = Vector2(0, 575)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 125
+
+[node name="lblVerdict" type="Label" parent="fondGrpBilanTitre/contourGrpBilanTitre/grpBilanTitre/grpBilan" unique_id=451679519]
+custom_maximum_size = Vector2(1300, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_xmokh")
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="grpFollowersStats" type="HBoxContainer" parent="fondGrpBilanTitre/contourGrpBilanTitre/grpBilanTitre/grpBilan" unique_id=547613256]
+layout_mode = 2
+
+[node name="grpFollowers" type="VBoxContainer" parent="fondGrpBilanTitre/contourGrpBilanTitre/grpBilanTitre/grpBilan/grpFollowersStats" unique_id=213777627]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="lblFollowersExtremeGauche" type="Label" parent="fondGrpBilanTitre/contourGrpBilanTitre/grpBilanTitre/grpBilan/grpFollowersStats/grpFollowers" unique_id=899655713]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_xmokh")
+theme_override_font_sizes/font_size = 42
+
+[node name="lblFollowersGauche" type="Label" parent="fondGrpBilanTitre/contourGrpBilanTitre/grpBilanTitre/grpBilan/grpFollowersStats/grpFollowers" unique_id=167948277]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_xmokh")
+theme_override_font_sizes/font_size = 42
+
+[node name="lblFollowersCentre" type="Label" parent="fondGrpBilanTitre/contourGrpBilanTitre/grpBilanTitre/grpBilan/grpFollowersStats/grpFollowers" unique_id=1552493752]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_xmokh")
+theme_override_font_sizes/font_size = 42
+
+[node name="lblFollowersDroite" type="Label" parent="fondGrpBilanTitre/contourGrpBilanTitre/grpBilanTitre/grpBilan/grpFollowersStats/grpFollowers" unique_id=370414499]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_xmokh")
+theme_override_font_sizes/font_size = 42
+
+[node name="lblFollowersExtremeDroite" type="Label" parent="fondGrpBilanTitre/contourGrpBilanTitre/grpBilanTitre/grpBilan/grpFollowersStats/grpFollowers" unique_id=150837428]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_xmokh")
+theme_override_font_sizes/font_size = 42
+
+[node name="grpStats" type="VBoxContainer" parent="fondGrpBilanTitre/contourGrpBilanTitre/grpBilanTitre/grpBilan/grpFollowersStats" unique_id=1812240815]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="lblVisibilité" type="Label" parent="fondGrpBilanTitre/contourGrpBilanTitre/grpBilanTitre/grpBilan/grpFollowersStats/grpStats" unique_id=1917468512]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_xmokh")
+theme_override_font_sizes/font_size = 42
+
+[node name="lblVoixEstimées" type="Label" parent="fondGrpBilanTitre/contourGrpBilanTitre/grpBilanTitre/grpBilan/grpFollowersStats/grpStats" unique_id=2053274992]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_xmokh")
+theme_override_font_sizes/font_size = 42
+
+[node name="lblCohérence" type="Label" parent="fondGrpBilanTitre/contourGrpBilanTitre/grpBilanTitre/grpBilan/grpFollowersStats/grpStats" unique_id=1702787597]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_xmokh")
+theme_override_font_sizes/font_size = 42
+
+[node name="lblPublicExtremes" type="Label" parent="fondGrpBilanTitre/contourGrpBilanTitre/grpBilanTitre/grpBilan/grpFollowersStats/grpStats" unique_id=408362010]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_xmokh")
+theme_override_font_sizes/font_size = 42
+
+[node name="lblBacklash" type="Label" parent="fondGrpBilanTitre/contourGrpBilanTitre/grpBilanTitre/grpBilan/grpFollowersStats/grpStats" unique_id=1273122643]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_xmokh")
+theme_override_font_sizes/font_size = 42
+
+[node name="lblFollowersPerdus" type="Label" parent="fondGrpBilanTitre/contourGrpBilanTitre/grpBilanTitre/grpBilan/grpFollowersStats/grpStats" unique_id=1905539458]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_xmokh")
+theme_override_font_sizes/font_size = 42
+
+[node name="lblBoutiquesFermees" type="Label" parent="fondGrpBilanTitre/contourGrpBilanTitre/grpBilanTitre/grpBilan/grpFollowersStats/grpStats" unique_id=1769798448]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_xmokh")
+theme_override_font_sizes/font_size = 42

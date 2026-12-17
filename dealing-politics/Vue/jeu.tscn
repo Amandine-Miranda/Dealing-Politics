@@ -773,7 +773,7 @@ size_flags_horizontal = 8
 size_flags_vertical = 8
 offset_transform_enabled = true
 theme = ExtResource("4_6icoi")
-text = "Menu Principal"
+text = "Menu Principal	"
 flat = true
 
 [node name="fenetreBoutique" type="VBoxContainer" parent="." unique_id=1515214220]
