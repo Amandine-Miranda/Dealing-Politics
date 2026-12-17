@@ -32,8 +32,8 @@ const NOMS_ORIENTATIONS = ["Extrême gauche", "Gauche", "Neutre", "Droite", "Ext
 
 # Boutiques de la scène : organisme -> [dossier des offres dans fenetreBoutique, suffixe des noms de nœuds]
 const BOUTIQUES = {
-	StructureCarte.Organisme.CNC: ["contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC", "CNC"],
-	StructureCarte.Organisme.SPONSORS: ["contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso", "Sponso"],
+	StructureCarte.Organisme.CNC: ["contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC", "CNC", "fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/boutiqueFerme"],
+	StructureCarte.Organisme.SPONSORS: ["contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso", "Sponso", "fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/boutiqueFerme"],
 }
 
 var numCarteReservee : int = -1 #-1 si pas de carte réservée, numéro de carte si carte réservée
@@ -97,6 +97,8 @@ func _ready() -> void:
 
 	_mettre_a_jour_stats()
 	_mettre_a_jour_boutons()
+	
+
 
 
 
@@ -492,9 +494,15 @@ func _chemin_offre(organisme: int, n: int) -> String:
 # Demande les offres au contrôleur (les mêmes si on rouvre la boutique dans le tour) et les affiche
 func _remplir_boutique() -> void:
 	for organisme in BOUTIQUES:
-		# renvoie [] si la boutique est fermée par ses backlashs : les emplacements restent vides
+		# Les offres restent visibles même si cette boutique a été fermée.
 		var offres: Array[StructureCarte] = controleur.ouvrirBoutique(organisme)
 		offresBoutiques[organisme] = offres
+
+		# Le panneau boutiqueFerme se superpose aux offres de l'organisation concernée.
+		var panelFerme: Control = get_node_or_null(BOUTIQUES[organisme][2])
+		if panelFerme:
+			panelFerme.visible = not controleur.storeDisponible(organisme)
+
 		for n in range(1, Equilibrage.NB_OFFRES_STORE + 1):
 			_afficher_offre(organisme, n, offres[n - 1] if n - 1 < offres.size() else null)
 
@@ -509,7 +517,8 @@ func _afficher_offre(organisme: int, n: int, offre: StructureCarte) -> void:
 	var lblBacklash: Label = get_node_or_null(chemin_labels + "lblBacklash")
 
 	if btn:
-		btn.disabled = offre == null
+		# Les cartes restent affichées, mais une boutique fermée ne permet plus d'achat.
+		btn.disabled = offre == null or not controleur.storeDisponible(organisme)
 		btn.texture_normal = _texture_carte(offre) if offre else null
 	if lblTitre: lblTitre.text = offre.nom if offre else ""
 	if lblDescription: lblDescription.text = offre.description if offre else ""
@@ -518,6 +527,10 @@ func _afficher_offre(organisme: int, n: int, offre: StructureCarte) -> void:
 
 # Le joueur choisit une offre : le contrôleur la joue et termine le tour, comme pour une carte de la main
 func _on_offre_boutique(organisme: int, indice: int) -> void:
+	# Sécurité supplémentaire : impossible d'acheter dans une boutique fermée.
+	if not controleur.storeDisponible(organisme):
+		return
+
 	var offres: Array = offresBoutiques.get(organisme, [])
 	if indice >= offres.size():
 		return

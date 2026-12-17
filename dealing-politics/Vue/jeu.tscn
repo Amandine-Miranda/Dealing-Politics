@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://dvmy26iqrrgfv" path="res://Vue/corps_carte.gd" id="12_6chti"]
 [ext_resource type="FontFile" uid="uid://lldqqhws61ou" path="res://assets/GenericMobileSystemNuevo.ttf" id="12_ncqaw"]
 [ext_resource type="Texture2D" uid="uid://cw0c3uk3t8jo" path="res://assets/FondBoutonON2.png" id="16_rcu3v"]
+[ext_resource type="Texture2D" uid="uid://cmq1c5hf0fmhu" path="res://assets/iconeCadenas.png" id="16_x73yu"]
 [ext_resource type="Texture2D" uid="uid://5fyhp8jnf8o3" path="res://assets/FondBoutonOFF2.png" id="17_6chti"]
 [ext_resource type="Texture2D" uid="uid://blynjvbekoelt" path="res://assets/ScalableBorderLowerOpacity.png" id="17_d3htv"]
 [ext_resource type="Script" uid="uid://dd64jw51yepru" path="res://Vue/fenetre_boutique.gd" id="18_6icoi"]
@@ -805,6 +806,33 @@ offset_right = 750.0
 grow_vertical = 2
 texture = ExtResource("3_qgcx1")
 
+[node name="boutiqueFerme" type="Panel" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC" unique_id=1672787646]
+visible = false
+z_index = 10
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="boutiqueFermeCadenas" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/boutiqueFerme" unique_id=1540743368]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("16_x73yu")
+stretch_mode = 5
+
 [node name="fondGRPChoixCartesCNC" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC" unique_id=1565670381]
 z_index = 5
 z_as_relative = false
@@ -1081,6 +1109,33 @@ anchor_bottom = 1.0
 grow_horizontal = 0
 grow_vertical = 2
 texture = ExtResource("3_qgcx1")
+
+[node name="boutiqueFerme" type="Panel" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso" unique_id=1111670269]
+visible = false
+z_index = 10
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="boutiqueFermeCadenas" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/boutiqueFerme" unique_id=2032423048]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("16_x73yu")
+stretch_mode = 5
 
 [node name="fondGRPChoixCartesSponso" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso" unique_id=736025354]
 z_index = 5
