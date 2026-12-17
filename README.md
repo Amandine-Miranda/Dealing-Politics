@@ -2,7 +2,11 @@
 
 ## Présentation du projet
 
-**Dealing Politics** est un jeu de cartes stratégique et pédagogique développé avec **Godot Engine**. Le joueur incarne un créateur de contenu jusqu'à l'élection présidentielle : à chaque tour, il joue des cartes d'orientation politique (de l'extrême gauche à l'extrême droite), gère son audience (*followers*), prend en compte le risque de *backlash* et interagit avec des boutiques/sponsors (CNC, Sponsors).
+**Dealing Politics** est un jeu de cartes stratégique et pédagogique développé avec **Godot Engine** dans le cadre du projet T3 à l'Université de Strasbourg.
+
+Le joueur y incarne un créateur de contenu politique qui cherche à développer son audience et son influence jusqu'à l'élection présidentielle, au fil d'une partie en **10 tours**. Le jeu met en lumière les mécaniques d'attention sur les réseaux sociaux : polarisation des discours, fidélité d'une communauté et écart entre visibilité en ligne et influence électorale réelle.
+
+Au terme des 10 tours, un verdict évalue la cohérence éditoriale, la part d'audience radicale et estime le nombre de voix obtenues à l'élection.
 
 ## Aperçu
 
