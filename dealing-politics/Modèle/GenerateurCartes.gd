@@ -115,7 +115,7 @@ func creerCartesStore(organisme: StructureCarte.Organisme, nombre: int) -> Array
 
 
 func piocherCarteLegendaireMenu() -> StructureCarte:
-	var orientations := [-2, -1, 1, 2]
+	var orientations := [-1, 1]
 
 	var orientation: int = orientations[
 		generateurAleatoire.randi_range(0, orientations.size() - 1)
