@@ -1,103 +1,103 @@
 {
-	"#commentaire": [
-		"Boutiques de test => lu par GenerateurCartes.gd (lireJson).",
-		"Chaque clé de ce fichier (hors #commentaire) est une boutique : le nom de la clé (CNC, SPONSORS) devient le champ organisme de la carte.",
-		"Dans une boutique, les cartes sont rangées par orientation, comme dans CartesTest.json : \"-2\" extrême gauche, \"-1\" gauche, \"1\" droite, \"2\" extrême droite.",
-		"Une boutique peut avoir plusieurs orientations (ex. le CNC : \"-1\" et \"-2\", les sponsors : \"1\" et \"2\").",
-		"Une carte = un nom + une description, qui doit correspondre à son orientation. La rareté et les followers sont ajoutés par le générateur.",
-		"Chaque nom doit être unique dans une boutique (une boutique ne propose pas deux fois la même offre).",
-		"ATTENTION : #commentaire n'est pas une boutique, le code doit l'ignorer quand il parcourt les clés de ce fichier."
+  "#commentaire": [
+	"Boutiques => lu par GenerateurCartes.gd (lireJson).",
+	"Chaque clé de ce fichier (hors #commentaire) est une boutique : le nom de la clé devient le champ organisme de la carte.",
+	"Dans une boutique, les cartes sont rangées par orientation, comme dans CartesDeck.json.",
+	"Une boutique peut avoir plusieurs orientations (CNC : \"-1\" et \"-2\", sponsors : \"1\" et \"2\").",
+	"Une carte = un nom + une description, qui doit correspondre à son orientation.",
+	"ATTENTION : #commentaire n'est pas une boutique, le code ne doit pas le lire comme telle.",
+	"Les actions de gauche (-1, -2) sont financées par le CNC ; les actions de droite (1, 2) sont financées par les sponsors."
+  ],
+  "CNC": {
+	"-1": [
+	  {
+		"nom": "Série sur les droits sociaux",
+		"description": "Grâce à une aide du CNC, tu lances ta série YouTube : tu expliques comment obtenir ses droits sociaux et tu plaides pour la solidarité."
+	  },
+	  {
+		"nom": "Reportage sur l'école",
+		"description": "Tu obtiens une aide du CNC pour ton reportage : tu filmes des écoles où se mélangent tous les milieux et tu alertes sur l'avenir de l'école publique."
+	  },
+	  {
+		"nom": "Série animée sur le climat",
+		"description": "Le CNC t'accorde une subvention pour ta série animée : tu sensibilises les jeunes au dérèglement climatique et tu réclames plus de justice sociale."
+	  },
+	  {
+		"nom": "Mini-série sur les quartiers",
+		"description": "Ta mini-série reçoit le label du CNC : tu filmes les associations et la culture populaire de ton quartier et tu montres l'entraide locale."
+	  },
+	  {
+		"nom": "Enquête sur les déserts médicaux",
+		"description": "Après un appel à projets du CNC, tu produis un format long : tu enquêtes sur les déserts médicaux et tu interpelles sur l'avenir de l'hôpital public."
+	  }
 	],
-	"CNC": {
-		"-1": [
-			{
-				"nom": "Fonds d'aide à la vulgarisation citoyenne",
-				"description": "Subvention publique pour produire une série explicative sur l'accès aux droits sociaux et la solidarité."
-			},
-			{
-				"nom": "Bourse documentaire : L'école de demain",
-				"description": "Financement institutionnel pour un grand reportage sur la mixité sociale et l'avenir des services publics éducatifs."
-			},
-			{
-				"nom": "Aide à la création : Transition écologique",
-				"description": "Série animée soutenue par les pouvoirs publics pour sensibiliser le jeune public aux enjeux climatiques et à la justice sociale."
-			},
-			{
-				"nom": "Programme culturel : Mémoires des quartiers",
-				"description": "Mini-série documentaire labellisée mettant en lumière le tissu associatif, la culture populaire et l'accueil local."
-			},
-			{
-				"nom": "Soutien au format long : Enquête santé",
-				"description": "Dotation audiovisuelle pour décrypter les déserts médicaux et le financement de l'hôpital public."
-			}
-		],
-		"-2": [
-			{
-				"nom": "Documentaire d'investigation anticapitaliste",
-				"description": "Production financée par un fonds d'aide à la création indépendante : immersion longue durée auprès des collectifs en lutte."
-			},
-			{
-				"nom": "Web-série : Les coulisses du grand capital",
-				"description": "Format pédagogique subventionné décortiquant l'évasion fiscale du CAC 40 et les alternatives autogestionnaires."
-			},
-			{
-				"nom": "Archive des luttes ouvrières et syndicales",
-				"description": "Série documentaire patrimoniale retraçant l'histoire des grèves générales et des grandes conquêtes sociales en France."
-			},
-			{
-				"nom": "Fonds expérimental : Médias libres",
-				"description": "Bourse destinée aux créateurs alternatifs qui dénoncent la concentration des médias aux mains des milliardaires."
-			},
-			{
-				"nom": "Chroniques de la désobéissance civile",
-				"description": "Reportage immersif subventionné suivant les militants écologistes et sociaux lors d'actions de blocage."
-			}
-		]
-	},
-	"SPONSORS": {
-		"1": [
-			{
-				"nom": "Partenariat plateforme d'investissement",
-				"description": "Sponsoring d'une application de gestion d'épargne, d'assurance-vie et de placement boursier pour faire fructifier son capital."
-			},
-			{
-				"nom": "Sponsoring logiciel de comptabilité PME",
-				"description": "Mise en avant d'un outil numérique destiné aux entrepreneurs, artisans et indépendants pour optimiser leur gestion."
-			},
-			{
-				"nom": "Opération hebdomadaire économique",
-				"description": "Code promo pour un abonnement numérique à un magazine libéral spécialisé dans la finance et les marchés."
-			},
-			{
-				"nom": "Placement néobanque des indépendants",
-				"description": "Partenariat rémunérateur avec un compte pro pensé pour faciliter la création d'entreprise et le mérite individuel."
-			},
-			{
-				"nom": "Sponsoring cabinet de conseil patrimonial",
-				"description": "Mise en avant d'une solution de défiscalisation immobilière et d'optimisation fiscale pour les contribuables."
-			}
-		],
-		"2": [
-			{
-				"nom": "Sponsoring boutique de survie & autonomie",
-				"description": "Placement pour des kits d'urgence, filtres à eau et réserves alimentaires longue conservation pour se préparer à l'effondrement."
-			},
-			{
-				"nom": "Partenariat négoce d'or physique",
-				"description": "Code promo pour acheter des pièces d'or et protéger son patrimoine contre la faillite de l'euro et des banques."
-			},
-			{
-				"nom": "Opération maison d'édition souverainiste",
-				"description": "Mise en avant d'un ouvrage polémique sur le déclin civilisationnel, l'identité nationale et la critique du système médiatique."
-			},
-			{
-				"nom": "Placement messagerie chiffrée anti-censure",
-				"description": "Partenariat avec une plateforme alternative promettant une liberté d'expression totale sans aucune modération."
-			},
-			{
-				"nom": "Sponsoring artisanat et terroir enraciné",
-				"description": "Mise en avant d'une boutique en ligne vendant des produits régionaux traditionnels pour défendre la France périphérique."
-			}
-		]
-	}
+	"-2": [
+	  {
+		"nom": "Documentaire anticapitaliste",
+		"description": "Avec le soutien du CNC, tu tournes ton documentaire : tu passes des mois auprès de collectifs en lutte et tu dénonces le capitalisme.\n\nMême avec une aide publique, la polémique n'est pas exclue."
+	  },
+	  {
+		"nom": "Web-série sur le capital",
+		"description": "Tu déposes un dossier au CNC pour ta web-série : tu décortiques l'évasion fiscale du CAC 40 et tu présentes l'autogestion comme une alternative.\n\nDes viewers pourraient te reprocher d'être subventionné."
+	  },
+	  {
+		"nom": "Histoire des luttes ouvrières",
+		"description": "Le CNC t'accompagne pour ta série documentaire : tu retraces l'histoire des grèves générales et des grandes conquêtes sociales en France.\n\nSi le sujet fâche, le bad buzz n'est pas loin."
+	  },
+	  {
+		"nom": "Chaîne de médias indépendants",
+		"description": "Ton projet est retenu par le CNC : ta chaîne indépendante voit le jour et tu dénonces la concentration des médias aux mains des milliardaires.\n\nUn tel discours peut déclencher un tollé."
+	  },
+	  {
+		"nom": "Reportage sur la désobéissance",
+		"description": "Ton dossier est accepté par le CNC : tu suis des militants écologistes pendant leurs actions de blocage et tu défends la désobéissance civile.\n\nTes viewers modérés pourraient se braquer."
+	  }
+	]
+  },
+  "SPONSORS": {
+	"1": [
+	  {
+		"nom": "Investir en bourse",
+		"description": "Trade Republic sponsorise ta vidéo : tu présentes l'investissement en bourse comme un moyen de faire fructifier son épargne."
+	  },
+	  {
+		"nom": "Gérer son entreprise",
+		"description": "Qonto sponsorise ton live : tu conseilles les artisans et les indépendants sur la gestion de leur entreprise et tu vantes l'initiative individuelle."
+	  },
+	  {
+		"nom": "La presse économique",
+		"description": "Ton sponsor Les Échos te donne un code promo : tu le glisses dans ta vidéo et tu recommandes leurs analyses sur la finance et les marchés."
+	  },
+	  {
+		"nom": "Optimiser ses impôts",
+		"description": "Un cabinet de conseil en patrimoine sponsorise ta vidéo : tu expliques comment optimiser ses impôts grâce à l'immobilier."
+	  },
+	  {
+		"nom": "Un logiciel pour les PME",
+		"description": "Un logiciel de comptabilité pour PME sponsorise ta vidéo : tu le recommandes aux entrepreneurs, artisans et indépendants."
+	  }
+	],
+	"2": [
+	  {
+		"nom": "Kits de survie",
+		"description": "Une boutique de survie te sponsorise : tu présentes tes kits d'urgence et tu annonces que l'Occident va s'effondrer à cause de l'immigration.\n\nUn sponsor controversé peut te valoir un backlash."
+	  },
+	  {
+		"nom": "Acheter de l'or",
+		"description": "AuCOFFRE.com te sponsorise : tu donnes ton code promo et tu conseilles d'acheter de l'or physique pour protéger son patrimoine si l'euro s'effondre.\n\nOn peut te soupçonner d'être payé pour ça : bad buzz possible."
+	  },
+	  {
+		"nom": "Lecture du Suicide français",
+		"description": "Une maison d'édition te sponsorise : tu lis en live des passages du Suicide français d'Éric Zemmour, sur le déclin de la France et de son identité.\n\nCeux qui détestent les pubs risquent de se retourner contre toi."
+	  },
+	  {
+		"nom": "Migrer sur Rumble",
+		"description": "Rumble te sponsorise : tu migres ton live sur cette plateforme américaine et tu la présentes comme un lieu de liberté d'expression sans censure.\n\nCe partenariat peut déclencher une polémique."
+	  },
+	  {
+		"nom": "Choucroute et cancoillotte",
+		"description": "Une boutique régionale te sponsorise : tu vantes la choucroute et la cancoillotte et tu défends la France des campagnes face aux grandes villes.\n\nTes viewers peuvent y voir de la pub et se désabonner."
+	  }
+	]
+  }
 }
