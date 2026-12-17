@@ -9,7 +9,7 @@ func _enter_tree() -> void:
 	# Create an audio player
 	player = AudioStreamPlayer.new()
 	add_child(player)
-	# insérer musique ici : player.stream = preload('res://')
+	player.stream = preload('res://assets/music.mp3')
 	player.volume_db =  linear_to_db(1.0)
 	player.autoplay = true
 	player.play()
