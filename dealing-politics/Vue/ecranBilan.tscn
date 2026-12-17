@@ -188,3 +188,23 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme = ExtResource("2_xmokh")
 theme_override_font_sizes/font_size = 42
+
+[node name="btnMenu" type="Button" parent="." unique_id=1863107049]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -124.0
+offset_top = -31.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+offset_transform_enabled = true
+theme = ExtResource("2_xmokh")
+text = "Menu Principal	"
+flat = true
+
+[connection signal="button_up" from="btnMenu" to="." method="_on_btn_menu_button_up"]
