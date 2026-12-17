@@ -64,6 +64,7 @@ var offresBoutiques: Dictionary = {}
 
 @onready var lbl_nb_tours = $fenetreJeu/jeuPrincipal/nbToursMargeBox/lblNbTours
 
+@onready var popup_backlash = $popupBacklash
 
 
 var numCarte: String = ""
@@ -323,10 +324,25 @@ func _on_btn_valider_journee_button_up() -> void:
 
 	# Le contrôleur joue la carte (cache ou main), termine le tour et tire la nouvelle main
 	if carteCacheSelectionnee:
+
+		if (controleur.obtenirRisqueBacklash(carteModeleReservee) == 0.25):
+			popup_backlash.visible = true
+			while not popup_backlash.is_visible_in_tree():
+				await popup_backlash.visibility_changed
+				
 		controleur.jouerCarte(carteModeleReservee)
 		carteModeleReservee = null
+		
 	else:
+
+		if (controleur.obtenirRisqueBacklash(controleur.obtenirMain()[int(numCarte) - 1]) == 0.25):
+			popup_backlash.visible = true
+			while not popup_backlash.is_visible_in_tree():
+				await popup_backlash.visibility_changed
+		
 		controleur.jouerCarte(controleur.obtenirMain()[int(numCarte) - 1])
+		
+		
 	carteSelectionnee = null  # sinon la carte jouée resterait "sélectionnée" pour le tour suivant
 	_mettre_a_jour_stats()
 
@@ -560,3 +576,7 @@ func make_transparent_white_texture(alpha: float = 0.25) -> ImageTexture:
 	var img := Image.create(1, 1, false, Image.FORMAT_RGBA8)
 	img.set_pixel(0, 0, Color(1.0, 1.0, 1.0, alpha))
 	return ImageTexture.create_from_image(img)
+
+
+func _on_btn_fermer_popup_backlash_button_up() -> void:
+	popup_backlash.visible = false

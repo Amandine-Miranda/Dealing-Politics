@@ -13,9 +13,11 @@
 [ext_resource type="FontFile" uid="uid://lldqqhws61ou" path="res://assets/GenericMobileSystemNuevo.ttf" id="12_ncqaw"]
 [ext_resource type="Texture2D" uid="uid://cw0c3uk3t8jo" path="res://assets/FondBoutonON2.png" id="16_rcu3v"]
 [ext_resource type="Texture2D" uid="uid://cmq1c5hf0fmhu" path="res://assets/iconeCadenas.png" id="16_x73yu"]
+[ext_resource type="Texture2D" uid="uid://0ncojyy3dpq1" path="res://assets/CartesVariantes/EpiqueNeutre.png" id="17_5q2qw"]
 [ext_resource type="Texture2D" uid="uid://5fyhp8jnf8o3" path="res://assets/FondBoutonOFF2.png" id="17_6chti"]
 [ext_resource type="Texture2D" uid="uid://blynjvbekoelt" path="res://assets/ScalableBorderLowerOpacity.png" id="17_d3htv"]
 [ext_resource type="Script" uid="uid://dd64jw51yepru" path="res://Vue/fenetre_boutique.gd" id="18_6icoi"]
+[ext_resource type="Texture2D" uid="uid://c68oh6huc7ivj" path="res://assets/checkbox_checked.png" id="18_qgcx1"]
 
 [sub_resource type="Gradient" id="Gradient_incv7"]
 offsets = PackedFloat32Array(0.12033195, 0.5560166, 1)
@@ -205,6 +207,9 @@ colors = PackedColorArray(1, 1, 1, 0.33, 1, 1, 1, 0.33)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_j486t"]
 gradient = SubResource("Gradient_x73yu")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qgcx1"]
+bg_color = Color(0.09985284, 0.106126174, 0.14733289, 0.46600002)
 
 [node name="nodeJeu" type="Control" unique_id=1790339709]
 texture_filter = 1
@@ -1413,6 +1418,101 @@ theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 autowrap_mode = 3
 
+[node name="popupBacklash" type="Panel" parent="." unique_id=2143464535]
+visible = false
+z_index = 100
+custom_minimum_size = Vector2(800, 500)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qgcx1")
+
+[node name="fondPopupBacklash" type="NinePatchRect" parent="popupBacklash" unique_id=845204371]
+custom_minimum_size = Vector2(900, 600)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -300.0
+offset_right = 450.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("17_5q2qw")
+region_rect = Rect2(13.82856, 13.89037, 27.276184, 37.72238)
+
+[node name="contourPopupBacklash" type="NinePatchRect" parent="popupBacklash/fondPopupBacklash" unique_id=864698349]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_qgcx1")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="grpLblBacklash" type="VBoxContainer" parent="popupBacklash/fondPopupBacklash/contourPopupBacklash" unique_id=110214181]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -343.0
+offset_top = -200.0
+offset_right = 343.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 72
+
+[node name="lblTitreBacklash" type="Label" parent="popupBacklash/fondPopupBacklash/contourPopupBacklash/grpLblBacklash" unique_id=277576823]
+layout_mode = 2
+theme = ExtResource("4_6icoi")
+theme_override_font_sizes/font_size = 98
+text = "Attention !"
+horizontal_alignment = 1
+
+[node name="lblDescriptionBacklash" type="Label" parent="popupBacklash/fondPopupBacklash/contourPopupBacklash/grpLblBacklash" unique_id=1123748583]
+layout_mode = 2
+theme = ExtResource("4_6icoi")
+theme_override_font_sizes/font_size = 58
+text = "La carte que tu viens de jouer
+ a causé un sérieux backlash..."
+horizontal_alignment = 1
+
+[node name="lblHintBacklash" type="Label" parent="popupBacklash/fondPopupBacklash/contourPopupBacklash/grpLblBacklash" unique_id=1425275950]
+layout_mode = 2
+theme = ExtResource("4_6icoi")
+theme_override_font_sizes/font_size = 36
+text = "Hint : Fais attention à l'extrêmisme de tes actions ;)"
+horizontal_alignment = 1
+
+[node name="btnFermerPopupBacklash" type="TextureButton" parent="popupBacklash/fondPopupBacklash" unique_id=1080516223]
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -75.0
+offset_bottom = 75.0
+grow_horizontal = 0
+texture_normal = ExtResource("18_qgcx1")
+stretch_mode = 0
+
 [connection signal="button_up" from="fenetreJeu/sideBarStatsBoutique/contourSideBar/fondSideBar/cacheCarteMargeBox/contourCacheCarte/btnCarteCache" to="." method="_on_btn_carte_cache_button_up"]
 [connection signal="button_up" from="fenetreJeu/sideBarStatsBoutique/contourSideBar/fondSideBar/contourStore/btnStore" to="." method="_on_btn_store_button_up"]
 [connection signal="button_up" from="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/grpBtnsCartes/btnCarte1" to="." method="_on_btn_carte_1_button_up"]
@@ -1422,3 +1522,4 @@ autowrap_mode = 3
 [connection signal="button_up" from="fenetreJeu/jeuPrincipal/btnValiderReserverMargeBox/btnReserverCarte" to="." method="_on_btn_reserver_carte_button_up"]
 [connection signal="button_up" from="fenetreJeu/jeuPrincipal/btnValiderReserverMargeBox/btnValiderJournee" to="." method="_on_btn_valider_journee_button_up"]
 [connection signal="button_up" from="btnMenu" to="." method="_on_btn_menu_button_up"]
+[connection signal="button_up" from="popupBacklash/fondPopupBacklash/btnFermerPopupBacklash" to="." method="_on_btn_fermer_popup_backlash_button_up"]
