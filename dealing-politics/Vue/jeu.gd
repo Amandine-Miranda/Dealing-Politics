@@ -102,7 +102,6 @@ func _ready() -> void:
 
 	_mettre_a_jour_stats()
 	_mettre_a_jour_boutons()
-	
 
 
 

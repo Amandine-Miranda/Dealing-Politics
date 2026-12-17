@@ -824,7 +824,7 @@ texture = ExtResource("3_qgcx1")
 
 [node name="boutiqueFerme" type="Panel" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC" unique_id=1672787646]
 visible = false
-z_index = 10
+z_index = 99
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1128,7 +1128,7 @@ texture = ExtResource("3_qgcx1")
 
 [node name="boutiqueFerme" type="Panel" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso" unique_id=1111670269]
 visible = false
-z_index = 10
+z_index = 99
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
