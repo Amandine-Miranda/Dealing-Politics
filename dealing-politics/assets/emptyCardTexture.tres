@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cyr3w0qqolhkd"]
+
+[resource]
+uv1_scale = Vector3(0.678, 0.332, 0.665)
+uv1_offset = Vector3(0.48, -0.515, 0)
+uv1_triplanar = true
+texture_filter = 0
+texture_repeat = false
+grow = true

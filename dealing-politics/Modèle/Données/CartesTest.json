@@ -1,0 +1,45 @@
+{
+	"#commentaire": [
+		"Cartes de test => lu par GenerateurCartes.gd (lireJson).",
+		"Les cartes sont rangées par orientation : \"-2\" extrême gauche, \"-1\" gauche, \"0\" neutre, \"1\" droite, \"2\" extrême droite.",
+		"Les clés sont des textes (\"-2\", \"-1\"...) car une clé JSON est toujours un texte. GenerateurCartes les range une seule fois au chargement dans un tableau (indice = orientation + 2).",
+		"Une carte = un nom + une description. La rareté est tirée par le générateur, et les followers sont calculés ensuite par la Partie.",
+		"Chaque nom doit être unique dans tout le fichier : une main peut mélanger plusieurs orientations, donc deux cartes de même nom pourraient s'y retrouver.",
+		"Les boutiques (CNC, sponsors) sont dans un autre fichier : StoreTest.json."
+	],
+	"-2": [
+		{"nom": "Stream militant permanent", "description": "Live Twitch de 8 heures sur une manif dont les dons financeront le matériel et les cautions."},
+		{"nom": "Appel à la mobilisation", "description": "Une vidéo courte appelle à rejoindre la Zone À Défendre voisine."},
+		{"nom": "Cagnotte de soutien", "description": "Une page de financement participatif est ouverte pour un camarade en procès."},
+		{"nom": "Débunkage en direct", "description": "Le streamer décortique en live une intervention policière filmée."},
+		{"nom": "Coordination des luttes", "description": "Un serveur Discord relie les collectifs locaux ; les streamers relaient les mots d'ordre en temps réel."}
+	],
+	"-1": [
+		{"nom": "Vidéo-documentaire", "description": "Une enquête de 40 minutes sur les retraites, sourcée et pédagogique."},
+		{"nom": "Live d'actualité", "description": "Tu commentes l'actualité du jour avec ta communauté en stream."},
+		{"nom": "Vulgarisation scientifique", "description": "Tu sors une vidéo sur le climat qui plaide pour une société plus sobre."},
+		{"nom": "Tribune pour l'égalité", "description": "Tu publies une tribune pour promouvoir l'égalité des chances."},
+		{"nom": "Atelier média critique", "description": "Un format pédagogique apprend aux jeunes à décrypter les discours politiques."}
+	],
+	"0": [
+		{"nom": "Décryptage neutre", "description": "Un format court et pédagogique explique une réforme sans prendre position, pensé pour « parler à tout le monde »."},
+		{"nom": "Interview croisée", "description": "Tu reçois un député de gauche puis un de droite dans la même semaine."},
+		{"nom": "Fact-checking", "description": "Une vidéo de 60 secondes explique une décision du parlement."},
+		{"nom": "Plateforme grand public", "description": "Tu diversifies tes réseaux et soignes une image neutre."},
+		{"nom": "Débat en direct", "description": "Un live commun réunit des créateurs de tous bords ; le ton reste courtois."}
+	],
+	"1": [
+		{"nom": "Vidéo sponsorisée", "description": "Un partenariat avec une marque finance une vidéo d'opinion."},
+		{"nom": "Vente de merchandising", "description": "La boutique en ligne du créateur écoule t-shirts et mugs ; les revenus compensent la démonétisation."},
+		{"nom": "Formation payante", "description": "Un module « devenir créateur politique » est vendu à l'audience ; le modèle entrepreneurial est assumé."},
+		{"nom": "Format court sur TikTok", "description": "Des extraits de 30 secondes martèlent un message ; le ton se veut neutre pour toucher plus large."},
+		{"nom": "Interview de personnalité", "description": "Tu reçois un économiste libéral."}
+	],
+	"2": [
+		{"nom": "Stratégie métapolitique", "description": "Tu inonder la toile de contenus avant les élections ; l'objectif est de peser sur la culture avant les urnes."},
+		{"nom": "Mème et format court", "description": "Tu diffuse un mème politique passant un message identitaire sans jamais se présenter comme militant."},
+		{"nom": "Contournement du bannissement", "description": "Après la suppression de ta page de dons, tu bascules vers la vente directe de produits à l'audience."},
+		{"nom": "Influenceur relais", "description": "Tu invites des personnalités controversées avec pour but les passages télévisés et amplifier le buzz."},
+		{"nom": "Communauté fermée", "description": "Tu crées et promeut un serveur payant pour rassembler les fidèles."}
+	]
+}
