@@ -227,17 +227,17 @@ func _on_btn_reserver_carte_button_up() -> void:
 	var margesBox := MarginContainer.new()
 	margesBox.theme = THEME
 	margesBox.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	margesBox.add_theme_constant_override("margin_top", 65)
+	margesBox.add_theme_constant_override("margin_top", 45)
 	margesBox.add_theme_constant_override("margin_bottom", 65)
 	margesBox.add_theme_constant_override("margin_left", 20)
 	margesBox.add_theme_constant_override("margin_right", 20)
 
 	var boxLabels := VBoxContainer.new()
-	boxLabels.add_theme_constant_override("separation", 55)
+	boxLabels.add_theme_constant_override("separation", 30)
 
 	var labelTitre := _creer_label(_texte_label3d(CHEMIN_CARTES_3D + numCarte + "/CorpsCarte/TitreCarte"), 48)
 	var labelDescription := _creer_label(_texte_label3d(CHEMIN_CARTES_3D + numCarte + "/CorpsCarte/ArrierePlanDescription/DescriptionCarte"), 28)
-	var labelBonus := _creer_label(_texte_label3d(CHEMIN_CARTES_3D + numCarte + "/CorpsCarte/BonusCarte"), 34)
+	var labelBacklash := _creer_label(_texte_label3d(CHEMIN_CARTES_3D + numCarte + "/CorpsCarte/BacklashCarte"), 34)
 
 	var arrierePlanDescription: TextureRect = TextureRect.new()
 	
@@ -256,7 +256,7 @@ func _on_btn_reserver_carte_button_up() -> void:
 
 	boxLabels.add_child(labelTitre)
 	boxLabels.add_child(arrierePlanDescription)
-	boxLabels.add_child(labelBonus)
+	boxLabels.add_child(labelBacklash)
 	margesBox.add_child(boxLabels)
 	newCardSprite.add_child(margesBox)
 
@@ -381,12 +381,12 @@ func reinitialiserCartes() -> void:
 		# Ensuite seulement, on vide la carte
 		var lblTitre: Label3D = get_node_or_null(chemin + "/CorpsCarte/TitreCarte")
 		var lblDescription: Label3D = get_node_or_null(chemin + "/CorpsCarte/ArrierePlanDescription/DescriptionCarte")
-		var lblBonus: Label3D = get_node_or_null(chemin + "/CorpsCarte/BonusCarte")
+		var lblBacklash: Label3D = get_node_or_null(chemin + "/CorpsCarte/BacklashCarte")
 		var corpsCarte: MeshInstance3D = get_node_or_null(chemin + "/CorpsCarte")
 
 		if lblTitre: lblTitre.text = ""
 		if lblDescription: lblDescription.text = ""
-		if lblBonus: lblBonus.text = ""
+		if lblBacklash: lblBacklash.text = ""
 		if corpsCarte:
 			var materiau := corpsCarte.get_surface_override_material(0)
 			if materiau is BaseMaterial3D:
@@ -441,12 +441,12 @@ func _afficher_carte(i: int) -> void:
 
 	var lblTitre: Label3D = get_node_or_null(chemin + "/CorpsCarte/TitreCarte")
 	var lblDescription: Label3D = get_node_or_null(chemin + "/CorpsCarte/ArrierePlanDescription/DescriptionCarte")
-	var lblBonus: Label3D = get_node_or_null(chemin + "/CorpsCarte/BonusCarte")
+	var lblBacklash: Label3D = get_node_or_null(chemin + "/CorpsCarte/BacklashCarte")
 	var corpsCarte: MeshInstance3D = get_node_or_null(chemin + "/CorpsCarte")
 
 	if lblTitre: lblTitre.text = carteModele.nom if carteModele else ""
 	if lblDescription: lblDescription.text = carteModele.description if carteModele else ""
-	if lblBonus: lblBonus.text = ("+%d followers" % controleur.obtenirFollowersDeLaCarte(carteModele)) if carteModele else ""
+	if lblBacklash: lblBacklash.text = ""
 	if corpsCarte:
 		var materiau := corpsCarte.get_surface_override_material(0)
 		if materiau is BaseMaterial3D:
@@ -505,14 +505,14 @@ func _afficher_offre(organisme: int, n: int, offre: StructureCarte) -> void:
 	var btn: TextureButton = get_node_or_null(chemin)
 	var lblTitre: Label = get_node_or_null(chemin_labels + "lblTitre")
 	var lblDescription: Label = get_node_or_null(chemin_lbl_description + "lblDescription")
-	var lblBonus: Label = get_node_or_null(chemin_labels + "lblBonus")
+	var lblBacklash: Label = get_node_or_null(chemin_labels + "lblBacklash")
 
 	if btn:
 		btn.disabled = offre == null
 		btn.texture_normal = _texture_carte(offre) if offre else null
 	if lblTitre: lblTitre.text = offre.nom if offre else ""
 	if lblDescription: lblDescription.text = offre.description if offre else ""
-	if lblBonus: lblBonus.text = ("+%d followers" % controleur.obtenirFollowersDeLaCarte(offre)) if offre else ""
+	if lblBacklash: lblBacklash.text = ""
 
 
 # Le joueur choisit une offre : le contrôleur la joue et termine le tour, comme pour une carte de la main

@@ -549,7 +549,7 @@ font_size = 56
 autowrap_mode = 3
 width = 400.0
 
-[node name="BonusCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte1/CorpsCarte" unique_id=1974412722]
+[node name="BacklashCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte1/CorpsCarte" unique_id=1974412722]
 transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0.01356554, -0.8482442, 0.0148166325)
 pixel_size = 0.001
 texture_filter = 0
@@ -591,7 +591,7 @@ font_size = 56
 autowrap_mode = 3
 width = 400.0
 
-[node name="BonusCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte2/CorpsCarte" unique_id=1980127837]
+[node name="BacklashCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte2/CorpsCarte" unique_id=1980127837]
 transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0.013565421, -0.84824395, 0.014816634)
 pixel_size = 0.001
 texture_filter = 0
@@ -633,7 +633,7 @@ font_size = 56
 autowrap_mode = 3
 width = 400.0
 
-[node name="BonusCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte3/CorpsCarte" unique_id=1529599701]
+[node name="BacklashCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte3/CorpsCarte" unique_id=1529599701]
 transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0.013565481, -0.84824395, 0.0148166325)
 pixel_size = 0.001
 texture_filter = 0
@@ -675,7 +675,7 @@ font_size = 56
 autowrap_mode = 3
 width = 400.0
 
-[node name="BonusCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte4/CorpsCarte" unique_id=826603039]
+[node name="BacklashCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte4/CorpsCarte" unique_id=826603039]
 transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0.01356554, -0.84824395, 0.0148166325)
 pixel_size = 0.001
 texture_filter = 0
@@ -858,9 +858,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -172.5
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 172.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -879,9 +879,10 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC1/grpChoixCarteCNC1" unique_id=1911883387]
-custom_minimum_size = Vector2(200, 160)
-custom_maximum_size = Vector2(200, 160)
+custom_minimum_size = Vector2(200, 180)
+custom_maximum_size = Vector2(200, 180)
 layout_mode = 2
+size_flags_vertical = 8
 texture = SubResource("GradientTexture1D_j486t")
 
 [node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC1/grpChoixCarteCNC1/arrierePlanDescription" unique_id=2012406505]
@@ -893,9 +894,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -10.0
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 10.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -906,12 +907,12 @@ theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="lblBonus" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC1/grpChoixCarteCNC1" unique_id=1858481581]
+[node name="lblBacklash" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC1/grpChoixCarteCNC1" unique_id=1858481581]
 custom_minimum_size = Vector2(190, 0)
 custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 6
+size_flags_vertical = 10
 theme = ExtResource("4_6icoi")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
@@ -932,9 +933,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -172.5
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 172.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -953,9 +954,10 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC2/grpChoixCarteCNC2" unique_id=1488562267]
-custom_minimum_size = Vector2(200, 160)
-custom_maximum_size = Vector2(200, 160)
+custom_minimum_size = Vector2(200, 180)
+custom_maximum_size = Vector2(200, 180)
 layout_mode = 2
+size_flags_vertical = 8
 texture = SubResource("GradientTexture1D_j486t")
 
 [node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC2/grpChoixCarteCNC2/arrierePlanDescription" unique_id=1053942142]
@@ -967,9 +969,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -10.0
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 10.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -980,12 +982,12 @@ theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="lblBonus" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC2/grpChoixCarteCNC2" unique_id=229027883]
+[node name="lblBacklash" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC2/grpChoixCarteCNC2" unique_id=229027883]
 custom_minimum_size = Vector2(190, 0)
 custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 6
+size_flags_vertical = 10
 theme = ExtResource("4_6icoi")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
@@ -1006,9 +1008,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -172.5
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 172.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -1027,9 +1029,10 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC3/grpChoixCarteCNC3" unique_id=1566526685]
-custom_minimum_size = Vector2(200, 160)
-custom_maximum_size = Vector2(200, 160)
+custom_minimum_size = Vector2(200, 180)
+custom_maximum_size = Vector2(200, 180)
 layout_mode = 2
+size_flags_vertical = 8
 texture = SubResource("GradientTexture1D_j486t")
 
 [node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC3/grpChoixCarteCNC3/arrierePlanDescription" unique_id=697869517]
@@ -1041,9 +1044,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -10.0
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 10.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -1054,12 +1057,12 @@ theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="lblBonus" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC3/grpChoixCarteCNC3" unique_id=1975501773]
+[node name="lblBacklash" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC3/grpChoixCarteCNC3" unique_id=1975501773]
 custom_minimum_size = Vector2(190, 0)
 custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 6
+size_flags_vertical = 10
 theme = ExtResource("4_6icoi")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
@@ -1132,9 +1135,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -172.5
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 172.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -1153,9 +1156,10 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso1/grpChoixCarteSponso1" unique_id=1557974363]
-custom_minimum_size = Vector2(200, 160)
-custom_maximum_size = Vector2(200, 160)
+custom_minimum_size = Vector2(200, 180)
+custom_maximum_size = Vector2(200, 180)
 layout_mode = 2
+size_flags_vertical = 8
 texture = SubResource("GradientTexture1D_j486t")
 
 [node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso1/grpChoixCarteSponso1/arrierePlanDescription" unique_id=520053736]
@@ -1167,9 +1171,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -10.0
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 10.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -1180,12 +1184,12 @@ theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="lblBonus" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso1/grpChoixCarteSponso1" unique_id=1555871142]
+[node name="lblBacklash" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso1/grpChoixCarteSponso1" unique_id=1555871142]
 custom_minimum_size = Vector2(190, 0)
 custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 6
+size_flags_vertical = 10
 theme = ExtResource("4_6icoi")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
@@ -1206,9 +1210,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -172.5
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 172.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -1227,9 +1231,10 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso2/grpChoixCarteSponso2" unique_id=1348474428]
-custom_minimum_size = Vector2(200, 160)
-custom_maximum_size = Vector2(200, 160)
+custom_minimum_size = Vector2(200, 180)
+custom_maximum_size = Vector2(200, 180)
 layout_mode = 2
+size_flags_vertical = 8
 texture = SubResource("GradientTexture1D_j486t")
 
 [node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso2/grpChoixCarteSponso2/arrierePlanDescription" unique_id=1477508539]
@@ -1241,9 +1246,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -10.0
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 10.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -1254,12 +1259,12 @@ theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="lblBonus" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso2/grpChoixCarteSponso2" unique_id=183490386]
+[node name="lblBacklash" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso2/grpChoixCarteSponso2" unique_id=183490386]
 custom_minimum_size = Vector2(190, 0)
 custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 6
+size_flags_vertical = 10
 theme = ExtResource("4_6icoi")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
@@ -1280,9 +1285,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -172.5
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 172.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -1301,9 +1306,10 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso3/grpChoixCarteSponso3" unique_id=2124622603]
-custom_minimum_size = Vector2(200, 160)
-custom_maximum_size = Vector2(200, 160)
+custom_minimum_size = Vector2(200, 180)
+custom_maximum_size = Vector2(200, 180)
 layout_mode = 2
+size_flags_vertical = 8
 texture = SubResource("GradientTexture1D_j486t")
 
 [node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso3/grpChoixCarteSponso3/arrierePlanDescription" unique_id=1128154581]
@@ -1315,9 +1321,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -10.0
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 10.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -1328,12 +1334,12 @@ theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="lblBonus" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso3/grpChoixCarteSponso3" unique_id=1674330525]
+[node name="lblBacklash" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso3/grpChoixCarteSponso3" unique_id=1674330525]
 custom_minimum_size = Vector2(190, 0)
 custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 6
+size_flags_vertical = 10
 theme = ExtResource("4_6icoi")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
