@@ -62,6 +62,10 @@ var offresBoutiques: Dictionary = {}
 @onready var img_jauge = $fenetreJeu/jeuPrincipal/jaugePolitiqueMargeBox/jaugePolitiqueBox/imgJaugePolitique
 @onready var img_curseur = $fenetreJeu/jeuPrincipal/jaugePolitiqueMargeBox/jaugePolitiqueBox/imgCurseurJauge
 
+@onready var lbl_nb_tours = $fenetreJeu/jeuPrincipal/nbToursMargeBox/lblNbTours
+
+
+
 var numCarte: String = ""
 var carteSelectionnee: Node3D = null
 var positionOriginale: Vector3 = Vector3.ZERO
@@ -98,7 +102,6 @@ func _ready() -> void:
 	_mettre_a_jour_stats()
 	_mettre_a_jour_boutons()
 	
-
 
 
 
@@ -334,6 +337,8 @@ func _on_btn_valider_journee_button_up() -> void:
 		_jouer_carte_cache()
 
 	reinitialiserCartes()
+	
+	lbl_nb_tours.text = "Nombre de tours restants avant la présidentielle : %d" % (11 - controleur.obtenirNumeroTour())
 
 
 func _jouer_carte_cache() -> void:

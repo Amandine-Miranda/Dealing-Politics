@@ -430,6 +430,17 @@ vertical_icon_alignment = 0
 layout_mode = 2
 size_flags_horizontal = 3
 
+[node name="nbToursMargeBox" type="MarginContainer" parent="fenetreJeu/jeuPrincipal" unique_id=407066818]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="lblNbTours" type="Label" parent="fenetreJeu/jeuPrincipal/nbToursMargeBox" unique_id=1514244427]
+layout_mode = 2
+theme = ExtResource("4_6icoi")
+theme_override_font_sizes/font_size = 48
+text = "Nombre de tours restants avant la présidentielle : 10"
+horizontal_alignment = 1
+
 [node name="jaugePolitiqueMargeBox" type="MarginContainer" parent="fenetreJeu/jeuPrincipal" unique_id=1218181836]
 layout_mode = 2
 theme_override_constants/margin_top = 30
@@ -452,7 +463,7 @@ stretch_mode = 2
 
 [node name="cartesMargeBox" type="MarginContainer" parent="fenetreJeu/jeuPrincipal" unique_id=954681650]
 layout_mode = 2
-theme_override_constants/margin_top = 100
+theme_override_constants/margin_top = 20
 
 [node name="cartesBox" type="HBoxContainer" parent="fenetreJeu/jeuPrincipal/cartesMargeBox" unique_id=1730153567]
 custom_maximum_size = Vector2(1500, 650)

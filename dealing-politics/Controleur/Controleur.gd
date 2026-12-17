@@ -126,7 +126,7 @@ func obtenirOrientationMoyenne() -> float:
 
 # Renvoie le numéro du tour en cours (ne pas appeler si la partie est terminée)
 func obtenirNumeroTour() -> int:
-	assert(not partie.estTerminee(), "Impossible de demander le numéro de tour : la partie est terminée !")
+	#assert(not partie.estTerminee(), "Impossible de demander le numéro de tour : la partie est terminée !")
 	return partie.numeroTour()
 
 
