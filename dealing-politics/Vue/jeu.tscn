@@ -527,7 +527,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_j486t")
 script = ExtResource("12_6chti")
 
 [node name="ArrierePlanDescription" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte1/CorpsCarte" unique_id=1596670514]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0, -3.3305993, -0.30784076)
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0, -3.3305993, -0.7059904)
 mesh = SubResource("PlaneMesh_xsp2q")
 
 [node name="DescriptionCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte1/CorpsCarte/ArrierePlanDescription" unique_id=425973384]
@@ -541,7 +541,7 @@ autowrap_mode = 2
 width = 350.0
 
 [node name="TitreCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte1/CorpsCarte" unique_id=467398789]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0, 1.0124931, 0.4806871)
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0, 1.0124929, 0.08253752)
 pixel_size = 0.001
 texture_filter = 2
 font = ExtResource("12_ncqaw")
@@ -550,7 +550,7 @@ autowrap_mode = 3
 width = 400.0
 
 [node name="BonusCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte1/CorpsCarte" unique_id=1974412722]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0.01356542, -0.84824395, 0.41296622)
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0.01356554, -0.8482442, 0.0148166325)
 pixel_size = 0.001
 texture_filter = 0
 font = ExtResource("12_ncqaw")
@@ -569,7 +569,7 @@ mesh = SubResource("ArrayMesh_aw23n")
 surface_material_override/0 = SubResource("StandardMaterial3D_qgcx1")
 
 [node name="ArrierePlanDescription" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte2/CorpsCarte" unique_id=925844743]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0, -3.3305993, -0.30784076)
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0, -3.3305993, -0.70599043)
 mesh = SubResource("PlaneMesh_xsp2q")
 
 [node name="DescriptionCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte2/CorpsCarte/ArrierePlanDescription" unique_id=240891622]
@@ -583,7 +583,7 @@ autowrap_mode = 2
 width = 350.0
 
 [node name="TitreCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte2/CorpsCarte" unique_id=983108801]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0, 1.0124931, 0.4806871)
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0, 1.0124934, 0.08253752)
 pixel_size = 0.001
 texture_filter = 2
 font = ExtResource("12_ncqaw")
@@ -592,7 +592,7 @@ autowrap_mode = 3
 width = 400.0
 
 [node name="BonusCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte2/CorpsCarte" unique_id=1980127837]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0.01356542, -0.84824395, 0.41296622)
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0.013565421, -0.84824395, 0.014816634)
 pixel_size = 0.001
 texture_filter = 0
 font = ExtResource("12_ncqaw")
@@ -611,7 +611,7 @@ mesh = SubResource("ArrayMesh_y0xtp")
 surface_material_override/0 = SubResource("StandardMaterial3D_6icoi")
 
 [node name="ArrierePlanDescription" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte3/CorpsCarte" unique_id=636999638]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0, -3.3305993, -0.30784076)
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0, -3.3305993, -0.7059904)
 mesh = SubResource("PlaneMesh_xsp2q")
 
 [node name="DescriptionCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte3/CorpsCarte/ArrierePlanDescription" unique_id=217462396]
@@ -625,7 +625,7 @@ autowrap_mode = 2
 width = 350.0
 
 [node name="TitreCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte3/CorpsCarte" unique_id=88174755]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0, 1.0124931, 0.4806871)
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0, 1.0124931, 0.08253752)
 pixel_size = 0.001
 texture_filter = 2
 font = ExtResource("12_ncqaw")
@@ -634,7 +634,7 @@ autowrap_mode = 3
 width = 400.0
 
 [node name="BonusCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte3/CorpsCarte" unique_id=1529599701]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0.01356542, -0.84824395, 0.41296622)
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0.013565481, -0.84824395, 0.0148166325)
 pixel_size = 0.001
 texture_filter = 0
 font = ExtResource("12_ncqaw")
@@ -653,7 +653,7 @@ mesh = SubResource("ArrayMesh_u7gbx")
 surface_material_override/0 = SubResource("StandardMaterial3D_tkjq4")
 
 [node name="ArrierePlanDescription" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte4/CorpsCarte" unique_id=1339496616]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0, -3.3305993, -0.30784076)
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0, -3.3305993, -0.7059904)
 mesh = SubResource("PlaneMesh_xsp2q")
 
 [node name="DescriptionCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte4/CorpsCarte/ArrierePlanDescription" unique_id=1211564699]
@@ -667,7 +667,7 @@ autowrap_mode = 2
 width = 350.0
 
 [node name="TitreCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte4/CorpsCarte" unique_id=1033289880]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0, 1.0124931, 0.4806871)
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0, 1.0124931, 0.08253752)
 pixel_size = 0.001
 texture_filter = 2
 font = ExtResource("12_ncqaw")
@@ -676,7 +676,7 @@ autowrap_mode = 3
 width = 400.0
 
 [node name="BonusCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte4/CorpsCarte" unique_id=826603039]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0.01356542, -0.84824395, 0.41296622)
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0.01356554, -0.84824395, 0.0148166325)
 pixel_size = 0.001
 texture_filter = 0
 font = ExtResource("12_ncqaw")
@@ -874,19 +874,19 @@ size_flags_vertical = 6
 theme = ExtResource("4_6icoi")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC1/grpChoixCarteCNC1" unique_id=1911883387]
-custom_minimum_size = Vector2(190, 100)
-custom_maximum_size = Vector2(190, 100)
+custom_minimum_size = Vector2(200, 160)
+custom_maximum_size = Vector2(200, 160)
 layout_mode = 2
 texture = SubResource("GradientTexture1D_j486t")
 
 [node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC1/grpChoixCarteCNC1/arrierePlanDescription" unique_id=2012406505]
-custom_minimum_size = Vector2(190, 0)
-custom_maximum_size = Vector2(190, -1)
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -953,14 +953,14 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC2/grpChoixCarteCNC2" unique_id=1488562267]
-custom_minimum_size = Vector2(190, 100)
-custom_maximum_size = Vector2(190, 100)
+custom_minimum_size = Vector2(200, 160)
+custom_maximum_size = Vector2(200, 160)
 layout_mode = 2
 texture = SubResource("GradientTexture1D_j486t")
 
 [node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC2/grpChoixCarteCNC2/arrierePlanDescription" unique_id=1053942142]
-custom_minimum_size = Vector2(190, 0)
-custom_maximum_size = Vector2(190, -1)
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1027,14 +1027,14 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC3/grpChoixCarteCNC3" unique_id=1566526685]
-custom_minimum_size = Vector2(190, 100)
-custom_maximum_size = Vector2(190, 100)
+custom_minimum_size = Vector2(200, 160)
+custom_maximum_size = Vector2(200, 160)
 layout_mode = 2
 texture = SubResource("GradientTexture1D_j486t")
 
 [node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC3/grpChoixCarteCNC3/arrierePlanDescription" unique_id=697869517]
-custom_minimum_size = Vector2(190, 0)
-custom_maximum_size = Vector2(190, -1)
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1153,14 +1153,14 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso1/grpChoixCarteSponso1" unique_id=1557974363]
-custom_minimum_size = Vector2(190, 100)
-custom_maximum_size = Vector2(190, 100)
+custom_minimum_size = Vector2(200, 160)
+custom_maximum_size = Vector2(200, 160)
 layout_mode = 2
 texture = SubResource("GradientTexture1D_j486t")
 
 [node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso1/grpChoixCarteSponso1/arrierePlanDescription" unique_id=520053736]
-custom_minimum_size = Vector2(190, 0)
-custom_maximum_size = Vector2(190, -1)
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1227,14 +1227,14 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso2/grpChoixCarteSponso2" unique_id=1348474428]
-custom_minimum_size = Vector2(190, 100)
-custom_maximum_size = Vector2(190, 100)
+custom_minimum_size = Vector2(200, 160)
+custom_maximum_size = Vector2(200, 160)
 layout_mode = 2
 texture = SubResource("GradientTexture1D_j486t")
 
 [node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso2/grpChoixCarteSponso2/arrierePlanDescription" unique_id=1477508539]
-custom_minimum_size = Vector2(190, 0)
-custom_maximum_size = Vector2(190, -1)
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1296,19 +1296,19 @@ size_flags_vertical = 6
 theme = ExtResource("4_6icoi")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso3/grpChoixCarteSponso3" unique_id=2124622603]
-custom_minimum_size = Vector2(190, 100)
-custom_maximum_size = Vector2(190, 100)
+custom_minimum_size = Vector2(200, 160)
+custom_maximum_size = Vector2(200, 160)
 layout_mode = 2
 texture = SubResource("GradientTexture1D_j486t")
 
 [node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso3/grpChoixCarteSponso3/arrierePlanDescription" unique_id=1128154581]
-custom_minimum_size = Vector2(190, 0)
-custom_maximum_size = Vector2(190, -1)
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
