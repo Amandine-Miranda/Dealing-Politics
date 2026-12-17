@@ -5,7 +5,7 @@ class_name GenerateurCartes
 # Fichiers qui contiennent les noms et les descriptions des cartes :
 # le deck gratuit d'un côté, les boutiques (CNC et Sponsors) de l'autre
 const CHEMIN_CARTES := "res://Modèle/Données/CartesDeck.json"
-const CHEMIN_STORES := "res://Modèle/Données/Store.json"
+const CHEMIN_STORES := "res://Modèle/Données/Stores.json"
 
 # Cartes du deck gratuit, rangées par orientation. On y accède par étapes, comme des tiroirs :
 # donneesCartes["-2"] donne la liste des cartes d'extrême gauche,
@@ -90,7 +90,7 @@ func contientNom(cartes: Array[StructureCarte], nom: String) -> bool:
 func creerCartesStore(organisme: StructureCarte.Organisme, nombre: int) -> Array[StructureCarte]:
 	assert(organisme != StructureCarte.Organisme.AUCUN, "AUCUN n'est pas une boutique")
 	# Le nom de l'organisme dans le JSON est celui de l'enum : CNC → "CNC", SPONSORS → "SPONSORS"
-	# organisme est un numéro (CNC = 1, SPONSORS = 2), mais dans StoreTest.json
+	# organisme est un numéro (CNC = 1, SPONSORS = 2), mais dans Stores.json
 	# les boutiques sont rangées sous leur nom : "CNC" et "SPONSORS".
 	# find_key transforme le numéro en nom : 1 donne "CNC", 2 donne "SPONSORS".
 	var nomStore: String = StructureCarte.Organisme.find_key(organisme)
