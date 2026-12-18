@@ -10,8 +10,11 @@ Au terme des 10 tours, un verdict évalue la cohérence éditoriale, la part d'a
 
 ## Aperçu
 
-<!-- TODO : Remplacer par des captures d'écran du jeu -->
-![Capture d'écran](screenshots/screenshot1.png)
+![Menu principal](screenshots/menu.jpeg)
+![Tutoriel](screenshots/tutoriel.jpeg)
+![Début de la partie](screenshots/debut-partie.jpeg)
+![Boutique](screenshots/boutique.jpeg)
+![Fin de partie](screenshots/fin.jpeg)
 
 ## Téléchargement
 
