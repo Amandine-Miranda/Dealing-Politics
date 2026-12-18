@@ -29,7 +29,7 @@ Des exécutables précompilés sont disponibles directement dans le dépôt :
 1. Téléchargez le fichier [`releases/linux/dealing-politics.x86_64`](releases/linux/dealing-politics.x86_64).
 2. Rendez le fichier exécutable puis lancez-le :
    ```bash
-   chmod +x dealing-politics.x86_64
+   chmod u+x dealing-politics.x86_64
    ./dealing-politics.x86_64
    ```
 
