@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://0ncojyy3dpq1" path="res://assets/CartesVariantes/EpiqueNeutre.png" id="17_5q2qw"]
 [ext_resource type="Texture2D" uid="uid://5fyhp8jnf8o3" path="res://assets/FondBoutonOFF2.png" id="17_6chti"]
 [ext_resource type="Texture2D" uid="uid://blynjvbekoelt" path="res://assets/ScalableBorderLowerOpacity.png" id="17_d3htv"]
+[ext_resource type="Script" uid="uid://c4p0svni8ie81" path="res://Vue/openRèglesMenuButton.gd" id="17_tkjq4"]
 [ext_resource type="Script" uid="uid://dd64jw51yepru" path="res://Vue/fenetre_boutique.gd" id="18_6icoi"]
 [ext_resource type="Texture2D" uid="uid://c68oh6huc7ivj" path="res://assets/checkbox_checked.png" id="18_qgcx1"]
 [ext_resource type="Script" uid="uid://chhkoyfecgxy3" path="res://Vue/closePopUpMenuButton.gd" id="19_6icoi"]
@@ -208,16 +209,6 @@ colors = PackedColorArray(1, 1, 1, 0.33, 1, 1, 1, 0.33)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_j486t"]
 gradient = SubResource("Gradient_x73yu")
-
-[sub_resource type="GDScript" id="GDScript_6icoi"]
-script/source = "extends Button
-
-func _ready():
-	self.pressed.connect(_button_pressed)
-
-func _button_pressed():
-	$\"../popupRègles\".visible = true
-"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qgcx1"]
 bg_color = Color(0.09985284, 0.106126174, 0.14733289, 0.46600002)
@@ -1432,7 +1423,7 @@ theme = ExtResource("4_6icoi")
 text = "Règles
 "
 flat = true
-script = SubResource("GDScript_6icoi")
+script = ExtResource("17_tkjq4")
 
 [node name="popupBacklash" type="Panel" parent="." unique_id=2143464535]
 visible = false
@@ -1582,8 +1573,8 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -403.0
 offset_top = -258.0
-offset_right = 403.0
-offset_bottom = 242.0
+offset_right = 413.0
+offset_bottom = 174.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 72
