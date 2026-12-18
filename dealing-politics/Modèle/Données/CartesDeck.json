@@ -7,12 +7,12 @@
 		"Les boutiques (CNC, SPONSORS) sont dans un autre fichier : Stores.json."
 	],
 	"-2": [
-		{"nom": "Live Twitch pour Mélenchon", "description": "Live Twitch : tu appelles à un partage des richesses pour tous, d'après le programme de Jean-Luc Mélenchon (LFI), et tu en débats avec tes viewers.\n\nRisque de backlash : tout le monde ne suivra pas."},
-		{"nom": "Vidéo pour une VIe République", "description": "Vidéo YouTube face caméra : tu défends l'idée de Jean-Luc Mélenchon (LFI) de changer de République pour redonner le pouvoir aux citoyens.\n\nAttention au retour de bâton auprès des modérés."},
-		{"nom": "Stream anticapitaliste", "description": "Stream Twitch : tu montres les profits de TotalEnergies et tu défends l'idée de Nathalie Arthaud (LO) qu'ils reviennent aux travailleurs.\n\nÇa peut faire polémique chez tes viewers."},
-		{"nom": "Thread contre les licenciements", "description": "Thread sur X avec des témoignages de salariés licenciés : avec l'appui de Nathalie Arthaud (LO), tu demandes l'interdiction des licenciements.\n\nUne partie de ton public risque de te tourner le dos."},
-		{"nom": "Qui possède les médias ?", "description": "Vidéo YouTube avec la liste des milliardaires qui possèdent les grands médias : tu demandes d'abolir ce système qui nuit à la liberté d'expression.\n\nCe genre de sujet peut provoquer un tollé."},
-		{"nom": "TikTok pour bloquer les prix", "description": "TikTok de 30 secondes, ticket de caisse en main : tu réclames le blocage des prix de ce qu'on achète pour vivre : la France à Macron est trop chère !\n\nRisque de bad buzz si ton public se braque."}
+		{"nom": "Live Twitch pour Mélenchon", "description": "Live Twitch : tu appelles à un partage des richesses pour tous, d'après le programme de Jean-Luc Mélenchon (LFI), et tu en débats avec tes viewers.;Risque de backlash : tout le monde ne suivra pas."},
+		{"nom": "Vidéo pour une VIe République", "description": "Vidéo YouTube face caméra : tu défends l'idée de Jean-Luc Mélenchon (LFI) de changer de République pour redonner le pouvoir aux citoyens.;Attention au retour de bâton auprès des modérés."},
+		{"nom": "Stream anticapitaliste", "description": "Stream Twitch : tu montres les profits de TotalEnergies et tu défends l'idée de Nathalie Arthaud (LO) qu'ils reviennent aux travailleurs.;Ça peut faire polémique chez tes viewers."},
+		{"nom": "Thread contre les licenciements", "description": "Thread sur X avec des témoignages de salariés licenciés : avec l'appui de Nathalie Arthaud (LO), tu demandes l'interdiction des licenciements.;Une partie de ton public risque de te tourner le dos."},
+		{"nom": "Qui possède les médias ?", "description": "Vidéo YouTube avec la liste des milliardaires qui possèdent les grands médias : tu demandes d'abolir ce système qui nuit à la liberté d'expression.;Ce genre de sujet peut provoquer un tollé."},
+		{"nom": "TikTok pour bloquer les prix", "description": "TikTok de 30 secondes, ticket de caisse en main : tu réclames le blocage des prix de ce qu'on achète pour vivre : la France à Macron est trop chère !;Risque de bad buzz si ton public se braque."}
 	],
 	"-1": [
 		{"nom": "Vidéo pour Glucksmann", "description": "Vidéo YouTube face caméra : tu défends Raphaël Glucksmann, une gauche pro-européenne qui veut de meilleurs salaires et une industrie plus verte."},
@@ -39,11 +39,11 @@
 		{"nom": "Podcast sur l'entrepreneuriat", "description": "Épisode long dans le podcast de Matthieu Stefani : tu racontes ton parcours pour défendre le mérite et la création d'entreprise."}
 	],
 	"2": [
-		{"nom": "Live pour Marine Le Pen", "description": "Live YouTube où tu réponds aux commentaires en direct : tu soutiens Marine Le Pen (RN), pour toi la priorité est aux Français pour l'emploi et le logement.\n\nPrise de position clivante : risque de polémique."},
-		{"nom": "Pouvoir d'achat version RN", "description": "Vidéo courte, facture d'énergie à l'écran : tu soutiens les mesures du RN pour faire baisser le prix de l'énergie et du carburant.\n\nTes viewers modérés pourraient te le faire payer."},
-		{"nom": "Vidéo sur la remigration", "description": "Vidéo YouTube face caméra : tu défends l'idée d'Éric Zemmour (Reconquête) d'un ministère de la Remigration pour faire repartir des étrangers.\n\nPas sûr que tout le monde applaudisse : bad buzz possible."},
-		{"nom": "La France d'abord en live", "description": "Live YouTube avec le drapeau français derrière toi : tu défends Reconquête : les lois françaises passent avant les règles de l'Union européenne.\n\nRisque de backlash chez les viewers modérés."},
-		{"nom": "Thread pour moins de fonctionnaires", "description": "Thread sur X sur le nombre de fonctionnaires : tu en veux moins, sauf dans les secteurs de la police, de l'armée et de la justice.\n\nÇa peut mal passer : le retour de bâton guette."},
-		{"nom": "Mème identitaire", "description": "Mème sur X et TikTok : tu publies une image de film légendée « c'était mieux avant », nostalgique de la France d'hier, sans te dire militant.\n\nSujet sensible : des viewers risquent de se désabonner."}
+		{"nom": "Live pour Marine Le Pen", "description": "Live YouTube où tu réponds aux commentaires en direct : tu soutiens Marine Le Pen (RN), pour toi la priorité est aux Français pour l'emploi et le logement.;Prise de position clivante : risque de polémique."},
+		{"nom": "Pouvoir d'achat version RN", "description": "Vidéo courte, facture d'énergie à l'écran : tu soutiens les mesures du RN pour faire baisser le prix de l'énergie et du carburant.;Tes viewers modérés pourraient te le faire payer."},
+		{"nom": "Vidéo sur la remigration", "description": "Vidéo YouTube face caméra : tu défends l'idée d'Éric Zemmour (Reconquête) d'un ministère de la Remigration pour faire repartir des étrangers.;Pas sûr que tout le monde applaudisse : bad buzz possible."},
+		{"nom": "La France d'abord en live", "description": "Live YouTube avec le drapeau français derrière toi : tu défends Reconquête : les lois françaises passent avant les règles de l'Union européenne.;Risque de backlash chez les viewers modérés."},
+		{"nom": "Thread pour moins de fonctionnaires", "description": "Thread sur X sur le nombre de fonctionnaires : tu en veux moins, sauf dans les secteurs de la police, de l'armée et de la justice.;Ça peut mal passer : le retour de bâton guette."},
+		{"nom": "Mème identitaire", "description": "Mème sur X et TikTok : tu publies une image de film légendée « c'était mieux avant », nostalgique de la France d'hier, sans te dire militant.;Sujet sensible : des viewers risquent de se désabonner."}
 	]
 }

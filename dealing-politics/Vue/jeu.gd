@@ -235,21 +235,21 @@ func _on_btn_reserver_carte_button_up() -> void:
 	margesBox.theme = THEME
 	margesBox.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	margesBox.add_theme_constant_override("margin_top", 45)
-	margesBox.add_theme_constant_override("margin_bottom", 65)
+	margesBox.add_theme_constant_override("margin_bottom", 45)
 	margesBox.add_theme_constant_override("margin_left", 20)
 	margesBox.add_theme_constant_override("margin_right", 20)
 
 	var boxLabels := VBoxContainer.new()
-	boxLabels.add_theme_constant_override("separation", 30)
+	boxLabels.add_theme_constant_override("separation", 10)
 
-	var labelTitre := _creer_label(_texte_label3d(CHEMIN_CARTES_3D + numCarte + "/CorpsCarte/TitreCarte"), 48)
-	var labelDescription := _creer_label(_texte_label3d(CHEMIN_CARTES_3D + numCarte + "/CorpsCarte/ArrierePlanDescription/DescriptionCarte"), 28)
-	var labelBacklash := _creer_label(_texte_label3d(CHEMIN_CARTES_3D + numCarte + "/CorpsCarte/BacklashCarte"), 34)
+	var labelTitre := _creer_label(_texte_label3d(CHEMIN_CARTES_3D + numCarte + "/CorpsCarte/TitreCarte"), 38)
+	var labelDescription := _creer_label(_texte_label3d(CHEMIN_CARTES_3D + numCarte + "/CorpsCarte/ArrierePlanDescription/DescriptionCarte"), 26)
+	var labelBacklash := _creer_label(_texte_label3d(CHEMIN_CARTES_3D + numCarte + "/CorpsCarte/BacklashCarte"), 28)
 
 	var arrierePlanDescription: TextureRect = TextureRect.new()
 	
-	arrierePlanDescription.custom_minimum_size = Vector2(TAILLE_CARTE.x - 60, 150)
-	arrierePlanDescription.custom_maximum_size = Vector2(TAILLE_CARTE.x - 60, 150)
+	arrierePlanDescription.custom_minimum_size = Vector2(TAILLE_CARTE.x - 60, 250)
+	arrierePlanDescription.custom_maximum_size = Vector2(TAILLE_CARTE.x - 60, 250)
 	arrierePlanDescription.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	
 	arrierePlanDescription.texture = make_transparent_white_texture()
@@ -407,6 +407,9 @@ func reinitialiserCartes() -> void:
 	
 	# Dernier tour joué : le contrôleur n'a plus de main à donner
 	if controleur.partieEstTerminee():
+		# Si une alerte de backlash est ouverte, on attend que le joueur la ferme
+		while popup_backlash.visible:
+			await popup_backlash.visibility_changed
 		_on_partie_terminee()
 		return
 	
@@ -458,8 +461,10 @@ func _afficher_carte(i: int) -> void:
 	var corpsCarte: MeshInstance3D = get_node_or_null(chemin + "/CorpsCarte")
 
 	if lblTitre: lblTitre.text = carteModele.nom if carteModele else ""
-	if lblDescription: lblDescription.text = carteModele.description if carteModele else ""
-	if lblBacklash: lblBacklash.text = ""
+	var descriptionBacklashCarte = carteModele.description.split(";")
+	if lblDescription: lblDescription.text = descriptionBacklashCarte.get(0) if carteModele else ""
+	if(descriptionBacklashCarte.size() == 2):
+		if lblBacklash: lblBacklash.text = descriptionBacklashCarte.get(1) if carteModele else ""
 	if corpsCarte:
 		var materiau := corpsCarte.get_surface_override_material(0)
 		if materiau is BaseMaterial3D:
@@ -531,8 +536,10 @@ func _afficher_offre(organisme: int, n: int, offre: StructureCarte) -> void:
 		btn.disabled = offre == null or not controleur.storeDisponible(organisme)
 		btn.texture_normal = _texture_carte(offre) if offre else null
 	if lblTitre: lblTitre.text = offre.nom if offre else ""
-	if lblDescription: lblDescription.text = offre.description if offre else ""
-	if lblBacklash: lblBacklash.text = ""
+	var descriptionBacklashCarte = offre.description.split(";")
+	if lblDescription: lblDescription.text = descriptionBacklashCarte.get(0) if offre else ""
+	if(descriptionBacklashCarte.size() == 2):
+		if lblBacklash: lblBacklash.text = descriptionBacklashCarte.get(1) if offre else ""
 
 
 # Le joueur choisit une offre : le contrôleur la joue et termine le tour, comme pour une carte de la main
@@ -553,6 +560,8 @@ func _on_offre_boutique(organisme: int, indice: int) -> void:
 	carteSelectionnee = null
 	_mettre_a_jour_stats()
 	reinitialiserCartes()
+	
+	lbl_nb_tours.text = "Nombre de tours restants avant la présidentielle : %d" % (11 - controleur.obtenirNumeroTour())
 
 
 # Ferme la fenêtre si elle est ouverte et oublie les offres affichées
@@ -579,5 +588,10 @@ func _jouer_et_alerter(carte: StructureCarte) -> void:
 	controleur.jouerCarte(carte)
 	if controleur.obtenirNbBacklashs() > backlashsAvant:
 		var perdus := controleur.obtenirFollowersPerdus() - perdusAvant
-		lbl_description_backlash.text = "La carte que tu viens de jouer a causé un sérieux backlash...\nTu perds %d followers." % perdus
+		var texte := "La carte que tu viens de jouer a causé un sérieux backlash..."
+		if perdus > 0:
+			texte += "\nTu perds %d followers." % perdus
+		else:
+			texte += "\nTu n'as perdu aucun follower, mais ce backlash compte quand même..."
+		lbl_description_backlash.text = texte
 		popup_backlash.visible = true
