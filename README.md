@@ -48,6 +48,26 @@ Des exécutables précompilés sont disponibles directement dans le dépôt :
 - **Données** : JSON
 - **Gestion de versions** : Git (hébergé sur GitLab Unistra)
 
+### Tests
+
+Les tests se trouvent sur la branche `Tests`. 
+
+Pour les exécuter :
+1. Téléchargez le code source : 
+    ```bash
+    git clone https://git.unistra.fr/placeholders/t3.git
+    ```
+1. Déplacez vous dans le dossier créé et Basculez sur la branche `Tests` :
+   ```bash
+   cd t3
+   git switch Tests
+   ```
+3. Ouvrez le projet avec Godot Engine et lancez la suite de tests : 
+    - Ouvrez le test souhaité dans le dossier `Tests/` ayant l'extension `.gd` 
+    - Appuyez sur `F6` pour le lancer
+
+Le résultat du test et les éventuelles erreurs seront dans la *console Godot*
+
 ## Licence
 
 Ce projet est sous licence MIT, voir le fichier [LICENSE](LICENSE).
