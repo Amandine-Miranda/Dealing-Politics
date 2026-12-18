@@ -112,3 +112,27 @@ func chargerStores() -> void:
 func creerCartesStore(organisme: StructureCarte.Organisme, nombre: int) -> Array[StructureCarte]:
 	assert(organisme != StructureCarte.Organisme.AUCUN, "AUCUN n'est pas une boutique")
 	return tirerSansRemise(cartesStores[organisme], nombre, Equilibrage.POIDS_RARETE_STORE, organisme)
+
+
+func piocherCarteLegendaireMenu() -> StructureCarte:
+	var orientations := [-1, 1]
+
+	var orientation: int = orientations[
+		generateurAleatoire.randi_range(0, orientations.size() - 1)
+	]
+
+	var cartes: Array = cartesParOrientation[orientation + 2]
+
+	if cartes.is_empty():
+		push_warning("Aucune carte disponible pour cette orientation.")
+		return null
+
+	var indice := generateurAleatoire.randi_range(0, cartes.size() - 1)
+	var entree: Dictionary = cartes[indice]
+
+	return StructureCarte.new(
+		entree["nom"],
+		entree["description"],
+		orientation,
+		StructureCarte.Rarete.LEGENDAIRE
+	)

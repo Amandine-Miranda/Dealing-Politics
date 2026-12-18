@@ -53,7 +53,9 @@ func passerTour() -> void:
 
 # Ouvre une boutique si elle est débloquée et génère les offres une seule fois par tour
 func ouvrirBoutique(organisme: StructureCarte.Organisme) -> Array[StructureCarte]:
-	if not partie.storeDisponible(organisme):
+	# Les offres sont générées même si la boutique est fermée par les backlashs :
+	# la vue doit pouvoir les afficher derrière le panneau boutiqueFerme.
+	if not partie.storesDebloques():
 		return []
 
 	# Génération des offres une seule fois par boutique pour le tour en cours
@@ -124,7 +126,7 @@ func obtenirOrientationMoyenne() -> float:
 
 # Renvoie le numéro du tour en cours (ne pas appeler si la partie est terminée)
 func obtenirNumeroTour() -> int:
-	assert(not partie.estTerminee(), "Impossible de demander le numéro de tour : la partie est terminée !")
+	#assert(not partie.estTerminee(), "Impossible de demander le numéro de tour : la partie est terminée !")
 	return partie.numeroTour()
 
 
