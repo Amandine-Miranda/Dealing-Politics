@@ -1,0 +1,49 @@
+{
+	"#commentaire": [
+		"Cartes du jeu => lu par GenerateurCartes.gd (lireJson). Un JSON ne peut pas contenir de commentaires, donc cette clé \"#commentaire\" sert à expliquer le fichier.",
+		"Les cartes sont rangées par orientation : \"-2\" extrême gauche, \"-1\" gauche, \"0\" neutre, \"1\" droite, \"2\" extrême droite.",
+		"Les clés sont des textes (\"-2\", \"-1\"...) car une clé JSON est toujours un texte : le code les convertit en numéro d'orientation.",
+		"Une carte = un nom + une description. La rareté est tirée par le générateur, et les followers sont calculés ensuite par la Partie.",
+		"Les boutiques (CNC, SPONSORS) sont dans un autre fichier : Stores.json."
+	],
+	"-2": [
+		{"nom": "Live Twitch pour Mélenchon", "description": "Live Twitch : tu appelles à un partage des richesses pour tous, d'après le programme de Jean-Luc Mélenchon (LFI), et tu en débats avec tes viewers.\n\nRisque de backlash : tout le monde ne suivra pas."},
+		{"nom": "Vidéo pour une VIe République", "description": "Vidéo YouTube face caméra : tu défends l'idée de Jean-Luc Mélenchon (LFI) de changer de République pour redonner le pouvoir aux citoyens.\n\nAttention au retour de bâton auprès des modérés."},
+		{"nom": "Stream anticapitaliste", "description": "Stream Twitch : tu montres les profits de TotalEnergies et tu défends l'idée de Nathalie Arthaud (LO) qu'ils reviennent aux travailleurs.\n\nÇa peut faire polémique chez tes viewers."},
+		{"nom": "Thread contre les licenciements", "description": "Thread sur X avec des témoignages de salariés licenciés : avec l'appui de Nathalie Arthaud (LO), tu demandes l'interdiction des licenciements.\n\nUne partie de ton public risque de te tourner le dos."},
+		{"nom": "Qui possède les médias ?", "description": "Vidéo YouTube avec la liste des milliardaires qui possèdent les grands médias : tu demandes d'abolir ce système qui nuit à la liberté d'expression.\n\nCe genre de sujet peut provoquer un tollé."},
+		{"nom": "TikTok pour bloquer les prix", "description": "TikTok de 30 secondes, ticket de caisse en main : tu réclames le blocage des prix de ce qu'on achète pour vivre : la France à Macron est trop chère !\n\nRisque de bad buzz si ton public se braque."}
+	],
+	"-1": [
+		{"nom": "Vidéo pour Glucksmann", "description": "Vidéo YouTube face caméra : tu défends Raphaël Glucksmann, une gauche pro-européenne qui veut de meilleurs salaires et une industrie plus verte."},
+		{"nom": "La taxe Zucman expliquée", "description": "Vidéo pédagogique avec dessins et schémas : tu expliques pourquoi les très grosses fortunes devraient payer plus d'impôts (taxe Zucman)."},
+		{"nom": "Invité sur Backseat", "description": "Invité en direct sur Backseat, le talk-show Twitch de Jean Massiet : tu réclames plus de financements pour l'école et l'hôpital publics."},
+		{"nom": "Interview sur Blast", "description": "Interview sur Blast, média indépendant : tu plaides, dans la ligne de Marine Tondelier (Les Écologistes), pour que l'écologie guide les décisions."},
+		{"nom": "Live sur les fins de mois", "description": "Live Twitch en réponse au tchat : tu racontes les fins de mois difficiles et tu réclames des salaires plus justes."},
+		{"nom": "Soirée pour unir la gauche", "description": "Soirée Twitch avec des invités : tu supplies les partis de gauche (PS, LFI, Écologistes) de s'unir pour 2027."}
+	],
+	"0": [
+		{"nom": "Actu expliquée sans parti pris", "description": "Vidéo courte avec sources à l'écran : à la manière de HugoDécrypte, tu expliques l'actualité sans prendre parti."},
+		{"nom": "Deux interviews, deux camps", "description": "Deux interviews sur ta chaîne avec les mêmes questions : Raphaël Glucksmann puis Bruno Retailleau, dans la même semaine."},
+		{"nom": "Fact-check en 60 secondes", "description": "Vidéo de 60 secondes : tu débunkes une déclaration d'un candidat en vérifiant les faits et les sources, quel que soit son camp."},
+		{"nom": "Débat live tous bords", "description": "Live à plusieurs avec des créateurs de tous bords sur les retraites et l'immigration : tu animes, tu laisses chacun répondre et tu ne tranches pas."},
+		{"nom": "Sur le canapé de Sam Zirah", "description": "Interview détendue sur le canapé de Sam Zirah, où des élus de tous les camps sont passés : entre politique et vie perso."},
+		{"nom": "Questions-réponses du tchat", "description": "Live Twitch : tu réponds aux questions de ton tchat sur la présidentielle en exposant les arguments de chaque camp."}
+	],
+	"1": [
+		{"nom": "Vidéo pour Retailleau", "description": "Vidéo YouTube élaborée : tu soutiens Bruno Retailleau (LR) et tu réclames plus d'autorité de l'État et des frontières mieux contrôlées."},
+		{"nom": "Devenir propriétaire", "description": "Vidéo soignée : tu défends l'idée de Bruno Retailleau, pour toi chaque Français devrait avoir la possibilité de devenir propriétaire."},
+		{"nom": "Thread pour moins d'impôts", "description": "Thread structuré sur X, avec graphiques : tu défends David Lisnard : moins d'impôts et de paperasse, plus de liberté pour les entreprises."},
+		{"nom": "Interview radio sur la sécurité", "description": "Interview radio : tu demandes plus de fermeté contre la délinquance et plus de moyens pour la police."},
+		{"nom": "Vidéo pour Édouard Philippe", "description": "Vidéo argumentée avec des exemples : tu défends Édouard Philippe (Horizons), une droite modérée, pro-européenne mais ferme sur la sécurité."},
+		{"nom": "Podcast sur l'entrepreneuriat", "description": "Épisode long dans le podcast de Matthieu Stefani : tu racontes ton parcours pour défendre le mérite et la création d'entreprise."}
+	],
+	"2": [
+		{"nom": "Live pour Marine Le Pen", "description": "Live YouTube où tu réponds aux commentaires en direct : tu soutiens Marine Le Pen (RN), pour toi la priorité est aux Français pour l'emploi et le logement.\n\nPrise de position clivante : risque de polémique."},
+		{"nom": "Pouvoir d'achat version RN", "description": "Vidéo courte, facture d'énergie à l'écran : tu soutiens les mesures du RN pour faire baisser le prix de l'énergie et du carburant.\n\nTes viewers modérés pourraient te le faire payer."},
+		{"nom": "Vidéo sur la remigration", "description": "Vidéo YouTube face caméra : tu défends l'idée d'Éric Zemmour (Reconquête) d'un ministère de la Remigration pour faire repartir des étrangers.\n\nPas sûr que tout le monde applaudisse : bad buzz possible."},
+		{"nom": "La France d'abord en live", "description": "Live YouTube avec le drapeau français derrière toi : tu défends Reconquête : les lois françaises passent avant les règles de l'Union européenne.\n\nRisque de backlash chez les viewers modérés."},
+		{"nom": "Thread pour moins de fonctionnaires", "description": "Thread sur X sur le nombre de fonctionnaires : tu en veux moins, sauf dans les secteurs de la police, de l'armée et de la justice.\n\nÇa peut mal passer : le retour de bâton guette."},
+		{"nom": "Mème identitaire", "description": "Mème sur X et TikTok : tu publies une image de film légendée « c'était mieux avant », nostalgique de la France d'hier, sans te dire militant.\n\nSujet sensible : des viewers risquent de se désabonner."}
+	]
+}

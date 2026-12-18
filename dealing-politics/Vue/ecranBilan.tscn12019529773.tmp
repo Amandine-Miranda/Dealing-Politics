@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://ck2efxgcpulhn"]
+
+[ext_resource type="VideoStream" uid="uid://bs3t8pp67xung" path="res://assets/bg.ogv" id="1_pqndj"]
+[ext_resource type="Script" uid="uid://c1ltr3hbn3c5q" path="res://Vue/ecranBilan.gd" id="1_qeouk"]
+[ext_resource type="Theme" uid="uid://blsmcnreqm7dd" path="res://assets/new_theme.res" id="2_xmokh"]
+
+[node name="EcranBilan" type="Control" unique_id=782034643]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qeouk")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1307890845]
+z_index = -999
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("1_pqndj")
+autoplay = true
+expand = true
+loop = true
+
+[node name="grpBilan" type="VBoxContainer" parent="." unique_id=1907814751]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -296.0
+offset_top = -93.0
+offset_right = 296.0
+offset_bottom = 93.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+
+[node name="lblTitreBilan" type="Label" parent="grpBilan" unique_id=496101777]
+layout_mode = 2
+theme = ExtResource("2_xmokh")
+theme_override_font_sizes/font_size = 54
+text = "Fin de la présidentielle 2027 !
+Résultat des votes :"
+horizontal_alignment = 1
+
+[node name="grpBilan" type="VBoxContainer" parent="grpBilan" unique_id=1641546453]
+layout_mode = 2
+
+[node name="lblVerdict" type="Label" parent="grpBilan/grpBilan" unique_id=451679519]
+layout_mode = 2
+theme = ExtResource("2_xmokh")
+theme_override_font_sizes/font_size = 36

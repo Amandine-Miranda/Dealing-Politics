@@ -9,15 +9,16 @@
 [ext_resource type="Texture2D" uid="uid://crhjr2a0k6pwk" path="res://assets/iconeCaddie.png" id="6_dvuey"]
 [ext_resource type="Texture2D" uid="uid://byis40x1eoopg" path="res://assets/JaugePolitique.png" id="7_rcu3v"]
 [ext_resource type="Texture2D" uid="uid://rl0yxuoqf33p" path="res://assets/CurseurJauge.png" id="8_6chti"]
-[ext_resource type="Script" uid="uid://c2hdmicpccx0x" path="res://Vue/carteMenu.gd" id="10_2klve"]
 [ext_resource type="Script" uid="uid://dvmy26iqrrgfv" path="res://Vue/corps_carte.gd" id="12_6chti"]
 [ext_resource type="FontFile" uid="uid://lldqqhws61ou" path="res://assets/GenericMobileSystemNuevo.ttf" id="12_ncqaw"]
 [ext_resource type="Texture2D" uid="uid://cw0c3uk3t8jo" path="res://assets/FondBoutonON2.png" id="16_rcu3v"]
-[ext_resource type="Script" uid="uid://chhkoyfecgxy3" path="res://Vue/closePopUpMenuButton.gd" id="17_5q2qw"]
+[ext_resource type="Texture2D" uid="uid://cmq1c5hf0fmhu" path="res://assets/iconeCadenas.png" id="16_x73yu"]
+[ext_resource type="Texture2D" uid="uid://0ncojyy3dpq1" path="res://assets/CartesVariantes/EpiqueNeutre.png" id="17_5q2qw"]
 [ext_resource type="Texture2D" uid="uid://5fyhp8jnf8o3" path="res://assets/FondBoutonOFF2.png" id="17_6chti"]
 [ext_resource type="Texture2D" uid="uid://blynjvbekoelt" path="res://assets/ScalableBorderLowerOpacity.png" id="17_d3htv"]
 [ext_resource type="Script" uid="uid://dd64jw51yepru" path="res://Vue/fenetre_boutique.gd" id="18_6icoi"]
-[ext_resource type="Script" uid="uid://brpygd4eyt2hj" path="res://Vue/openRèglesMenuButton.gd" id="18_qgcx1"]
+[ext_resource type="Texture2D" uid="uid://c68oh6huc7ivj" path="res://assets/checkbox_checked.png" id="18_qgcx1"]
+[ext_resource type="Script" uid="uid://chhkoyfecgxy3" path="res://Vue/closePopUpMenuButton.gd" id="19_6icoi"]
 
 [sub_resource type="Gradient" id="Gradient_incv7"]
 offsets = PackedFloat32Array(0.12033195, 0.5560166, 1)
@@ -208,13 +209,18 @@ colors = PackedColorArray(1, 1, 1, 0.33, 1, 1, 1, 0.33)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_j486t"]
 gradient = SubResource("Gradient_x73yu")
 
-[sub_resource type="Gradient" id="Gradient_5q2qw"]
-offsets = PackedFloat32Array(0)
-colors = PackedColorArray(0.43137255, 0.43137255, 0.43137255, 1)
+[sub_resource type="GDScript" id="GDScript_6icoi"]
+script/source = "extends Button
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_j1wmt"]
-gradient = SubResource("Gradient_5q2qw")
-fill_from = Vector2(1.235, 0)
+func _ready():
+	self.pressed.connect(_button_pressed)
+
+func _button_pressed():
+	$\"../popupRègles\".visible = true
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qgcx1"]
+bg_color = Color(0.09985284, 0.106126174, 0.14733289, 0.46600002)
 
 [node name="nodeJeu" type="Control" unique_id=1790339709]
 texture_filter = 1
@@ -413,7 +419,7 @@ patch_margin_right = 30
 patch_margin_bottom = 30
 
 [node name="btnStore" type="Button" parent="fenetreJeu/sideBarStatsBoutique/contourSideBar/fondSideBar/contourStore" unique_id=1676652820]
-z_index = 2
+z_index = 100
 texture_filter = 1
 custom_minimum_size = Vector2(300, 215)
 custom_maximum_size = Vector2(300, 215)
@@ -440,6 +446,17 @@ vertical_icon_alignment = 0
 layout_mode = 2
 size_flags_horizontal = 3
 
+[node name="nbToursMargeBox" type="MarginContainer" parent="fenetreJeu/jeuPrincipal" unique_id=407066818]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="lblNbTours" type="Label" parent="fenetreJeu/jeuPrincipal/nbToursMargeBox" unique_id=1514244427]
+layout_mode = 2
+theme = ExtResource("4_6icoi")
+theme_override_font_sizes/font_size = 48
+text = "Nombre de tours restants avant la présidentielle : 10"
+horizontal_alignment = 1
+
 [node name="jaugePolitiqueMargeBox" type="MarginContainer" parent="fenetreJeu/jeuPrincipal" unique_id=1218181836]
 layout_mode = 2
 theme_override_constants/margin_top = 30
@@ -462,7 +479,7 @@ stretch_mode = 2
 
 [node name="cartesMargeBox" type="MarginContainer" parent="fenetreJeu/jeuPrincipal" unique_id=954681650]
 layout_mode = 2
-theme_override_constants/margin_top = 100
+theme_override_constants/margin_top = 20
 
 [node name="cartesBox" type="HBoxContainer" parent="fenetreJeu/jeuPrincipal/cartesMargeBox" unique_id=1730153567]
 custom_maximum_size = Vector2(1500, 650)
@@ -530,7 +547,6 @@ shadow_enabled = true
 
 [node name="Carte1" type="Node3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes" unique_id=116463727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0, 0)
-script = ExtResource("10_2klve")
 
 [node name="CorpsCarte" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte1" unique_id=605948408]
 transform = Transform3D(0.33045337, 0, 0, 0, 0.2420667, 0, 0, 0, 0.049167033, -0.00999999, 0.803, 0)
@@ -539,7 +555,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_j486t")
 script = ExtResource("12_6chti")
 
 [node name="ArrierePlanDescription" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte1/CorpsCarte" unique_id=1596670514]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0, -3.3305993, -0.30784076)
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0, -3.3305993, -0.7059904)
 mesh = SubResource("PlaneMesh_xsp2q")
 
 [node name="DescriptionCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte1/CorpsCarte/ArrierePlanDescription" unique_id=425973384]
@@ -553,14 +569,16 @@ autowrap_mode = 2
 width = 350.0
 
 [node name="TitreCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte1/CorpsCarte" unique_id=467398789]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0, 1.0124931, 0.4806871)
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0, 1.0124929, 0.08253752)
 pixel_size = 0.001
 texture_filter = 2
 font = ExtResource("12_ncqaw")
 font_size = 56
+autowrap_mode = 3
+width = 400.0
 
-[node name="BonusCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte1/CorpsCarte" unique_id=1974412722]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0.01356542, -0.84824395, 0.41296622)
+[node name="BacklashCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte1/CorpsCarte" unique_id=1974412722]
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0.01356554, -0.8482442, 0.0148166325)
 pixel_size = 0.001
 texture_filter = 0
 font = ExtResource("12_ncqaw")
@@ -568,7 +586,6 @@ font_size = 42
 
 [node name="Carte2" type="Node3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes" unique_id=486081437]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.285, 0, 0)
-script = ExtResource("10_2klve")
 
 [node name="CorpsCarte" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte2" unique_id=159122212]
 transform = Transform3D(0.33045337, 0, 0, 0, 0.2420667, 0, 0, 0, 0.049167033, 0.011567712, 0.7980108, 0.002530396)
@@ -576,7 +593,7 @@ mesh = SubResource("ArrayMesh_aw23n")
 surface_material_override/0 = SubResource("StandardMaterial3D_qgcx1")
 
 [node name="ArrierePlanDescription" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte2/CorpsCarte" unique_id=925844743]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0, -3.3305993, -0.30784076)
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0, -3.3305993, -0.70599043)
 mesh = SubResource("PlaneMesh_xsp2q")
 
 [node name="DescriptionCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte2/CorpsCarte/ArrierePlanDescription" unique_id=240891622]
@@ -590,14 +607,16 @@ autowrap_mode = 2
 width = 350.0
 
 [node name="TitreCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte2/CorpsCarte" unique_id=983108801]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0, 1.0124931, 0.4806871)
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0, 1.0124934, 0.08253752)
 pixel_size = 0.001
 texture_filter = 2
 font = ExtResource("12_ncqaw")
 font_size = 56
+autowrap_mode = 3
+width = 400.0
 
-[node name="BonusCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte2/CorpsCarte" unique_id=1980127837]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0.01356542, -0.84824395, 0.41296622)
+[node name="BacklashCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte2/CorpsCarte" unique_id=1980127837]
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0.013565421, -0.84824395, 0.014816634)
 pixel_size = 0.001
 texture_filter = 0
 font = ExtResource("12_ncqaw")
@@ -605,7 +624,6 @@ font_size = 42
 
 [node name="Carte3" type="Node3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes" unique_id=705360817]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.285, 0, 0)
-script = ExtResource("10_2klve")
 
 [node name="CorpsCarte" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte3" unique_id=299479777]
 transform = Transform3D(0.33045337, 0, 0, 0, 0.2420667, 0, 0, 0, 0.049167033, 0, 0.8, 0)
@@ -613,7 +631,7 @@ mesh = SubResource("ArrayMesh_y0xtp")
 surface_material_override/0 = SubResource("StandardMaterial3D_6icoi")
 
 [node name="ArrierePlanDescription" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte3/CorpsCarte" unique_id=636999638]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0, -3.3305993, -0.30784076)
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0, -3.3305993, -0.7059904)
 mesh = SubResource("PlaneMesh_xsp2q")
 
 [node name="DescriptionCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte3/CorpsCarte/ArrierePlanDescription" unique_id=217462396]
@@ -627,14 +645,16 @@ autowrap_mode = 2
 width = 350.0
 
 [node name="TitreCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte3/CorpsCarte" unique_id=88174755]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0, 1.0124931, 0.4806871)
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0, 1.0124931, 0.08253752)
 pixel_size = 0.001
 texture_filter = 2
 font = ExtResource("12_ncqaw")
 font_size = 56
+autowrap_mode = 3
+width = 400.0
 
-[node name="BonusCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte3/CorpsCarte" unique_id=1529599701]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0.01356542, -0.84824395, 0.41296622)
+[node name="BacklashCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte3/CorpsCarte" unique_id=1529599701]
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0.013565481, -0.84824395, 0.0148166325)
 pixel_size = 0.001
 texture_filter = 0
 font = ExtResource("12_ncqaw")
@@ -642,7 +662,6 @@ font_size = 42
 
 [node name="Carte4" type="Node3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes" unique_id=934164262]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, 0)
-script = ExtResource("10_2klve")
 
 [node name="CorpsCarte" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte4" unique_id=737613735]
 transform = Transform3D(0.33045337, 0, 0, 0, 0.2420667, 0, 0, 0, 0.049167033, -0.012436867, 0.8, 0)
@@ -650,7 +669,7 @@ mesh = SubResource("ArrayMesh_u7gbx")
 surface_material_override/0 = SubResource("StandardMaterial3D_tkjq4")
 
 [node name="ArrierePlanDescription" type="MeshInstance3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte4/CorpsCarte" unique_id=1339496616]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0, -3.3305993, -0.30784076)
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0, -3.3305993, -0.7059904)
 mesh = SubResource("PlaneMesh_xsp2q")
 
 [node name="DescriptionCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte4/CorpsCarte/ArrierePlanDescription" unique_id=1211564699]
@@ -664,18 +683,22 @@ autowrap_mode = 2
 width = 350.0
 
 [node name="TitreCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte4/CorpsCarte" unique_id=1033289880]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0, 1.0124931, 0.4806871)
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0, 1.0124931, 0.08253752)
 pixel_size = 0.001
 texture_filter = 2
 font = ExtResource("12_ncqaw")
 font_size = 56
+autowrap_mode = 3
+width = 400.0
 
-[node name="BonusCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte4/CorpsCarte" unique_id=826603039]
-transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338833, 0.01356542, -0.84824395, 0.41296622)
+[node name="BacklashCarte" type="Label3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes/Carte4/CorpsCarte" unique_id=826603039]
+transform = Transform3D(3.0261457, 0, 0, 0, 4.131093, 0, 0, 0, 20.338835, 0.01356554, -0.84824395, 0.0148166325)
 pixel_size = 0.001
 texture_filter = 0
 font = ExtResource("12_ncqaw")
 font_size = 42
+
+[node name="Node3D" type="Node3D" parent="fenetreJeu/jeuPrincipal/cartesMargeBox/cartesBox/3DViewerCartes/fenetre3DCartes" unique_id=1201094512]
 
 [node name="btnValiderReserverMargeBox" type="MarginContainer" parent="fenetreJeu/jeuPrincipal" unique_id=872305709]
 layout_mode = 2
@@ -762,7 +785,7 @@ size_flags_horizontal = 8
 size_flags_vertical = 8
 offset_transform_enabled = true
 theme = ExtResource("4_6icoi")
-text = "Menu Principal"
+text = "Menu Principal	"
 flat = true
 
 [node name="fenetreBoutique" type="VBoxContainer" parent="." unique_id=1515214220]
@@ -793,6 +816,33 @@ anchor_bottom = 1.0
 offset_right = 750.0
 grow_vertical = 2
 texture = ExtResource("3_qgcx1")
+
+[node name="boutiqueFerme" type="Panel" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC" unique_id=1672787646]
+visible = false
+z_index = 99
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="boutiqueFermeCadenas" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/boutiqueFerme" unique_id=1540743368]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("16_x73yu")
+stretch_mode = 5
 
 [node name="fondGRPChoixCartesCNC" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC" unique_id=1565670381]
 z_index = 5
@@ -847,9 +897,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -172.5
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 172.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -863,28 +913,29 @@ size_flags_vertical = 6
 theme = ExtResource("4_6icoi")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC1/grpChoixCarteCNC1" unique_id=1911883387]
-custom_minimum_size = Vector2(190, 100)
-custom_maximum_size = Vector2(190, 100)
+custom_minimum_size = Vector2(200, 180)
+custom_maximum_size = Vector2(200, 180)
 layout_mode = 2
+size_flags_vertical = 8
 texture = SubResource("GradientTexture1D_j486t")
 
 [node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC1/grpChoixCarteCNC1/arrierePlanDescription" unique_id=2012406505]
-custom_minimum_size = Vector2(190, 0)
-custom_maximum_size = Vector2(190, -1)
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -10.0
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 10.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -895,12 +946,12 @@ theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="lblBonus" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC1/grpChoixCarteCNC1" unique_id=1858481581]
+[node name="lblBacklash" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC1/grpChoixCarteCNC1" unique_id=1858481581]
 custom_minimum_size = Vector2(190, 0)
 custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 6
+size_flags_vertical = 10
 theme = ExtResource("4_6icoi")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
@@ -921,9 +972,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -172.5
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 172.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -942,23 +993,24 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC2/grpChoixCarteCNC2" unique_id=1488562267]
-custom_minimum_size = Vector2(190, 100)
-custom_maximum_size = Vector2(190, 100)
+custom_minimum_size = Vector2(200, 180)
+custom_maximum_size = Vector2(200, 180)
 layout_mode = 2
+size_flags_vertical = 8
 texture = SubResource("GradientTexture1D_j486t")
 
 [node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC2/grpChoixCarteCNC2/arrierePlanDescription" unique_id=1053942142]
-custom_minimum_size = Vector2(190, 0)
-custom_maximum_size = Vector2(190, -1)
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -10.0
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 10.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -969,12 +1021,12 @@ theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="lblBonus" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC2/grpChoixCarteCNC2" unique_id=229027883]
+[node name="lblBacklash" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC2/grpChoixCarteCNC2" unique_id=229027883]
 custom_minimum_size = Vector2(190, 0)
 custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 6
+size_flags_vertical = 10
 theme = ExtResource("4_6icoi")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
@@ -995,9 +1047,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -172.5
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 172.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -1016,23 +1068,24 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC3/grpChoixCarteCNC3" unique_id=1566526685]
-custom_minimum_size = Vector2(190, 100)
-custom_maximum_size = Vector2(190, 100)
+custom_minimum_size = Vector2(200, 180)
+custom_maximum_size = Vector2(200, 180)
 layout_mode = 2
+size_flags_vertical = 8
 texture = SubResource("GradientTexture1D_j486t")
 
 [node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC3/grpChoixCarteCNC3/arrierePlanDescription" unique_id=697869517]
-custom_minimum_size = Vector2(190, 0)
-custom_maximum_size = Vector2(190, -1)
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -10.0
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 10.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -1043,12 +1096,12 @@ theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="lblBonus" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC3/grpChoixCarteCNC3" unique_id=1975501773]
+[node name="lblBacklash" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC3/grpChoixCarteCNC3" unique_id=1975501773]
 custom_minimum_size = Vector2(190, 0)
 custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 6
+size_flags_vertical = 10
 theme = ExtResource("4_6icoi")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
@@ -1067,6 +1120,33 @@ anchor_bottom = 1.0
 grow_horizontal = 0
 grow_vertical = 2
 texture = ExtResource("3_qgcx1")
+
+[node name="boutiqueFerme" type="Panel" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso" unique_id=1111670269]
+visible = false
+z_index = 99
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="boutiqueFermeCadenas" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/boutiqueFerme" unique_id=2032423048]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("16_x73yu")
+stretch_mode = 5
 
 [node name="fondGRPChoixCartesSponso" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso" unique_id=736025354]
 z_index = 5
@@ -1121,9 +1201,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -172.5
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 172.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -1142,23 +1222,24 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso1/grpChoixCarteSponso1" unique_id=1557974363]
-custom_minimum_size = Vector2(190, 100)
-custom_maximum_size = Vector2(190, 100)
+custom_minimum_size = Vector2(200, 180)
+custom_maximum_size = Vector2(200, 180)
 layout_mode = 2
+size_flags_vertical = 8
 texture = SubResource("GradientTexture1D_j486t")
 
 [node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso1/grpChoixCarteSponso1/arrierePlanDescription" unique_id=520053736]
-custom_minimum_size = Vector2(190, 0)
-custom_maximum_size = Vector2(190, -1)
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -10.0
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 10.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -1169,12 +1250,12 @@ theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="lblBonus" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso1/grpChoixCarteSponso1" unique_id=1555871142]
+[node name="lblBacklash" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso1/grpChoixCarteSponso1" unique_id=1555871142]
 custom_minimum_size = Vector2(190, 0)
 custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 6
+size_flags_vertical = 10
 theme = ExtResource("4_6icoi")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
@@ -1195,9 +1276,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -172.5
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 172.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -1216,23 +1297,24 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso2/grpChoixCarteSponso2" unique_id=1348474428]
-custom_minimum_size = Vector2(190, 100)
-custom_maximum_size = Vector2(190, 100)
+custom_minimum_size = Vector2(200, 180)
+custom_maximum_size = Vector2(200, 180)
 layout_mode = 2
+size_flags_vertical = 8
 texture = SubResource("GradientTexture1D_j486t")
 
 [node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso2/grpChoixCarteSponso2/arrierePlanDescription" unique_id=1477508539]
-custom_minimum_size = Vector2(190, 0)
-custom_maximum_size = Vector2(190, -1)
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -10.0
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 10.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -1243,12 +1325,12 @@ theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="lblBonus" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso2/grpChoixCarteSponso2" unique_id=183490386]
+[node name="lblBacklash" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso2/grpChoixCarteSponso2" unique_id=183490386]
 custom_minimum_size = Vector2(190, 0)
 custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 6
+size_flags_vertical = 10
 theme = ExtResource("4_6icoi")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
@@ -1269,9 +1351,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -172.5
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 172.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -1285,28 +1367,29 @@ size_flags_vertical = 6
 theme = ExtResource("4_6icoi")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso3/grpChoixCarteSponso3" unique_id=2124622603]
-custom_minimum_size = Vector2(190, 100)
-custom_maximum_size = Vector2(190, 100)
+custom_minimum_size = Vector2(200, 180)
+custom_maximum_size = Vector2(200, 180)
 layout_mode = 2
+size_flags_vertical = 8
 texture = SubResource("GradientTexture1D_j486t")
 
 [node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso3/grpChoixCarteSponso3/arrierePlanDescription" unique_id=1128154581]
-custom_minimum_size = Vector2(190, 0)
-custom_maximum_size = Vector2(190, -1)
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
+offset_left = -100.0
 offset_top = -10.0
-offset_right = 95.0
+offset_right = 100.0
 offset_bottom = 10.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -1317,12 +1400,12 @@ theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="lblBonus" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso3/grpChoixCarteSponso3" unique_id=1674330525]
+[node name="lblBacklash" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueSponso/grpTitreChoixCartesSponso/cartesBoutiqueSponso/choixCarteSponso3/grpChoixCarteSponso3" unique_id=1674330525]
 custom_minimum_size = Vector2(190, 0)
 custom_maximum_size = Vector2(190, -1)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 6
+size_flags_vertical = 10
 theme = ExtResource("4_6icoi")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
@@ -1330,219 +1413,299 @@ theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Règles" type="RichTextLabel" parent="." unique_id=1988839422]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-text = "
-Les cartes que tu joueras (et vois sur les côtés) représentent des actions que tu entreprends en tant que créateur-ice de contenu politique.
-
-La barre et le curseur que tu vois en haut t'indique comment ton audience te place sur le spectre politique (Rouge = Gauche, Bleu = Droite).
-
-Tu peux voir en haut à gauche ton nombre d'abonnés, à la fois total et par famille politique, important pour voir si ton audience correspond à ce que tu veux véhiculer ;D"
-
-[node name="PanelPopUp" type="Panel" parent="." unique_id=1415937540]
-visible = false
-z_index = 2
-z_as_relative = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="PopUpContainer" type="VBoxContainer" parent="PanelPopUp" unique_id=829575301]
-z_index = 12
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -400.0
-offset_top = -200.0
-offset_right = 400.0
-offset_bottom = 200.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 0
-theme = ExtResource("4_6icoi")
-
-[node name="NinePatchRect" type="NinePatchRect" parent="PanelPopUp/PopUpContainer" unique_id=1396219282]
-z_index = 4
-z_as_relative = false
-layout_mode = 2
-size_flags_vertical = 3
-texture = ExtResource("3_qgcx1")
-region_rect = Rect2(0, 0, 586, 586)
-patch_margin_left = 16
-patch_margin_top = 16
-patch_margin_right = 16
-patch_margin_bottom = 16
-
-[node name="TextureRect" type="TextureRect" parent="PanelPopUp/PopUpContainer/NinePatchRect" unique_id=1901561325]
-z_index = 2
-z_as_relative = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = -8.0
-offset_bottom = -8.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-texture = SubResource("GradientTexture2D_j1wmt")
-
-[node name="Title" type="RichTextLabel" parent="PanelPopUp/PopUpContainer/NinePatchRect/TextureRect" unique_id=250350177]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_top = 20.0
-offset_bottom = 60.0
-grow_horizontal = 2
-size_flags_vertical = 3
-theme = ExtResource("4_6icoi")
-theme_override_font_sizes/normal_font_size = 45
-bbcode_enabled = true
-text = "Salut à toi jeune créateur-ice de contenu  !"
-scroll_active = false
-horizontal_alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="Text" type="RichTextLabel" parent="PanelPopUp/PopUpContainer/NinePatchRect/TextureRect" unique_id=1597652503]
-layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -111.86
-offset_bottom = 188.14001
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("4_6icoi")
-theme_override_font_sizes/normal_font_size = 30
-text = "Les présidentielles de 2027 arrivent à grand pas. 
-Ta mission, amasser le plus visibilité et amener ton public à voter pour le parti de ton choix.
-
-Si cela t'intéresse, il y a le bouton règles en bas à gauche pour t'expliquer tout se dont tu as besoin.
-
-Bon courage !
-"
-scroll_active = false
-horizontal_alignment = 1
-
-[node name="Button" type="Button" parent="PanelPopUp/PopUpContainer/NinePatchRect/TextureRect" unique_id=1833129348]
+[node name="btnRègles" type="Button" parent="." unique_id=1405482261]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -74.0
+offset_left = -1501.0
 offset_top = -56.0
+offset_right = -1325.45
 grow_horizontal = 0
 grow_vertical = 0
 size_flags_horizontal = 8
-size_flags_vertical = 10
+size_flags_vertical = 8
+offset_transform_enabled = true
 theme = ExtResource("4_6icoi")
-text = " Merci	 !"
-script = ExtResource("17_5q2qw")
+text = "Règles
+"
+flat = true
+script = SubResource("GDScript_6icoi")
 
-[node name="PanelRègles" type="Panel" parent="." unique_id=1882764169]
-z_index = 3
-z_as_relative = false
+[node name="popupBacklash" type="Panel" parent="." unique_id=2143464535]
+visible = false
+z_index = 100
+custom_minimum_size = Vector2(800, 500)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qgcx1")
 
-[node name="PopUpContainer" type="VBoxContainer" parent="PanelRègles" unique_id=673736422]
+[node name="fondPopupBacklash" type="NinePatchRect" parent="popupBacklash" unique_id=845204371]
+custom_minimum_size = Vector2(900, 600)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -600.0
-offset_top = -400.0
-offset_right = 600.0
-offset_bottom = 400.0
+offset_left = -450.0
+offset_top = -300.0
+offset_right = 450.0
+offset_bottom = 300.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 0
-theme = ExtResource("4_6icoi")
+texture = ExtResource("17_5q2qw")
+region_rect = Rect2(13.82856, 13.89037, 27.276184, 37.72238)
 
-[node name="NinePatchRect" type="NinePatchRect" parent="PanelRègles/PopUpContainer" unique_id=1148481755]
-z_index = 4
-z_as_relative = false
-layout_mode = 2
-size_flags_vertical = 3
+[node name="contourPopupBacklash" type="NinePatchRect" parent="popupBacklash/fondPopupBacklash" unique_id=864698349]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("3_qgcx1")
-region_rect = Rect2(0, 0, 586, 586)
 patch_margin_left = 16
 patch_margin_top = 16
 patch_margin_right = 16
 patch_margin_bottom = 16
 
-[node name="TextureRect" type="TextureRect" parent="PanelRègles/PopUpContainer/NinePatchRect" unique_id=1298917983]
-z_index = -1
+[node name="grpLblBacklash" type="VBoxContainer" parent="popupBacklash/fondPopupBacklash/contourPopupBacklash" unique_id=110214181]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -343.0
+offset_top = -200.0
+offset_right = 343.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 72
+
+[node name="lblTitreBacklash" type="Label" parent="popupBacklash/fondPopupBacklash/contourPopupBacklash/grpLblBacklash" unique_id=277576823]
+layout_mode = 2
+theme = ExtResource("4_6icoi")
+theme_override_font_sizes/font_size = 98
+text = "Attention !"
+horizontal_alignment = 1
+
+[node name="lblDescriptionBacklash" type="Label" parent="popupBacklash/fondPopupBacklash/contourPopupBacklash/grpLblBacklash" unique_id=1123748583]
+layout_mode = 2
+theme = ExtResource("4_6icoi")
+theme_override_font_sizes/font_size = 58
+horizontal_alignment = 1
+
+[node name="lblHintBacklash" type="Label" parent="popupBacklash/fondPopupBacklash/contourPopupBacklash/grpLblBacklash" unique_id=1425275950]
+layout_mode = 2
+theme = ExtResource("4_6icoi")
+theme_override_font_sizes/font_size = 36
+text = "Hint : Fais attention à l'extrêmisme de tes actions ;)"
+horizontal_alignment = 1
+
+[node name="btnFermerPopupBacklash" type="TextureButton" parent="popupBacklash/fondPopupBacklash" unique_id=1080516223]
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -75.0
+offset_bottom = 75.0
+grow_horizontal = 0
+texture_normal = ExtResource("18_qgcx1")
+stretch_mode = 0
+
+[node name="popupNouvellePartie" type="Panel" parent="." unique_id=420934590]
+z_index = 100
+custom_minimum_size = Vector2(800, 500)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = -8.0
-offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-texture = SubResource("GradientTexture2D_j1wmt")
+theme_override_styles/panel = SubResource("StyleBoxFlat_qgcx1")
 
-[node name="Title" type="RichTextLabel" parent="PanelRègles/PopUpContainer/NinePatchRect/TextureRect" unique_id=1275471877]
+[node name="fondPopupNouvellePartie" type="NinePatchRect" parent="popupNouvellePartie" unique_id=1712134244]
+custom_minimum_size = Vector2(900, 600)
 layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_top = 20.0
-offset_bottom = 60.0
-grow_horizontal = 2
-size_flags_vertical = 3
-theme = ExtResource("4_6icoi")
-theme_override_font_sizes/normal_font_size = 45
-bbcode_enabled = true
-text = "Règles / Explications "
-scroll_active = false
-horizontal_alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="Text" type="RichTextLabel" parent="PanelRègles/PopUpContainer/NinePatchRect/TextureRect" unique_id=19983359]
-layout_mode = 1
-anchors_preset = 14
+anchors_preset = 8
+anchor_left = 0.5
 anchor_top = 0.5
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 0.5
-offset_top = -328.0
-offset_bottom = 322.0
+offset_left = -450.0
+offset_top = -300.0
+offset_right = 450.0
+offset_bottom = 300.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("17_5q2qw")
+region_rect = Rect2(13.82856, 13.89037, 27.276184, 37.72238)
+
+[node name="contourPopupNouvellePartie" type="NinePatchRect" parent="popupNouvellePartie/fondPopupNouvellePartie" unique_id=394626501]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_qgcx1")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="grpLblNouvellePartie" type="VBoxContainer" parent="popupNouvellePartie/fondPopupNouvellePartie/contourPopupNouvellePartie" unique_id=210646629]
+custom_maximum_size = Vector2(816, -1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -403.0
+offset_top = -258.0
+offset_right = 403.0
+offset_bottom = 242.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 72
+
+[node name="Titre" type="Label" parent="popupNouvellePartie/fondPopupNouvellePartie/contourPopupNouvellePartie/grpLblNouvellePartie" unique_id=999493619]
+layout_mode = 2
 theme = ExtResource("4_6icoi")
-theme_override_font_sizes/normal_font_size = 30
-bbcode_enabled = true
+theme_override_font_sizes/font_size = 50
+text = "Salut à toi jeune créateur-ice de contenu ! "
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="popupNouvellePartie/fondPopupNouvellePartie/contourPopupNouvellePartie/grpLblNouvellePartie" unique_id=1499633976]
+layout_mode = 2
+theme = ExtResource("4_6icoi")
+theme_override_font_sizes/font_size = 36
+text = "Les présidentielles de 2027 arrivent à grand pas. 
+Ta mission, amasser le plus visibilité et amener ton public à voter pour le parti de ton choix.
+
+Si cela t'intéresse, il y a le bouton règles en bas à gauche pour t'expliquer tout se dont tu as besoin.
+
+Bon courage !"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="btnFermerPopup" type="Button" parent="popupNouvellePartie/fondPopupNouvellePartie" unique_id=689587822]
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -75.0
+offset_top = -75.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("4_6icoi")
+text = " Ok !"
+script = ExtResource("19_6icoi")
+
+[node name="popupRègles" type="Panel" parent="." unique_id=755184084]
+visible = false
+z_index = 100
+custom_minimum_size = Vector2(800, 500)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qgcx1")
+
+[node name="fondPopupRègles" type="NinePatchRect" parent="popupRègles" unique_id=1509315243]
+custom_minimum_size = Vector2(1200, 900)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -300.0
+offset_right = 450.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("17_5q2qw")
+region_rect = Rect2(13.82856, 13.89037, 27.276184, 37.72238)
+
+[node name="contourPopupRègles" type="NinePatchRect" parent="popupRègles/fondPopupRègles" unique_id=1738667453]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_qgcx1")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="grpLblNouvellePartie" type="VBoxContainer" parent="popupRègles/fondPopupRègles/contourPopupRègles" unique_id=286874240]
+propagate_maximum_size = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -550.0
+offset_top = -400.0
+offset_right = 550.0
+offset_bottom = 400.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 72
+
+[node name="Titre" type="Label" parent="popupRègles/fondPopupRègles/contourPopupRègles/grpLblNouvellePartie" unique_id=745998566]
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("4_6icoi")
+theme_override_font_sizes/font_size = 50
+text = "Règles/Explications"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="popupRègles/fondPopupRègles/contourPopupRègles/grpLblNouvellePartie" unique_id=1383194597]
+layout_mode = 2
+size_flags_vertical = 2
+theme = ExtResource("4_6icoi")
+theme_override_font_sizes/font_size = 31
 text = "- Les cartes que tu joueras (et vois sur les côtés) représentent des actions que tu entreprends en tant que créateur-ice de contenu politique.
 
 - La barre et le curseur que tu vois en haut t'indique comment ton audience te place sur le spectre politique (Rouge = Gauche, Bleu = Droite).
 
 - Tu peux voir en haut à gauche ton nombre d'abonnés, à la fois total et par famille politique, important pour voir si ton audience correspond à ce que tu veux véhiculer ;D
 
-- À chaque tour, tu peux sélectionner une carte puis \"Valider la journée\" afin de la jouer, ce qui affectera tes stats.
+- À chaque tour, tu peux sélectionner une carte puis \\\"Valider la journée\\\" afin de la jouer, ce qui affectera tes stats.
 Évidemment, toutes les cartes donnent des stats différentes, on te laissera déterminer ça :P 
 
 - Tu peux mettre une carte à la fois de côté, c'est-à-dire la réserver pour la rejouer plus tard.
@@ -1552,45 +1715,24 @@ Aussi, une boutique sur les deux peut se bloquer si tu es trop à l'opposé du s
 Enfin, il faut au début de partie au moins 15 000 followers pour que les stores s'activent.
 
 Bon jeu !"
-scroll_active = false
 horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="Button" type="Button" parent="PanelRègles/PopUpContainer/NinePatchRect/TextureRect" unique_id=1545468929]
+[node name="btnFermerPopup" type="Button" parent="popupRègles/fondPopupRègles" unique_id=1399888029]
+custom_minimum_size = Vector2(75, 75)
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -74.0
-offset_top = -56.0
+offset_left = -75.0
+offset_top = -75.0
 grow_horizontal = 0
 grow_vertical = 0
-size_flags_horizontal = 8
-size_flags_vertical = 10
 theme = ExtResource("4_6icoi")
-text = " Ok  !"
-script = ExtResource("17_5q2qw")
-
-[node name="BoutonRègles" type="Button" parent="." unique_id=1303926111]
-z_index = 2
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -1506.0
-offset_top = -56.0
-offset_right = -1378.0
-grow_horizontal = 0
-grow_vertical = 0
-size_flags_horizontal = 8
-size_flags_vertical = 10
-theme = ExtResource("4_6icoi")
-text = "Règles"
-flat = true
-script = ExtResource("18_qgcx1")
+text = " Merci !"
+script = ExtResource("19_6icoi")
 
 [connection signal="button_up" from="fenetreJeu/sideBarStatsBoutique/contourSideBar/fondSideBar/cacheCarteMargeBox/contourCacheCarte/btnCarteCache" to="." method="_on_btn_carte_cache_button_up"]
 [connection signal="button_up" from="fenetreJeu/sideBarStatsBoutique/contourSideBar/fondSideBar/contourStore/btnStore" to="." method="_on_btn_store_button_up"]
@@ -1601,3 +1743,4 @@ script = ExtResource("18_qgcx1")
 [connection signal="button_up" from="fenetreJeu/jeuPrincipal/btnValiderReserverMargeBox/btnReserverCarte" to="." method="_on_btn_reserver_carte_button_up"]
 [connection signal="button_up" from="fenetreJeu/jeuPrincipal/btnValiderReserverMargeBox/btnValiderJournee" to="." method="_on_btn_valider_journee_button_up"]
 [connection signal="button_up" from="btnMenu" to="." method="_on_btn_menu_button_up"]
+[connection signal="button_up" from="popupBacklash/fondPopupBacklash/btnFermerPopupBacklash" to="." method="_on_btn_fermer_popup_backlash_button_up"]
