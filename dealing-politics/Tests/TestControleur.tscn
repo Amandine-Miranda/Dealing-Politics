@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bh77418ctv5jo"]
+
+[ext_resource type="Script" uid="uid://durfnxumw2tqh" path="res://Tests/TestControleur.gd" id="1"]
+
+[node name="TestControleur" type="Node" unique_id=1070518079]
+script = ExtResource("1")
