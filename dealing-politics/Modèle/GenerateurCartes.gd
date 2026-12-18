@@ -4,8 +4,8 @@ class_name GenerateurCartes
 
 # Fichiers qui contiennent les noms et les descriptions des cartes :
 # le deck gratuit d'un côté, les boutiques (CNC et Sponsors) de l'autre
-const CHEMIN_CARTES := "res://Modèle/Données/CartesTest.json"
-const CHEMIN_STORES := "res://Modèle/Données/StoreTest.json"
+const CHEMIN_CARTES := "res://Modèle/Données/CartesDeck.json"
+const CHEMIN_STORES := "res://Modèle/Données/Stores.json"
 
 # Cartes du deck gratuit : un tableau de 5 tableaux, un par orientation.
 # Indice = orientation + 2 : cartesParOrientation[0] = extrême gauche, [2] = neutre, [4] = extrême droite.
@@ -97,7 +97,7 @@ func tirerSansRemise(listes: Array, nombre: int, poidsRarete: Array, organisme: 
 func piocherCartes(nombre: int, carteGardee: StructureCarte = null) -> Array[StructureCarte]:
 	return tirerSansRemise(cartesParOrientation, nombre, Equilibrage.POIDS_RARETE, StructureCarte.Organisme.AUCUN, carteGardee)
 
-# Lit StoreTest.json une seule fois et range les cartes de chaque boutique par orientation.
+# Lit Stores.json une seule fois et range les cartes de chaque boutique par orientation.
 # C'est le seul endroit où l'on utilise les noms de boutique du JSON ("CNC", "SPONSORS").
 func chargerStores() -> void:
 	var donneesStores := lireJson(CHEMIN_STORES)
@@ -112,3 +112,27 @@ func chargerStores() -> void:
 func creerCartesStore(organisme: StructureCarte.Organisme, nombre: int) -> Array[StructureCarte]:
 	assert(organisme != StructureCarte.Organisme.AUCUN, "AUCUN n'est pas une boutique")
 	return tirerSansRemise(cartesStores[organisme], nombre, Equilibrage.POIDS_RARETE_STORE, organisme)
+
+
+func piocherCarteLegendaireMenu() -> StructureCarte:
+	var orientations := [-1, 1]
+
+	var orientation: int = orientations[
+		generateurAleatoire.randi_range(0, orientations.size() - 1)
+	]
+
+	var cartes: Array = cartesParOrientation[orientation + 2]
+
+	if cartes.is_empty():
+		push_warning("Aucune carte disponible pour cette orientation.")
+		return null
+
+	var indice := generateurAleatoire.randi_range(0, cartes.size() - 1)
+	var entree: Dictionary = cartes[indice]
+
+	return StructureCarte.new(
+		entree["nom"],
+		entree["description"],
+		orientation,
+		StructureCarte.Rarete.LEGENDAIRE
+	)
