@@ -34,23 +34,23 @@
 	"-2": [
 	  {
 		"nom": "Documentaire anticapitaliste",
-		"description": "Avec le soutien du CNC, tu tournes ton documentaire : tu passes des mois auprès de collectifs en lutte et tu dénonces le capitalisme.\n\nMême avec une aide publique, la polémique n'est pas exclue."
+		"description": "Avec le soutien du CNC, tu tournes ton documentaire : tu passes des mois auprès de collectifs en lutte et tu dénonces le capitalisme.;Même avec une aide publique, la polémique n'est pas exclue."
 	  },
 	  {
 		"nom": "Web-série sur le capital",
-		"description": "Tu déposes un dossier au CNC pour ta web-série : tu décortiques l'évasion fiscale du CAC 40 et tu présentes l'autogestion comme une alternative.\n\nDes viewers pourraient te reprocher d'être subventionné."
+		"description": "Tu déposes un dossier au CNC pour ta web-série : tu décortiques l'évasion fiscale du CAC 40 et tu présentes l'autogestion comme une alternative.;Des viewers pourraient te reprocher d'être subventionné."
 	  },
 	  {
 		"nom": "Histoire des luttes ouvrières",
-		"description": "Le CNC t'accompagne pour ta série documentaire : tu retraces l'histoire des grèves générales et des grandes conquêtes sociales en France.\n\nSi le sujet fâche, le bad buzz n'est pas loin."
+		"description": "Le CNC t'accompagne pour ta série documentaire : tu retraces l'histoire des grèves générales et des grandes conquêtes sociales en France.;Si le sujet fâche, le bad buzz n'est pas loin."
 	  },
 	  {
 		"nom": "Chaîne de médias indépendants",
-		"description": "Ton projet est retenu par le CNC : ta chaîne indépendante voit le jour et tu dénonces la concentration des médias aux mains des milliardaires.\n\nUn tel discours peut déclencher un tollé."
+		"description": "Ton projet est retenu par le CNC : ta chaîne indépendante voit le jour et tu dénonces la concentration des médias aux mains des milliardaires.;Un tel discours peut déclencher un tollé."
 	  },
 	  {
 		"nom": "Reportage sur la désobéissance",
-		"description": "Ton dossier est accepté par le CNC : tu suis des militants écologistes pendant leurs actions de blocage et tu défends la désobéissance civile.\n\nTes viewers modérés pourraient se braquer."
+		"description": "Ton dossier est accepté par le CNC : tu suis des militants écologistes pendant leurs actions de blocage et tu défends la désobéissance civile.;Tes viewers modérés pourraient se braquer."
 	  }
 	]
   },
@@ -80,23 +80,23 @@
 	"2": [
 	  {
 		"nom": "Kits de survie",
-		"description": "Une boutique de survie te sponsorise : tu présentes tes kits d'urgence et tu annonces que l'Occident va s'effondrer à cause de l'immigration.\n\nUn sponsor controversé peut te valoir un backlash."
+		"description": "Une boutique de survie te sponsorise : tu présentes tes kits d'urgence et tu annonces que l'Occident va s'effondrer à cause de l'immigration.;Un sponsor controversé peut te valoir un backlash."
 	  },
 	  {
 		"nom": "Acheter de l'or",
-		"description": "AuCOFFRE.com te sponsorise : tu donnes ton code promo et tu conseilles d'acheter de l'or physique pour protéger son patrimoine si l'euro s'effondre.\n\nOn peut te soupçonner d'être payé pour ça : bad buzz possible."
+		"description": "AuCOFFRE.com te sponsorise : tu donnes ton code promo et tu conseilles d'acheter de l'or physique pour protéger son patrimoine si l'euro s'effondre.;On peut te soupçonner d'être payé pour ça : bad buzz possible."
 	  },
 	  {
 		"nom": "Lecture du Suicide français",
-		"description": "Une maison d'édition te sponsorise : tu lis en live des passages du Suicide français d'Éric Zemmour, sur le déclin de la France et de son identité.\n\nCeux qui détestent les pubs risquent de se retourner contre toi."
+		"description": "Une maison d'édition te sponsorise : tu lis en live des passages du Suicide français d'Éric Zemmour, sur le déclin de la France et de son identité.;Ceux qui détestent les pubs risquent de se retourner contre toi."
 	  },
 	  {
 		"nom": "Migrer sur Rumble",
-		"description": "Rumble te sponsorise : tu migres ton live sur cette plateforme américaine et tu la présentes comme un lieu de liberté d'expression sans censure.\n\nCe partenariat peut déclencher une polémique."
+		"description": "Rumble te sponsorise : tu migres ton live sur cette plateforme américaine et tu la présentes comme un lieu de liberté d'expression sans censure.;Ce partenariat peut déclencher une polémique."
 	  },
 	  {
 		"nom": "Choucroute et cancoillotte",
-		"description": "Une boutique régionale te sponsorise : tu vantes la choucroute et la cancoillotte et tu défends la France des campagnes face aux grandes villes.\n\nTes viewers peuvent y voir de la pub et se désabonner."
+		"description": "Une boutique régionale te sponsorise : tu vantes la choucroute et la cancoillotte et tu défends la France des campagnes face aux grandes villes.;Tes viewers peuvent y voir de la pub et se désabonner."
 	  }
 	]
   }
