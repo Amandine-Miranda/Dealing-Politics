@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ditn3i7ml825g"]
+
+[ext_resource type="Script" uid="uid://dp23ubfbbyipx" path="res://Tests/TestEquilibrage.gd" id="1_1kcxx"]
+
+[node name="TestEquilibrage" type="Node" unique_id=1714540919]
+script = ExtResource("1_1kcxx")
