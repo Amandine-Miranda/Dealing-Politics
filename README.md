@@ -53,16 +53,12 @@ Des exécutables précompilés sont disponibles directement dans le dépôt :
 Les tests se trouvent sur la branche `Tests`. 
 
 Pour les exécuter :
-1. Téléchargez le code source : 
+1. Téléchargez le code source et déplacez vous dans le dossier créé : 
     ```bash
     git clone https://git.unistra.fr/placeholders/t3.git
+    cd t3
     ```
-1. Déplacez vous dans le dossier créé et Basculez sur la branche `Tests` :
-   ```bash
-   cd t3
-   git switch Tests
-   ```
-3. Ouvrez le projet avec Godot Engine et lancez la suite de tests : 
+2. Ouvrez le projet avec Godot Engine et lancez la suite de tests : 
     - Ouvrez le test souhaité dans le dossier `Tests/` ayant l'extension `.gd` 
     - Appuyez sur `F6` pour le lancer
 
