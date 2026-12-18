@@ -65,6 +65,7 @@ var offresBoutiques: Dictionary = {}
 @onready var lbl_nb_tours = $fenetreJeu/jeuPrincipal/nbToursMargeBox/lblNbTours
 
 @onready var popup_backlash = $popupBacklash
+@onready var lbl_description_backlash = $popupBacklash/fondPopupBacklash/contourPopupBacklash/grpLblBacklash/lblDescriptionBacklash
 
 
 var numCarte: String = ""
@@ -324,23 +325,12 @@ func _on_btn_valider_journee_button_up() -> void:
 	# Le contrôleur joue la carte (cache ou main), termine le tour et tire la nouvelle main
 	if carteCacheSelectionnee:
 
-		if (controleur.obtenirRisqueBacklash(carteModeleReservee) == 0.25):
-			popup_backlash.visible = true
-			while not popup_backlash.is_visible_in_tree():
-				await popup_backlash.visibility_changed
-				
-		controleur.jouerCarte(carteModeleReservee)
-		carteModeleReservee = null
-		
+		_jouer_et_alerter(carteModeleReservee)
+
 	else:
 
-		if (controleur.obtenirRisqueBacklash(controleur.obtenirMain()[int(numCarte) - 1]) == 0.25):
-			popup_backlash.visible = true
-			while not popup_backlash.is_visible_in_tree():
-				await popup_backlash.visibility_changed
-		
-		controleur.jouerCarte(controleur.obtenirMain()[int(numCarte) - 1])
-		
+		_jouer_et_alerter(controleur.obtenirMain()[int(numCarte) - 1])
+	
 		
 	carteSelectionnee = null  # sinon la carte jouée resterait "sélectionnée" pour le tour suivant
 	_mettre_a_jour_stats()
@@ -557,7 +547,9 @@ func _on_offre_boutique(organisme: int, indice: int) -> void:
 	var offre: StructureCarte = offres[indice]
 
 	_fermer_boutique()  # vide aussi offresBoutiques : un 2e clic pendant la fermeture ne fait rien
-	controleur.choisirOffreBoutique(offre)
+	
+	_jouer_et_alerter(offre)
+	
 	carteSelectionnee = null
 	_mettre_a_jour_stats()
 	reinitialiserCartes()
@@ -579,3 +571,13 @@ func make_transparent_white_texture(alpha: float = 0.25) -> ImageTexture:
 
 func _on_btn_fermer_popup_backlash_button_up() -> void:
 	popup_backlash.visible = false
+	
+	
+func _jouer_et_alerter(carte: StructureCarte) -> void:
+	var backlashsAvant := controleur.obtenirNbBacklashs()
+	var perdusAvant := controleur.obtenirFollowersPerdus()
+	controleur.jouerCarte(carte)
+	if controleur.obtenirNbBacklashs() > backlashsAvant:
+		var perdus := controleur.obtenirFollowersPerdus() - perdusAvant
+		lbl_description_backlash.text = "La carte que tu viens de jouer a causé un sérieux backlash...\nTu perds %d followers." % perdus
+		popup_backlash.visible = true

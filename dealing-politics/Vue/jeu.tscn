@@ -964,6 +964,81 @@ theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 autowrap_mode = 3
 
+[node name="choixCarteCNC4" type="TextureButton" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC" unique_id=670882097]
+texture_filter = 1
+custom_minimum_size = Vector2(250, 405)
+layout_mode = 2
+stretch_mode = 0
+
+[node name="grpChoixCarteCNC1" type="VBoxContainer" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC4" unique_id=1053924702]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -172.5
+offset_right = 100.0
+offset_bottom = 172.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="lblTitre" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC4/grpChoixCarteCNC1" unique_id=181391875]
+custom_minimum_size = Vector2(190, 0)
+custom_maximum_size = Vector2(190, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme = ExtResource("4_6icoi")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="arrierePlanDescription" type="TextureRect" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC4/grpChoixCarteCNC1" unique_id=2136188612]
+custom_minimum_size = Vector2(200, 180)
+custom_maximum_size = Vector2(200, 180)
+layout_mode = 2
+size_flags_vertical = 8
+texture = SubResource("GradientTexture1D_j486t")
+
+[node name="lblDescription" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC4/grpChoixCarteCNC1/arrierePlanDescription" unique_id=175290248]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -10.0
+offset_right = 100.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme = ExtResource("4_6icoi")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="lblBacklash" type="Label" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC/choixCarteCNC4/grpChoixCarteCNC1" unique_id=841447276]
+custom_minimum_size = Vector2(190, 0)
+custom_maximum_size = Vector2(190, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+theme = ExtResource("4_6icoi")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+autowrap_mode = 3
+
 [node name="choixCarteCNC2" type="TextureButton" parent="fenetreBoutique/fondFenetreBoutique/contourBoutiqueCNC/grpTitreChoixCartesCNC/cartesBoutiqueCNC" unique_id=322246579]
 texture_filter = 1
 custom_minimum_size = Vector2(250, 405)
@@ -1490,8 +1565,6 @@ horizontal_alignment = 1
 layout_mode = 2
 theme = ExtResource("4_6icoi")
 theme_override_font_sizes/font_size = 58
-text = "La carte que tu viens de jouer
- a causé un sérieux backlash..."
 horizontal_alignment = 1
 
 [node name="lblHintBacklash" type="Label" parent="popupBacklash/fondPopupBacklash/contourPopupBacklash/grpLblBacklash" unique_id=1425275950]
