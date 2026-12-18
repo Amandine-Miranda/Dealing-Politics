@@ -407,6 +407,9 @@ func reinitialiserCartes() -> void:
 	
 	# Dernier tour joué : le contrôleur n'a plus de main à donner
 	if controleur.partieEstTerminee():
+		# Si une alerte de backlash est ouverte, on attend que le joueur la ferme
+		while popup_backlash.visible:
+			await popup_backlash.visibility_changed
 		_on_partie_terminee()
 		return
 	
@@ -585,5 +588,10 @@ func _jouer_et_alerter(carte: StructureCarte) -> void:
 	controleur.jouerCarte(carte)
 	if controleur.obtenirNbBacklashs() > backlashsAvant:
 		var perdus := controleur.obtenirFollowersPerdus() - perdusAvant
-		lbl_description_backlash.text = "La carte que tu viens de jouer a causé un sérieux backlash...\nTu perds %d followers." % perdus
+		var texte := "La carte que tu viens de jouer a causé un sérieux backlash..."
+		if perdus > 0:
+			texte += "\nTu perds %d followers." % perdus
+		else:
+			texte += "\nTu n'as perdu aucun follower, mais ce backlash compte quand même..."
+		lbl_description_backlash.text = texte
 		popup_backlash.visible = true
